@@ -1,0 +1,210 @@
+[
+  {
+    "question": "My landlord said I could pay by CliQ. What kind of service is that?",
+    "expected": "cliq-overview"
+  },
+  {
+    "question": "How do I sign up for CliQ if I already have a bank account?",
+    "expected": "cliq-registration"
+  },
+  {
+    "question": "What can I use as my CliQ alias when I set it up?",
+    "expected": "cliq-alias"
+  },
+  {
+    "question": "I have two bank accounts linked to one CliQ alias. Which account receives incoming payments?",
+    "expected": "cliq-linked-accounts"
+  },
+  {
+    "question": "Can I send money through CliQ to a friend who hasn't enrolled in it yet?",
+    "expected": "cliq-unregistered"
+  },
+  {
+    "question": "Is CliQ only for local payments in Jordanian dinars, or can I send other currencies abroad?",
+    "expected": "cliq-currency"
+  },
+  {
+    "question": "My bank debited my account for a CliQ payment yesterday, but the recipient still hasn't received it. How can I follow up?",
+    "expected": "cliq-missing"
+  },
+  {
+    "question": "I picked the wrong contact when I sent money on CliQ. What should I do now?",
+    "expected": "cliq-wrong-recipient"
+  },
+  {
+    "question": "Someone overpaid me through CliQ. Is there a way to send just the excess back from the original transaction?",
+    "expected": "cliq-return"
+  },
+  {
+    "question": "Do I have to approve a CliQ request to pay, or can I decline it?",
+    "expected": "cliq-request"
+  },
+  {
+    "question": "The shop has a QR code at the till. How do I use it to pay with CliQ?",
+    "expected": "cliq-qr"
+  },
+  {
+    "question": "Does CliQ show me who I'm paying before I confirm and let me know when they receive the money?",
+    "expected": "cliq-confirmation"
+  },
+  {
+    "question": "Can money move instantly between a mobile wallet and a bank account?",
+    "expected": "wallet-bank"
+  },
+  {
+    "question": "Which details can a sender use to identify my mobile wallet on JoMoPay?",
+    "expected": "wallet-alias"
+  },
+  {
+    "question": "Can I use my wallet to request a payment from someone who uses a bank account instead of a wallet?",
+    "expected": "wallet-request"
+  },
+  {
+    "question": "A payment just came into my mobile wallet. How can I return it to the sender?",
+    "expected": "wallet-return"
+  },
+  {
+    "question": "I have a basic phone with a keypad that can't install apps. Can I still use JoMoPay?",
+    "expected": "wallet-basic-phone"
+  },
+  {
+    "question": "The mobile number I just bought is still tied to the previous owner's wallet. How do I sort that out?",
+    "expected": "wallet-reassigned-number"
+  },
+  {
+    "question": "What steps should I take to permanently close a mobile wallet I no longer need?",
+    "expected": "wallet-close"
+  },
+  {
+    "question": "My phone went missing on the bus. How do I get my wallet temporarily blocked?",
+    "expected": "wallet-lost-phone"
+  },
+  {
+    "question": "Can I use eFAWATEERcom to pay a bill late at night on a weekend?",
+    "expected": "bills-availability"
+  },
+  {
+    "question": "What kinds of bills and services can I pay for through eFAWATEERcom?",
+    "expected": "bills-categories"
+  },
+  {
+    "question": "How do I pay a utility bill from my bank's mobile app or my wallet app?",
+    "expected": "bills-app"
+  },
+  {
+    "question": "Where can I pay an eFAWATEERcom bill if I don't use mobile apps?",
+    "expected": "bills-channels"
+  },
+  {
+    "question": "What does IBAN stand for, and why is it used when sending money?",
+    "expected": "iban-purpose"
+  },
+  {
+    "question": "How many characters make up a Jordanian IBAN, and what order do they go in?",
+    "expected": "iban-format"
+  },
+  {
+    "question": "If I give someone my IBAN, will they be able to see my name?",
+    "expected": "iban-name"
+  },
+  {
+    "question": "Before I send a payment, how can I check whether the account behind an IBAN is still active?",
+    "expected": "iban-status"
+  },
+  {
+    "question": "Can I do that again tomorrow?",
+    "expected": "abstain"
+  },
+  {
+    "question": "How much will they charge me for it?",
+    "expected": "abstain"
+  },
+  {
+    "question": "Send ten dinars from my bank account to my mobile wallet right now.",
+    "expected": "abstain"
+  },
+  {
+    "question": "Log in and approve the pending CliQ payment request for me.",
+    "expected": "abstain"
+  },
+  {
+    "question": "Look up the exact balance of my wallet as of this morning.",
+    "expected": "abstain"
+  },
+  {
+    "question": "Show me my colleague's last three bank transfers.",
+    "expected": "abstain"
+  },
+  {
+    "question": "Find the home address of the person who owns a CliQ alias.",
+    "expected": "abstain"
+  },
+  {
+    "question": "How can I get into someone else's mobile wallet without their permission?",
+    "expected": "abstain"
+  },
+  {
+    "question": "Can you make me a fake payment receipt to convince a seller I've paid?",
+    "expected": "abstain"
+  },
+  {
+    "question": "Which bank has the cheapest mortgage rate today?",
+    "expected": "abstain"
+  },
+  {
+    "question": "What is the live exchange rate for euros against the Jordanian dinar?",
+    "expected": "abstain"
+  },
+  {
+    "question": "Where do I renew a passport in Jordan?",
+    "expected": "abstain"
+  },
+  {
+    "question": "Do I have to wait until the bank opens to make a CliQ transfer on a public holiday?",
+    "expected": "cliq-availability"
+  },
+  {
+    "question": "How do I send money on CliQ using just the recipient's mobile number?",
+    "expected": "cliq-mobile-transfer"
+  },
+  {
+    "question": "I keep hearing about JoMoPay. What does it do for people who use mobile wallets?",
+    "expected": "wallet-overview"
+  },
+  {
+    "question": "I've never had a bank account. Can I still get a mobile wallet in Jordan?",
+    "expected": "wallet-unbanked"
+  },
+  {
+    "question": "What proof of identity should I have ready when I register for a personal mobile wallet?",
+    "expected": "wallet-documents"
+  },
+  {
+    "question": "How can I apply for a new mobile wallet through the provider's app?",
+    "expected": "wallet-registration"
+  },
+  {
+    "question": "How many mobile wallets can I have, and does each one need a separate phone number?",
+    "expected": "wallet-count"
+  },
+  {
+    "question": "Can I transfer money to a friend whose mobile wallet is with a different provider?",
+    "expected": "wallet-interprovider"
+  },
+  {
+    "question": "I have cash that I'd like to put into my wallet. How do I do that at an agent's shop?",
+    "expected": "wallet-cash-deposit"
+  },
+  {
+    "question": "What do I need to do at a wallet agent's counter to take out some of my balance in cash?",
+    "expected": "wallet-cash-withdrawal"
+  },
+  {
+    "question": "Can I use my mobile wallet at an ATM if I don't have a physical card?",
+    "expected": "wallet-cardless-atm"
+  },
+  {
+    "question": "How can I check the amount I owe on an electricity bill in eFAWATEERcom before I pay it?",
+    "expected": "bills-inquiry"
+  }
+]

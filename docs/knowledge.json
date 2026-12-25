@@ -1,0 +1,579 @@
+[
+  {
+    "id": "cliq-overview",
+    "topic": "cliq",
+    "title": "What CliQ does",
+    "text": "CliQ is JoPACC’s instant payment system. Customers of participating banks can move money between bank accounts or between a bank account and a mobile wallet. Each bank decides which CliQ features it offers.",
+    "queries": [
+      "What is CliQ in Jordan?",
+      "Which accounts can use CliQ?",
+      "Does CliQ connect banks and mobile wallets?",
+      "Why do CliQ features vary by bank?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "cliq-registration",
+    "topic": "cliq",
+    "title": "Registering for CliQ through a bank",
+    "text": "Registration usually starts in the banking app, sometimes under Transfers. The customer creates a CliQ alias and may need to choose which account to link. Some banks require registration through their online banking website.",
+    "queries": [
+      "How do I activate CliQ?",
+      "Where is CliQ in my banking app?",
+      "Can I register for CliQ online?",
+      "How do I set up CliQ on my account?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "cliq-alias",
+    "topic": "cliq",
+    "title": "Choosing a CliQ alias",
+    "text": "A CliQ alias identifies the account other people can send money to. It can be a nickname, a mobile number or a combination of letters and numbers. If the alias is already taken, the bank asks for another one.",
+    "queries": [
+      "What is a CliQ alias?",
+      "Can my CliQ nickname include numbers?",
+      "Can I use my phone number as my alias?",
+      "What are my options when choosing a CliQ alias during registration?",
+      "Why is my CliQ name already taken?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "cliq-linked-accounts",
+    "topic": "cliq",
+    "title": "Multiple CliQ accounts and the default account",
+    "text": "Where the bank supports it, one account can have several CliQ aliases and several accounts can share an alias. Payments to a shared alias go to the default account unless the sender selects a different linked bank or wallet provider.",
+    "queries": [
+      "Can I link one CliQ alias to two accounts?",
+      "What is my default CliQ account?",
+      "Can one bank account have several aliases?",
+      "Which bank gets a transfer to a shared alias?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "cliq-unregistered",
+    "topic": "cliq",
+    "title": "Sending money to someone without CliQ registration",
+    "text": "A person can receive a CliQ transfer without registering their account if their bank participates in CliQ. The sender can identify the destination account by its IBAN.",
+    "queries": [
+      "Can I send money to someone without CliQ?",
+      "Does the recipient need to sign up for CliQ?",
+      "Can an unregistered account receive a CliQ transfer?",
+      "Can I pay by IBAN if they have no alias?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "cliq-currency",
+    "topic": "cliq",
+    "title": "Countries and currencies supported by CliQ",
+    "text": "CliQ transfers are domestic payments within Jordan. The only supported currency is the Jordanian dinar (JOD).",
+    "queries": [
+      "Can I send money abroad with CliQ?",
+      "Does CliQ support US dollars?",
+      "Which currencies does CliQ accept?",
+      "Can I use CliQ for international transfers?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "cliq-missing",
+    "topic": "cliq",
+    "title": "Tracking a CliQ transfer that has not arrived",
+    "text": "The sender’s bank tracks a missing CliQ transfer. It checks whether the payment reached the recipient or returned to the sender’s account.",
+    "queries": [
+      "What if a CliQ transfer never arrives?",
+      "Who tracks a missing CliQ payment?",
+      "My account was debited but they got nothing",
+      "Which bank handles a delayed CliQ transfer?",
+      "Who can trace a lost CliQ transfer?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "cliq-wrong-recipient",
+    "topic": "cliq",
+    "title": "Sending a CliQ transfer to the wrong person",
+    "text": "The sender’s bank may ask the recipient’s financial institution to help arrange a voluntary return. Recovery of a misdirected CliQ payment is not guaranteed.",
+    "queries": [
+      "What if I send money to the wrong person?",
+      "Can my bank recover a mistaken CliQ payment?",
+      "What if I chose the wrong recipient?",
+      "Is a refund guaranteed if I used the wrong alias?"
+    ],
+    "source": "JoPACC — CliQ FAQs · page 2",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=1"
+  },
+  {
+    "id": "cliq-return",
+    "topic": "cliq",
+    "title": "Returning a CliQ payment you received",
+    "text": "CliQ lets the recipient send back all or part of a payment to the original sender. The recipient initiates the return.",
+    "queries": [
+      "How do I return a CliQ payment I received?",
+      "Can I send back just part of a transfer?",
+      "Someone overpaid me on CliQ",
+      "Who starts a CliQ refund?"
+    ],
+    "source": "JoPACC — CliQ Services",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-services"
+  },
+  {
+    "id": "cliq-request",
+    "topic": "cliq",
+    "title": "Accepting or declining a CliQ payment request",
+    "text": "A CliQ request to pay asks the recipient to send a specific amount. The recipient can decline or accept the request. Accepting sends the money immediately to the requester.",
+    "queries": [
+      "What is a CliQ request to pay?",
+      "Does a payment request debit me automatically?",
+      "Can I decline a CliQ request?",
+      "When does the requester get paid?"
+    ],
+    "source": "JoPACC — CliQ Services",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-services"
+  },
+  {
+    "id": "cliq-qr",
+    "topic": "cliq",
+    "title": "Paying a merchant with a CliQ QR code",
+    "text": "At participating shops, the checkout terminal displays a QR code. The customer scans it with CliQ to pay the merchant instantly.",
+    "queries": [
+      "How do I pay a shop with CliQ?",
+      "Can I scan a QR code at checkout?",
+      "Where does the merchant’s CliQ code appear?",
+      "Are CliQ payments at a store instant?"
+    ],
+    "source": "JoPACC — CliQ Services",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-services"
+  },
+  {
+    "id": "cliq-confirmation",
+    "topic": "cliq",
+    "title": "Checking a CliQ recipient and confirming delivery",
+    "text": "With the recipient’s consent, CliQ can show their full name before the sender confirms a transfer. Once the payment arrives, CliQ can notify the sender that the recipient received it.",
+    "queries": [
+      "Can I see who I am paying on CliQ?",
+      "Does CliQ show the recipient’s full name?",
+      "How do I know they received my CliQ transfer?",
+      "Can I get a delivery notification from CliQ?"
+    ],
+    "source": "JoPACC — CliQ Services",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-services"
+  },
+  {
+    "id": "cliq-availability",
+    "topic": "cliq",
+    "title": "CliQ operating hours",
+    "text": "CliQ runs 24 hours a day, seven days a week. Transfers are available overnight and on weekends.",
+    "queries": [
+      "Does CliQ work on Fridays?",
+      "Can I use CliQ after banking hours?",
+      "Is CliQ available 24/7?",
+      "Can I transfer money at night or on weekends?"
+    ],
+    "source": "JoPACC — CliQ User Handbook, page 18",
+    "url": "https://www.jopacc.com/sites/default/files/2023-11/cliq_user_handbook.pdf#page=18"
+  },
+  {
+    "id": "cliq-mobile-transfer",
+    "topic": "cliq",
+    "title": "Sending a CliQ transfer to a mobile number",
+    "text": "The sender can use the mobile number linked to the recipient’s account in place of an IBAN. In the banking app, the sender selects CliQ, enters the number and amount, then reviews the payment details before confirming.",
+    "queries": [
+      "How do I send CliQ money to a phone number?",
+      "Can I transfer using just a mobile number?",
+      "Can a recipient’s number replace their IBAN?",
+      "Where do I enter the phone number in CliQ?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "iban-purpose",
+    "topic": "iban",
+    "title": "What an IBAN identifies",
+    "text": "An International Bank Account Number (IBAN) identifies a bank account in a standard format. It helps the sending bank check the destination account number and reduce the risk of a transfer being returned because of a numbering error.",
+    "queries": [
+      "What does IBAN stand for?",
+      "What is an IBAN used for?",
+      "Why do banks ask for an IBAN?",
+      "How does an IBAN help prevent transfer errors?"
+    ],
+    "source": "JoPACC — IBAN Confirmation",
+    "url": "https://www.jopacc.com/what-we-do/services-products/iban-confirmation"
+  },
+  {
+    "id": "iban-format",
+    "topic": "iban",
+    "title": "The structure of a Jordanian IBAN",
+    "text": "A Jordanian IBAN has 30 characters. It starts with JO, followed by two check digits, a four-character bank identifier and a four-digit branch code. The remaining characters identify the customer’s account.",
+    "queries": [
+      "How long is an IBAN in Jordan?",
+      "Why does a Jordanian IBAN start with JO?",
+      "Where are the check digits in an IBAN?",
+      "Which part of the IBAN identifies the bank and branch?"
+    ],
+    "source": "JoPACC — IBAN Confirmation",
+    "url": "https://www.jopacc.com/what-we-do/services-products/iban-confirmation"
+  },
+  {
+    "id": "iban-name",
+    "topic": "iban",
+    "title": "Checking the account holder’s name by IBAN",
+    "text": "JoPACC’s IBAN Confirmation service can show the account holder’s name in a bank or wallet app before a transfer. The name appears only if the account holder’s bank obtained their consent in advance.",
+    "queries": [
+      "Can I check the beneficiary’s name using an IBAN?",
+      "Why might the IBAN owner’s name be hidden?",
+      "Does IBAN Confirmation require consent?",
+      "Can a mobile wallet show the payee’s name before payment?"
+    ],
+    "source": "JoPACC — IBAN Confirmation",
+    "url": "https://www.jopacc.com/what-we-do/services-products/iban-confirmation"
+  },
+  {
+    "id": "iban-status",
+    "topic": "iban",
+    "title": "Checking whether an account is active",
+    "text": "Financial institutions can use JoPACC’s IBAN Confirmation service to check whether an account is active before sending a payment. Businesses making regular payments to individuals can access the service through their bank or mobile payment provider.",
+    "queries": [
+      "Can a bank check if an IBAN account is active?",
+      "Does IBAN Confirmation check account status?",
+      "How can businesses verify accounts for recurring payments?",
+      "Can a company use IBAN Confirmation through its bank?"
+    ],
+    "source": "JoPACC — IBAN Confirmation",
+    "url": "https://www.jopacc.com/what-we-do/services-products/iban-confirmation"
+  },
+  {
+    "id": "wallet-overview",
+    "topic": "wallet",
+    "title": "How JoMoPay connects mobile wallets",
+    "text": "JoMoPay is the system that connects mobile wallets in Jordan. It supports instant transfers between wallets and between wallets and bank accounts.",
+    "queries": [
+      "What is JoMoPay?",
+      "What does the mobile payments switch do?",
+      "How are electronic wallets connected?",
+      "What is the purpose of JoMoPay?"
+    ],
+    "source": "JoPACC — What is JoMoPay?",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/what-jomopay"
+  },
+  {
+    "id": "wallet-bank",
+    "topic": "wallet",
+    "title": "Moving money between a bank and a wallet",
+    "text": "A mobile wallet can send money to a bank account at a participating CliQ bank and receive funds from it. JoMoPay connects the wallet side of the transfer to CliQ.",
+    "queries": [
+      "Can I send money from my bank to a wallet?",
+      "Can I transfer from a wallet to a bank account?",
+      "Does CliQ work with mobile wallets?",
+      "Can a JoMoPay wallet receive a CliQ transfer?"
+    ],
+    "source": "JoPACC — JoMoPay services",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/mobile-payments-switch-jomopay/jomopay-services"
+  },
+  {
+    "id": "wallet-alias",
+    "topic": "wallet",
+    "title": "Ways to identify a wallet",
+    "text": "A name, a mobile number or an email address can serve as a wallet alias. An alias is a way to identify the wallet for a transfer.",
+    "queries": [
+      "Can my wallet alias be an email address?",
+      "What identifies my mobile wallet?",
+      "Which aliases can I set for my wallet?",
+      "Can someone use my phone number to send money to my wallet?"
+    ],
+    "source": "JoPACC — Mobile wallets",
+    "url": "https://www.jopacc.com/what-we-do/services-products/mobile-wallets"
+  },
+  {
+    "id": "wallet-request",
+    "topic": "wallet",
+    "title": "Requesting money through a wallet",
+    "text": "A wallet user can request money from a CliQ user or from another wallet user. The other person decides whether to accept the request and send the money.",
+    "queries": [
+      "Can I request money from a CliQ user through my wallet?",
+      "Who can receive a payment request from a wallet?",
+      "Does a JoMoPay request automatically take money?",
+      "Can one wallet ask another for payment?"
+    ],
+    "source": "JoPACC — Mobile wallets",
+    "url": "https://www.jopacc.com/what-we-do/services-products/mobile-wallets"
+  },
+  {
+    "id": "wallet-return",
+    "topic": "wallet",
+    "title": "Returning money received in a wallet",
+    "text": "The wallet recipient can use the return feature to send all or part of the original payment back to the sender. This avoids entering the destination details again.",
+    "queries": [
+      "Can I return part of a wallet payment?",
+      "I received a transfer by mistake in my wallet",
+      "Does JoMoPay allow partial refunds?",
+      "Can a wallet send a payment back to its sender?"
+    ],
+    "source": "JoPACC — Mobile wallets",
+    "url": "https://www.jopacc.com/what-we-do/services-products/mobile-wallets"
+  },
+  {
+    "id": "wallet-basic-phone",
+    "topic": "wallet",
+    "title": "Using JoMoPay on a basic phone",
+    "text": "JoPACC describes access through USSD messages on a basic phone with a subscription to a Jordanian mobile network. Check with your provider about the features it offers.",
+    "queries": [
+      "Can I use JoMoPay without a smartphone?",
+      "Do wallets support USSD?",
+      "Can I use a wallet on a basic mobile phone?",
+      "Do I need a smart phone for JoMoPay?",
+      "Can I use JoMoPay without an internet connection on my phone?"
+    ],
+    "source": "JoPACC — JoMoPay FAQs · page 2",
+    "url": "https://www.jopacc.com/faqs/jomopay-faqs?page=1"
+  },
+  {
+    "id": "wallet-reassigned-number",
+    "topic": "wallet",
+    "title": "A new number already linked to a wallet",
+    "text": "JoPACC’s wallet inquiry service on WhatsApp can identify the provider associated with a reassigned number. That provider handles the request to cancel the old wallet.",
+    "queries": [
+      "My new phone number already has a wallet",
+      "How do I remove an old wallet on a recycled SIM?",
+      "Which provider registered a wallet on my new number?",
+      "What if my new SIM is linked to a previous wallet?"
+    ],
+    "source": "JoPACC — JoMoPay FAQs · page 2",
+    "url": "https://www.jopacc.com/faqs/jomopay-faqs?page=1"
+  },
+  {
+    "id": "wallet-close",
+    "topic": "wallet",
+    "title": "Closing a wallet",
+    "text": "Only the company that provides the wallet can cancel it. Contact that provider directly to request closure.",
+    "queries": [
+      "Who can close my mobile wallet?",
+      "How do I cancel a wallet?",
+      "Can JoPACC delete my wallet?",
+      "How do I permanently shut down my wallet?"
+    ],
+    "source": "JoPACC — JoMoPay FAQs · page 2",
+    "url": "https://www.jopacc.com/faqs/jomopay-faqs?page=1"
+  },
+  {
+    "id": "wallet-lost-phone",
+    "topic": "wallet",
+    "title": "Protecting a wallet after losing a phone",
+    "text": "If the phone is lost or stolen, the wallet provider or one of its agents can freeze the wallet account. Contact the provider or its agent to request the freeze.",
+    "queries": [
+      "What if I lose my phone with my wallet on it?",
+      "How do I freeze a mobile wallet?",
+      "My phone was stolen and I have a wallet",
+      "Can a wallet agent block my account if my phone goes missing?"
+    ],
+    "source": "JoPACC — JoMoPay FAQs · page 2",
+    "url": "https://www.jopacc.com/faqs/jomopay-faqs?page=1"
+  },
+  {
+    "id": "wallet-unbanked",
+    "topic": "wallet",
+    "title": "Opening a wallet without a bank account",
+    "text": "A mobile wallet provides access to payment services for people without a bank account. A wallet provider handles enrollment separately from a bank.",
+    "queries": [
+      "Do I need a bank account to open a wallet?",
+      "Can an unbanked person use JoMoPay?",
+      "Can I get a wallet without a bank account?",
+      "Can someone with no bank use a mobile wallet?"
+    ],
+    "source": "JoPACC — JoMoPay user handbook, page 6",
+    "url": "https://www.jopacc.com/sites/default/files/2023-11/jomopay_user_handbook.pdf#page=6"
+  },
+  {
+    "id": "wallet-documents",
+    "topic": "wallet",
+    "title": "What to have ready for wallet registration",
+    "text": "The JoMoPay handbook lists identification such as a national ID card or passport, an active mobile number and a smartphone with an internet connection. Confirm the requirements with the provider.",
+    "queries": [
+      "Which documents do I need to open a wallet?",
+      "Can I use my passport for mobile wallet registration?",
+      "What ID do I need to register for JoMoPay?",
+      "What are the requirements to open a mobile wallet?"
+    ],
+    "source": "JoPACC — JoMoPay user handbook, page 5",
+    "url": "https://www.jopacc.com/sites/default/files/2023-11/jomopay_user_handbook.pdf#page=5"
+  },
+  {
+    "id": "wallet-registration",
+    "topic": "wallet",
+    "title": "Registering in the wallet app",
+    "text": "For online registration, use the chosen provider’s app to complete the form and attach the required identification. Review the details there, submit the request and wait for confirmation before using the wallet.",
+    "queries": [
+      "How do I open a wallet online?",
+      "How does wallet self registration work?",
+      "Can I sign up through a wallet app?",
+      "How do I set up my mobile wallet?"
+    ],
+    "source": "JoPACC — JoMoPay user handbook, page 16",
+    "url": "https://www.jopacc.com/sites/default/files/2023-11/jomopay_user_handbook.pdf#page=16"
+  },
+  {
+    "id": "wallet-count",
+    "topic": "wallet",
+    "title": "Two wallets and one phone number",
+    "text": "The JoMoPay handbook allows up to two wallets per person, with the same provider or different providers. They can share a number or use separate numbers. With a shared number, one wallet must be the default for incoming transfers.",
+    "queries": [
+      "How many mobile wallets can I have?",
+      "Can I register two wallets on one number?",
+      "Can both of my wallets be with the same provider?",
+      "What is the default wallet when a number is shared?"
+    ],
+    "source": "JoPACC — JoMoPay user handbook, page 3",
+    "url": "https://www.jopacc.com/sites/default/files/2023-11/jomopay_user_handbook.pdf#page=3"
+  },
+  {
+    "id": "wallet-interprovider",
+    "topic": "wallet",
+    "title": "Transfers between wallet providers",
+    "text": "JoMoPay supports instant transfers between wallets issued by different providers in Jordan. The sender and recipient can use different wallet companies.",
+    "queries": [
+      "Can I send money to a different wallet provider?",
+      "Can two wallets at different companies transfer money?",
+      "Do both wallets need the same operator?",
+      "Do transfers between providers work on JoMoPay?"
+    ],
+    "source": "JoPACC — JoMoPay services",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/mobile-payments-switch-jomopay/jomopay-services"
+  },
+  {
+    "id": "wallet-cash-deposit",
+    "topic": "wallet",
+    "title": "Adding cash through a wallet agent",
+    "text": "A wallet agent can accept a cash deposit into your wallet. Your provider’s website, app or customer service team can help locate an agent.",
+    "queries": [
+      "Where can I put cash into my wallet?",
+      "How do I deposit money into my wallet at an agent?",
+      "How do I top up a mobile wallet with cash?",
+      "Where can I find a wallet agent for cash in?"
+    ],
+    "source": "JoPACC — JoMoPay user handbook, page 18",
+    "url": "https://www.jopacc.com/sites/default/files/2023-11/jomopay_user_handbook.pdf#page=18"
+  },
+  {
+    "id": "wallet-cash-withdrawal",
+    "topic": "wallet",
+    "title": "Taking cash out through a wallet agent",
+    "text": "An agent of the wallet provider can process a cash withdrawal. The agent checks the customer’s identity as part of the withdrawal process.",
+    "queries": [
+      "Can I withdraw money from a wallet at an agent?",
+      "How can I get cash out of my wallet?",
+      "Does a wallet agent need to check my ID when I withdraw?",
+      "Where can I collect cash from a mobile wallet?"
+    ],
+    "source": "JoPACC — JoMoPay user handbook, page 22",
+    "url": "https://www.jopacc.com/sites/default/files/2023-11/jomopay_user_handbook.pdf#page=22"
+  },
+  {
+    "id": "wallet-cardless-atm",
+    "topic": "wallet",
+    "title": "Using a wallet at an ATM without a card",
+    "text": "Selected bank ATMs support cash deposits and withdrawals for mobile wallets without a card. The wallet receives a one-time code for the ATM transaction.",
+    "queries": [
+      "Can I use a wallet at an ATM without a card?",
+      "Can I deposit cash at an ATM into my wallet?",
+      "Do all ATMs support cardless wallet withdrawals?",
+      "How does cardless cash out from a wallet work?"
+    ],
+    "source": "JoPACC — Mobile wallet services",
+    "url": "https://www.jopacc.com/what-we-do/services-products/mobile-wallet-payments/mobile-wallet-payments-services"
+  },
+  {
+    "id": "bills-availability",
+    "topic": "bills",
+    "title": "When eFAWATEERcom is available",
+    "text": "eFAWATEERcom is Jordan’s electronic bill payment service. Online bill payments are available around the clock.",
+    "queries": [
+      "Can I pay a bill at night?",
+      "What is eFAWATEERcom?",
+      "When is eFAWATEERcom open?",
+      "Are online bill payments available 24 hours a day?"
+    ],
+    "source": "JoPACC — Bill payment",
+    "url": "https://www.jopacc.com/what-we-do/services-products/bill-payment"
+  },
+  {
+    "id": "bills-categories",
+    "topic": "bills",
+    "title": "Bills you can pay",
+    "text": "eFAWATEERcom covers participating billers in categories such as water, electricity, telecom, education and government services. The specific biller must be available in the service.",
+    "queries": [
+      "Can I pay my electricity bill online?",
+      "What kind of bills can I pay with eFAWATEERcom?",
+      "Can I use eFAWATEERcom for water and telecom bills?",
+      "Does eFAWATEERcom include education and government payments?"
+    ],
+    "source": "JoPACC — Bill payment",
+    "url": "https://www.jopacc.com/what-we-do/services-products/bill-payment"
+  },
+  {
+    "id": "bills-app",
+    "topic": "bills",
+    "title": "Paying through a bank or wallet app",
+    "text": "Participating bank and wallet apps integrate eFAWATEERcom. An in-app bill payment is processed immediately and deducted from the selected bank account or wallet balance.",
+    "queries": [
+      "Can I pay bills from a mobile wallet?",
+      "How fast is a bill payment in my banking app?",
+      "Can I use my bank app for eFAWATEERcom?",
+      "Which account is debited for an in-app bill payment?"
+    ],
+    "source": "JoPACC — eFAWATEERcom payment channels",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/bill-payment-system-efawateercom/efawateercom-payment-channels"
+  },
+  {
+    "id": "bills-channels",
+    "topic": "bills",
+    "title": "Bill payment options beyond a mobile app",
+    "text": "Other eFAWATEERcom channels include online banking, ATMs, bank branches, Jordan Post offices and participating agents or kiosks.",
+    "queries": [
+      "Where can I pay bills without an app?",
+      "Can I pay a bill at the post office?",
+      "Are ATMs and branches eFAWATEERcom payment channels?",
+      "Can I use online banking or a kiosk for bills?"
+    ],
+    "source": "JoPACC — eFAWATEERcom FAQs",
+    "url": "https://www.jopacc.com/faqs/efawateercom-faqs"
+  },
+  {
+    "id": "bills-inquiry",
+    "topic": "bills",
+    "title": "Looking up a bill before payment",
+    "text": "The eFAWATEERcom service in a mobile wallet can show the amount due before payment. The same wallet service can then pay the bill.",
+    "queries": [
+      "Can I check a bill amount before paying?",
+      "How do I look up the value of a bill in my wallet?",
+      "Does eFAWATEERcom show the amount due?",
+      "Can I inquire about an unpaid bill through a wallet?"
+    ],
+    "source": "JoPACC — Mobile wallet services",
+    "url": "https://www.jopacc.com/what-we-do/services-products/mobile-wallet-payments/mobile-wallet-payments-services"
+  },
+  {
+    "id": "cliq-send",
+    "topic": "cliq",
+    "title": "Sending a transfer with CliQ",
+    "text": "In a participating bank’s app, select CliQ. The recipient can be identified by an alias, registered phone number, email or IBAN. Enter the amount, review the destination and complete confirmation in the bank’s app.",
+    "queries": [
+      "How do I send money with CliQ?",
+      "What are the steps for a CliQ transfer?",
+      "Can I use an IBAN to make a CliQ transfer?",
+      "How does sending a CliQ payment work?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  }
+]

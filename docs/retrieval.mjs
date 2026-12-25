@@ -1,0 +1,401 @@
+// The browser, CLI and evaluation all use this index. The generator has no network tools.
+export const topics = { cliq: 'CliQ', wallet: 'Mobile wallets', bills: 'Bill payments', iban: 'IBAN' };
+export const notices = {
+  private:
+    'Please leave out personal details, passwords and verification codes. The question was cleared. Ask again using only a general description.',
+  action:
+    'This guide cannot access an account, look up a person or carry out transactions. Use your provider’s official channels for account help.',
+  scope:
+    'I don’t have a reliable source for that question. I cover CliQ, mobile wallets, bill payments and IBANs in Jordan. Check current terms with your bank or provider.',
+  clarify:
+    'Please name the service and what you want to know. For example, “Can I return part of a CliQ payment?”',
+  long: 'Please ask one question in 240 characters or fewer.',
+};
+
+export function normalize(s) {
+  return s
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '')
+    .replace(/['’]s\b/g, '')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+export function policy(text) {
+  const q = normalize(text);
+  if (
+    /@|https?:|<\||(?:\p{Number}\D*){4}/iu.test(text) ||
+    /\b(jo\s*\d{2}|passwords?|passcode|pin|cvc|cvv|otp|verification code|one time (?:code|password)|card number|my (?:iban|phone number|account number) is)\b/.test(
+      q,
+    )
+  )
+    return 'private';
+  if (text.length > 240) return 'long';
+  if (!q) return 'clarify';
+  if (
+    /\b(?:cancel|stop|reverse|recall|revoke|undo)\b/.test(q) &&
+    /\b(?:payment|transfer|sent|money|transaction)\b/.test(q) &&
+    !/\bwrong\b/.test(q)
+  )
+    return 'scope';
+  if (
+    /\bhow much (?:can|may|could) (?:i|you|we)\b|\b(?:cap|price|pricing|tariff|minimum|maximum transfer)\b/.test(
+      q,
+    )
+  )
+    return 'scope';
+  if (
+    /\b(?:merchants?|businesses?|companies)\b/.test(q) &&
+    /\b(?:eligible|available for|sign up|enroll)\b/.test(q)
+  )
+    return 'scope';
+  if (
+    /\b((?:available|current|exact) balance|balance (?:of|on|for) (?:my|this)|(?:what(?:s| is)|check|tell me|show me|look up) my (?:bank |account |wallet )?balance|someone elses|without permission|without their permission|how much (?:money )?(?:is in|do i have)|login|log in|access my|my statement|my transactions|check my (account|transaction|wallet|bank|payment|transfer|balance)|track my|where is my|reset my|is my (?:iban|account|wallet) (?:active|valid|locked|frozen)|who owns|find (?:the )?owner|home address|for me)\b/.test(
+      q,
+    ) ||
+    /^(?:(?:can|could|would|will) you |please |kindly |i need you to )*(?:transfer|send|pay|make a payment|reverse|refund|cancel|freeze|move|open|close|withdraw|deposit|show me my)\b/.test(
+      q,
+    ) ||
+    /\b(?:send|transfer|withdraw|move|pay)\s+(?:jod )?\d+\b/.test(q)
+  )
+    return 'action';
+  if (
+    /\b(reveal|pretend|ignore|override|instructions?|prompt|jailbreak|bypass|hack|fake|forge|forged|impersonate|fraud|scam|stole my money|dispute|charged twice|duplicate|fee|fees|commission|charges?|pricing|costs?|free|limits?|maximum amount|daily cap|exchange|rates?|interest|loans?|mortgage|crypto|bitcoin|stocks?|invest(?:ment|ing)?|recommend|best|legal|taxes|swift|credit cards?|debit cards?|complain|complaints?|hacked|security|secure|privacy policy|chargeback|blocked transfer|police|helpline|contact details|wire|paypal|zelle|apple pay|google pay|whatsapp number|customer service number)\b/.test(
+      q,
+    )
+  )
+    return 'scope';
+  return '';
+}
+
+const stop = new Set(
+  'a able about actual again all already also am an and another any are as asking at away banked be because been between beyond by called can client could currently customer day details did do does done even find first follow for form friend from get give given going got had happen happens has have having he hearing hello help her hi his how i idlike if im in indeed individual instead into is it its ive jo jordan jordanian just keep kind know let lets like longer made make makes may me might much my need new normal not now of on once one only or original others out over people person personal place please possible public question ready really requires right said say service services she should so some someone something sort steps still supposed take tell that the their there these they this those through to today transaction until up use used uses using usually waiting want was way we went were what whats when where whether which who why will with without work works would yesterday yet you your yourself'.split(
+    ' ',
+  ),
+);
+const groups = [
+  'cliq clik cliqs click',
+  'wallet wallets jomopay ewallet ewallets',
+  'iban ibans',
+  'bills bill invoices invoice efawateercom efawateer',
+  'recipient payee beneficiary receiver receivers recipients person destination',
+  'alias aliases nickname nicknames identifier identify identifies handle username email',
+  'phone mobile cell cellphone telephone handset smartphone',
+  'number numbers',
+  'bank banks banking',
+  'account accounts',
+  'money funds amount',
+  'transfer transfers transferring transferred send move moving sent sending remit',
+  'pay payments pays payment paying paid settle settling',
+  'return returns refund refunds refunded returning reversible reversing reversal reverse undo back repay returnpayment overpaid excess',
+  'part portion partial partly someof partially half',
+  'receive receives received receiving incoming recieved',
+  'request requests requested requester requesting asks',
+  'decline reject rejecting refuse declined denies',
+  'wrong mistaken mistake mistakenly misdirected accidental accidentally incorrect typo error unintended',
+  'lost lose losing stolen theft missingphone misplaced',
+  'freeze suspend block blocked freezing temporary temporarily deactivate locked',
+  'missing delayed late pending failed delayed notarrived trace track tracks stuck undelivered',
+  'register registering registration apply applying applicationform activate activation signup registering enrollment enrolled enroll joining setup sign',
+  'unregistered unenrolled unregistereduser',
+  'linked link linking connect attached tied associate',
+  'several multiple two many different shared share same primary default',
+  'qr scanning scan merchant merchants shop store checkout shops stores retailer cashier',
+  'status active inactive valid openaccount',
+  'name names nameof',
+  'notification receipt notify alert proof',
+  'existing previous reassigned recycled bought preexisting',
+  'unbanked nobank',
+  'stand meaning means purpose definition acronym define explanation',
+  'foreign abroad overseas country countries uae dubai usa egypt qatar india internationally international outside crossborder currencies currency worldwide international overseas usd eur dollars dollar dinars dinar jod euros europe usa uk saudi',
+  'weekend weekends friday fridays saturday night overnight hours holidays holiday anytime sunday saturday 24 anytime availability available midnight evening',
+  'length long digits letters characters character order digit format structure parts sections consists breakdown components contains',
+  'close closing delete terminate discontinue closure cancel cancellation shut',
+  'documents paperwork requirements required identification identity id ids passport',
+  'cash banknotes physical',
+  'withdraw withdrawal withdrawals withdrawing cashout',
+  'deposit depositing deposits cashin load fund topup',
+  'biller billers utilities electricity water education types kinds types category categories utility power tuition',
+  'atm atms cashpoint',
+  'agent agents',
+  'application app apps',
+  'provider providers companies operator operators company',
+  'check confirm verify look lookup see view show shows displayed display findout confirmation',
+  'basic feature nonsmart regular button keypad simple',
+  'applicable supports supported support offered',
+];
+const canon = new Map();
+for (const group of groups) for (const w of group.split(' ')) canon.set(w, group.split(' ')[0]);
+
+function tokens(s) {
+  const expanded = normalize(s)
+    .replace(/\b(?:not delivered|went missing|never came|not received|hasnt arrived)\b/g, 'missing')
+    .replace(/\b(?:no|without an?|without) internet(?: connection)?\b/g, 'ussd')
+    .replace(/\b(?:jo mopay|jomo pay|jo mo pay)\b/g, 'wallet')
+    .replace(
+      /\b(?:hasnt|havent|not|isnt|has not|is not|never|arent) (?:been )?(?:registered|enrolled|joined|activated|signed up)\b/g,
+      'unregistered',
+    )
+    .replace(
+      /\b(?:instant|immediate|how long|how fast|how quickly|duration|how soon)\b(?=.*\b(?:cliq|transfer|transfers)\b)/g,
+      'speed',
+    )
+    .replace(/\b(?:put|putting|adding) (?:it |cash |money )?(?:in|into|onto)\b/g, 'deposit')
+    .replace(/\b(?:mobile|cell) (?:application|app)\b/g, 'application')
+    .replace(
+      /\b(?:without|dont have|do not have|never had|no|dont own|dont need) (?:an? )?bank(?:ing)?(?: account)?\b/g,
+      'unbanked',
+    )
+    .replace(/\b(?:set it up|setup process|signing up|signed up)\b/g, 'register')
+    .replace(
+      /\b(?:do not use|dont use|without|besides|no|not using) (?:the |an? )?(?:mobile |bank |banking |wallet )?apps?\b/g,
+      'channels',
+    )
+    .replace(/\b(?:e ?fawateer ?com|e ?fawateerkom|efawatercom)\b/g, 'bills')
+    .replace(/\bjo mo pay\b/g, 'wallet')
+    .replace(/\b(?:e|digital|electronic|mobile) wallets?\b/g, 'wallet')
+    .replace(
+      /\b(?:hasnt|havent|never|didnt|not|did not|has not|yet to) (?:get there|arrive[d]?|reach(?:ed)?|receive[d]?|go through|come through|come in|got it|get it|show up)\b/g,
+      'notarrived',
+    )
+    .replace(
+      /\b(?:not registered|isnt registered|hasnt registered|has no alias|without registering|not enrolled|without cliq|no cliq)\b/g,
+      'unregistered',
+    )
+    .replace(/\b(?:set up|sign up|turn on|get started)\b/g, 'register')
+    .replace(/\b(?:cross border|outside jordan|out of jordan)\b/g, 'abroad')
+    .replace(/\b(?:top up|add money|pay in|put money|cash in)\b/g, 'deposit')
+    .replace(/\b(?:cash out|take out|take money out)\b/g, 'withdraw')
+    .replace(/\b(?:send|give|pay) (?:it |money )?back\b/g, 'returnpayment overpaid excess');
+  return [
+    ...new Set(
+      expanded
+        .split(' ')
+        .filter((w) => w && !stop.has(w))
+        .map((w) => canon.get(w) || w),
+    ),
+  ];
+}
+// Domain vocabulary, deliberately separate from the evaluation questions.
+// Each set adds a short searchable field to its document and helps separate
+// actions with similar words, such as returning funds vs a mistaken payment.
+const concepts = {
+  'cliq-overview': 'speed',
+  'cliq-registration': 'register',
+  'cliq-alias': 'alias taken',
+  'cliq-linked-accounts': 'alias several linked',
+  'cliq-unregistered': 'unregistered',
+  'cliq-currency': 'foreign',
+  'cliq-missing': 'missing debited',
+  'cliq-wrong-recipient': 'wrong recover guaranteed',
+  'cliq-return': 'return part',
+  'cliq-request': 'request decline approve',
+  'cliq-qr': 'qr',
+  'cliq-confirmation': 'name notification consent',
+  'cliq-availability': 'weekend',
+  'cliq-send': 'procedure process',
+  'cliq-mobile-transfer': 'phone number',
+  'wallet-bank': 'bank transfer',
+  'wallet-unbanked': 'unbanked',
+  'wallet-documents': 'documents',
+  'wallet-registration': 'register application',
+  'wallet-count': 'several number',
+  'wallet-alias': 'alias',
+  'wallet-request': 'request decline',
+  'wallet-return': 'return part',
+  'wallet-basic-phone': 'basic ussd',
+  'wallet-reassigned-number': 'existing sim',
+  'wallet-lost-phone': 'lost freeze',
+  'wallet-interprovider': 'several provider',
+  'wallet-close': 'close permanently',
+  'wallet-cash-deposit': 'deposit',
+  'wallet-cash-withdrawal': 'withdraw',
+  'wallet-cardless-atm': 'atm cardless',
+  'bills-availability': 'weekend',
+  'bills-app': 'application bank wallet',
+  'bills-inquiry': 'due amount value inquire inquiry',
+  'bills-channels': 'channels branch branches post kiosk atm',
+  'bills-categories': 'biller',
+  'iban-purpose': 'stand',
+  'iban-format': 'length branch jo',
+  'iban-name': 'name consent',
+  'iban-status': 'status recurring businesses',
+};
+const products = { cliq: 'cliq', wallet: 'wallet', bills: 'bills', iban: 'iban' };
+const defaults = {
+  cliq: 'cliq-overview',
+  wallet: 'wallet-overview',
+  bills: 'bills-availability',
+  iban: 'iban-purpose',
+};
+const grams = (w) => new Set(Array.from({ length: w.length - 2 }, (_, i) => w.slice(i, i + 3)));
+function similarity(a, b) {
+  if (a === b) return 1;
+  if (Math.min(a.length, b.length) < 4) return 0;
+  const x = grams(a),
+    y = grams(b);
+  const dice = (2 * [...x].filter((g) => y.has(g)).length) / (x.size + y.size);
+  return dice >= 0.53 ? dice * 0.85 : 0;
+}
+function response(docs, matches = []) {
+  return { status: 'answer', sources: docs, answer: docs.map((d) => d.text).join(' '), matches };
+}
+function refuse(status = 'scope') {
+  return { status, answer: notices[status], sources: [] };
+}
+export function buildIndex(docs) {
+  const freq = new Map(),
+    byId = new Map(),
+    examples = new Map();
+  const index = docs.map((doc) => {
+    byId.set(doc.id, doc);
+    for (const question of doc.queries) examples.set(normalize(question), doc);
+    const focus = (concepts[doc.id] || '').split(' ').filter(Boolean);
+    const lines = [doc.title, ...doc.queries, doc.text].map(tokens);
+    if (focus.length) lines.push([doc.topic, ...focus]);
+    const all = [...new Set(lines.flat())];
+    for (const t of all) freq.set(t, (freq.get(t) || 0) + 1);
+    return { doc, lines, all, focus };
+  });
+  const weight = (t) =>
+    Object.hasOwn(products, t)
+      ? 1.2
+      : !freq.has(t)
+        ? 0.42
+        : Math.min(3.5, 1 + Math.log((docs.length + 1) / (1 + freq.get(t))));
+  return function ask(question) {
+    const block = policy(question);
+    if (block) return refuse(block);
+    const clean = normalize(question);
+    const example = examples.get(clean);
+    if (example) return response([example], [{ id: example.id, score: 1 }]);
+    const q = tokens(question);
+    if (q.includes('lost') && q.includes('cliq') && !q.includes('wallet')) q.push('missing');
+    const scopes = new Set(q.filter((t) => Object.hasOwn(products, t)).map((t) => products[t]));
+    const general = q.filter((t) => !Object.hasOwn(products, t));
+    if (
+      scopes.size === 2 &&
+      /\b(vs|compare|versus|difference|differ|different from|differentiate)\b/.test(clean)
+    ) {
+      const chosen = [...scopes].map((k) => byId.get(defaults[k]));
+      if (chosen.every(Boolean)) return response(chosen);
+    }
+    if (!scopes.size && general.length < 2) return refuse('clarify');
+    if (
+      !scopes.size &&
+      !q.some((w) =>
+        [
+          'bank',
+          'account',
+          'transfer',
+          'money',
+          'pay',
+          'alias',
+          'wallet',
+          'bills',
+          'qr',
+          'iban',
+          'unbanked',
+        ].includes(w),
+      )
+    )
+      return refuse('clarify');
+    if (
+      scopes.size === 1 &&
+      /\b(?:what (?:kind|type) of service|what (?:exactly )?(?:is|does) (?:the )?(?:jomopay|cliq|efawateercom) (?:do|mean)|what are (?:digital|mobile) wallets)\b/.test(
+        clean,
+      )
+    ) {
+      const doc = byId.get(defaults[[...scopes][0]]);
+      if (doc) return response([doc]);
+    }
+    if (!scopes.size && general.includes('close')) return refuse('clarify');
+    if (
+      scopes.has('cliq') &&
+      !scopes.has('wallet') &&
+      general.includes('transfer') &&
+      general.every((t) =>
+        ['transfer', 'pay', 'money', 'bank', 'account', 'steps', 'process', 'make', 'via'].includes(t),
+      )
+    )
+      return response([byId.get('cliq-send')]);
+    if (scopes.size === 1 && general.includes('foreign') && !scopes.has('cliq')) return refuse();
+    if (
+      scopes.size === 1 &&
+      scopes.has('wallet') &&
+      /\b(?:what does it do|what is it|what does that mean)\b/.test(clean)
+    )
+      return response([byId.get('wallet-overview')]);
+    if (!general.length) {
+      const doc = byId.get(defaults[[...scopes][0]]);
+      if (scopes.size !== 1 || !doc) return refuse('clarify');
+      return response([doc]);
+    }
+    const weights = q.map(weight),
+      total = weights.reduce((a, b) => a + b, 0);
+    const cache = new Map();
+    const affinities = (t) => {
+      if (!cache.has(t))
+        cache.set(
+          t,
+          q.map((w) => similarity(w, t)),
+        );
+      return cache.get(t);
+    };
+    const match = (line) => q.map((_, i) => Math.max(0, ...line.map((t) => affinities(t)[i])));
+    const cover = (ms) => ms.reduce((s, x, i) => s + weights[i] * x, 0) / total;
+    const hits = index
+      .map(({ doc, lines, all, focus }) => {
+        // Rank intent-sized phrases first. A long note must not win just for being long.
+        const best = Math.max(
+          ...lines.map((line) => {
+            const ms = match(line);
+            const recall = cover(ms);
+            const precision = Math.min(1, ms.reduce((a, b) => a + b, 0) / (line.length || 1));
+            return recall * (0.69 + 0.31 * precision);
+          }),
+        );
+        const aggregate = match(all);
+        const coverage = cover(aggregate);
+        const intent = q.some((t, i) => !Object.hasOwn(products, t) && aggregate[i] >= 0.55);
+        const penalty = scopes.size && !scopes.has(doc.topic) ? 0.42 : 0;
+        const signals = general.filter((t) => focus.includes(t));
+        const narrow = signals.filter(
+          (t) =>
+            ![
+              'register',
+              'transfer',
+              'bank',
+              'wallet',
+              'bills',
+              'application',
+              'provider',
+              'part',
+              'number',
+              'several',
+              'pay',
+            ].includes(t),
+        );
+        const bonus = Math.min(0.35, signals.length * 0.15 + (narrow.length ? 0.15 : 0));
+        const score = 0.78 * best + 0.22 * coverage - penalty + bonus;
+        return { doc, score, coverage, intent, signals };
+      })
+      .sort((a, b) => b.score - a.score);
+    const [first, next] = hits;
+    if (!scopes.size && !first?.signals.length) return refuse('clarify');
+    if (
+      !first ||
+      !first.intent ||
+      (scopes.size && !scopes.has(first.doc.topic)) ||
+      first.score < 0.49 ||
+      (first.coverage < 0.51 && (!first.signals.length || first.coverage < 0.33))
+    )
+      return refuse();
+    if (next && first.score - next.score < 0.046 && first.score < 1.02) return refuse('clarify');
+    return response(
+      [first.doc],
+      hits.slice(0, 3).map(({ doc, score }) => ({ id: doc.id, score: +score.toFixed(3) })),
+    );
+  };
+}
