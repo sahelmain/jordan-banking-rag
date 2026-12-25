@@ -28,7 +28,7 @@ jobs:
       - run: npm run build
       - run: node --check dist/app.mjs && node --check dist/generator.mjs
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
   publish:
@@ -45,4 +45,4 @@ jobs:
     steps:
       - name: Publish on GitHub Pages
         id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
