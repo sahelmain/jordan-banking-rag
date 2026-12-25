@@ -1,5 +1,5 @@
 import { buildIndex, topics } from './retrieval.mjs';
-import { promptFor, supported } from './grounding.mjs';
+import { promptFor, extractAnswer } from './grounding.mjs';
 
 const $ = (s) => document.querySelector(s);
 const text = (tag, value, cls) => {
@@ -156,14 +156,25 @@ function showAnswer() {
         try {
           const draft = (await engine.generate(promptFor(question, result), signal)).trim();
           if (signal.aborted) return;
-          if (supported(draft, result)) {
+          const summary = extractAnswer(draft, result);
+          if (summary === result.answer) {
             gen.replaceChildren(
-              text('small', 'AI summary · Check against the source note below'),
-              text('p', draft),
+              text(
+                'small',
+                'On-device AI selected the full source note' + (result.sources.length > 1 ? 's.' : '.'),
+              ),
+            );
+          } else if (summary) {
+            gen.replaceChildren(
+              text('small', 'AI summary · Excerpt from the cited guidance below'),
+              text('p', summary),
             );
           } else
             gen.replaceChildren(
-              text('small', 'The draft did not pass the evidence check. Showing the source note.'),
+              text(
+                'small',
+                'Showing the original guidance because the AI draft could not be verified.',
+              ),
             );
         } catch {
           if (!signal.aborted)
@@ -185,7 +196,7 @@ function showAnswer() {
     trace.append(
       text(
         'p',
-        'Search compares your words with English questions and notes, giving more weight to distinctive terms. The cited text is a human-readable summary of the source. An optional local model can write a shorter answer using that evidence.',
+        'Search compares your words with English questions and notes, giving more weight to distinctive terms. The cited text is a human-readable summary of the source. The optional local model selects relevant sentences from these notes. The app checks the wording and keeps conditions and warnings.',
         'excerpt',
       ),
     );

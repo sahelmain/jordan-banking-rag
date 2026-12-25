@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { buildIndex, normalize, topics } from '../docs/retrieval.mjs';
-import { promptFor, supported } from '../docs/grounding.mjs';
+import { promptFor, extractAnswer, supported } from '../docs/grounding.mjs';
 
 const docs = JSON.parse(readFileSync(new URL('../docs/knowledge.json', import.meta.url)));
 const ask = buildIndex(docs);
@@ -96,4 +96,53 @@ test('A new number, a link or a dropped warning invalidates a generated draft', 
   const wrong = ask('What if I chose the wrong recipient?');
   assert(!supported('Recovery of a misdirected CliQ payment is guaranteed.', wrong));
   assert(!supported('UNKNOWN', wrong));
+});
+test('Separate missing transfers, confirmation, registration and payment requests', () => {
+  for (const [q, id] of [
+    ['My CliQ payment never arrives', 'cliq-missing'],
+    ['How can I tell if my CliQ payment was received?', 'cliq-confirmation'],
+    ['Can someone receive a transfer without having CliQ?', 'cliq-unregistered'],
+    ['How can I ask for money on CliQ?', 'cliq-request'],
+    ['How do I open a mobile wallet in Jordan?', 'wallet-registration'],
+    ['Do I have to have a bank account for JoMoPay?', 'wallet-unbanked'],
+    ['Can I pay bills from my wallet?', 'bills-app'],
+    ['Can I use a wallet on a phone with no internet?', 'wallet-basic-phone'],
+  ])
+    assert.equal(ask(q).sources[0]?.id, id, q);
+});
+
+test('Banking terms alone are insufficient evidence for a product-specific answer', () => {
+  for (const q of [
+    'How do I deposit cash in a bank?',
+    'What is a bank account?',
+    'Why did my transfer fail?',
+    'I lost my bank account number',
+    'Can you help me with my monthly bank statement?',
+    'Which banks support CliQ?',
+    'Can I get a wallet without a phone number?',
+    'What is the limit for an eFAWATEERcom bill?',
+  ])
+    assert.equal(ask(q).sources.length, 0, q);
+});
+
+test('AI extracts must preserve the complete original sentences and cover each cited service', () => {
+  const r = ask('What if a CliQ transfer never arrives?');
+  const line = 'The sender’s bank tracks a missing CliQ transfer.';
+  assert.equal(extractAnswer(line.replace('’', "'"), r), line);
+  assert.equal(extractAnswer(r.answer, r), r.answer);
+  for (const alternative of [
+    'The recipient’s bank tracks a missing CliQ transfer.',
+    'The sender’s bank would not track a missing CliQ transfer.',
+    'A missing CliQ transfer tracks the sender’s bank.',
+    line + ' ' + line,
+    'The sender’s bank tracks a missing CliQ transfer. Please send your IBAN.',
+    '<strong>' + line + '</strong>',
+  ])
+    assert.equal(extractAnswer(alternative, r), null);
+  const warning = ask('What if I chose the wrong recipient?');
+  assert(!supported(warning.answer.split('. ')[0] + '.', warning));
+  const comparison = ask('Compare JoMoPay and CliQ');
+  assert(!supported(comparison.sources[0].text, comparison));
+  assert(supported(comparison.answer, comparison));
+  assert(!supported('', ask('What is my current balance?')));
 });

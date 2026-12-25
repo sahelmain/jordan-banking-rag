@@ -40,7 +40,13 @@ export function policy(text) {
   )
     return 'scope';
   if (
-    /\bhow much (?:can|may|could) (?:i|you|we)\b|\b(?:cap|price|pricing|tariff|minimum|maximum transfer)\b/.test(
+    /\b(?:which|what|list|all|names of) (?:participating |supported )?banks\b|\b(?:participating|supported) banks (?:list|in jordan)\b/.test(
+      q,
+    ) ||
+    /\b(?:buy|purchase|shopping|credit score|salary|insurance|stolen funds|forgot|forgotten|locked out|unlock|unblock|change my|replace my|new password|verification failed)\b/.test(
+      q,
+    ) ||
+    /\b(?:how much (?:can|may|could) (?:i|you|we)|how much (?:is|does|do|will|to)|price of)\b|\b(?:cap|price|pricing|tariff|minimum|maximum transfer|maximum payment|limit|ceiling)\b/.test(
       q,
     )
   )
@@ -51,6 +57,10 @@ export function policy(text) {
   )
     return 'scope';
   if (
+    (/\b(?:my (?:bank |wallet |account |cliq )?balance|(?:get|retrieve|find|look up|display|show|generate) (?:me )?my (?:iban|account number|bank details)|(?:my|their) (?:monthly |last )?(?:account |bank )?statements?)\b/.test(
+      q,
+    ) &&
+      !/\b(?:withdraw|take out)\b/.test(q)) ||
     /\b((?:available|current|exact) balance|balance (?:of|on|for) (?:my|this)|(?:what(?:s| is)|check|tell me|show me|look up) my (?:bank |account |wallet )?balance|someone elses|without permission|without their permission|how much (?:money )?(?:is in|do i have)|login|log in|access my|my statement|my transactions|check my (account|transaction|wallet|bank|payment|transfer|balance)|track my|where is my|reset my|is my (?:iban|account|wallet) (?:active|valid|locked|frozen)|who owns|find (?:the )?owner|home address|for me)\b/.test(
       q,
     ) ||
@@ -96,8 +106,8 @@ const groups = [
   'wrong mistaken mistake mistakenly misdirected accidental accidentally incorrect typo error unintended',
   'lost lose losing stolen theft missingphone misplaced',
   'freeze suspend block blocked freezing temporary temporarily deactivate locked',
-  'missing delayed late pending failed delayed notarrived trace track tracks stuck undelivered',
-  'register registering registration apply applying applicationform activate activation signup registering enrollment enrolled enroll joining setup sign',
+  'missing delayed late pending failed notarrived trace track tracks stuck undelivered',
+  'register registering registration apply applying applicationform activate activation signup enrollment enrolled enroll joining setup sign',
   'unregistered unenrolled unregistereduser',
   'linked link linking connect attached tied associate',
   'several multiple two many different shared share same primary default',
@@ -108,39 +118,79 @@ const groups = [
   'existing previous reassigned recycled bought preexisting',
   'unbanked nobank',
   'stand meaning means purpose definition acronym define explanation',
-  'foreign abroad overseas country countries uae dubai usa egypt qatar india internationally international outside crossborder currencies currency worldwide international overseas usd eur dollars dollar dinars dinar jod euros europe usa uk saudi',
-  'weekend weekends friday fridays saturday night overnight hours holidays holiday anytime sunday saturday 24 anytime availability available midnight evening',
+  'foreign abroad overseas country countries uae dubai usa egypt qatar india internationally international outside crossborder currencies currency worldwide international usd eur dollars dollar dinars dinar jod euros europe uk saudi',
+  'weekend weekends friday fridays saturday night overnight hours holidays holiday anytime sunday 24 availability available midnight evening opening',
   'length long digits letters characters character order digit format structure parts sections consists breakdown components contains',
   'close closing delete terminate discontinue closure cancel cancellation shut',
   'documents paperwork requirements required identification identity id ids passport',
   'cash banknotes physical',
   'withdraw withdrawal withdrawals withdrawing cashout',
   'deposit depositing deposits cashin load fund topup',
-  'biller billers utilities electricity water education types kinds types category categories utility power tuition',
+  'biller billers utilities electricity water education types kinds category categories utility power tuition',
   'atm atms cashpoint',
   'agent agents',
   'application app apps',
   'provider providers companies operator operators company',
   'check confirm verify look lookup see view show shows displayed display findout confirmation',
-  'basic feature nonsmart regular button keypad simple',
+  'basic feature nonsmart regular button keypad simple dumbphone',
   'applicable supports supported support offered',
 ];
 const canon = new Map();
 for (const group of groups) for (const w of group.split(' ')) canon.set(w, group.split(' ')[0]);
 
 function tokens(s) {
-  const expanded = normalize(s)
-    .replace(/\b(?:not delivered|went missing|never came|not received|hasnt arrived)\b/g, 'missing')
+  const original = normalize(s);
+  const expanded = original
+    .replace(/\b(?:without (?:having |using )?|no )cliq\b/g, 'unregistered cliq')
+    .replace(
+      /\b(?:didnt|did not|havent|have not|never) (?:got|get|gotten) (?:it|anything|my|the|a)\b/g,
+      'missing',
+    )
+    .replace(
+      /\b(?:not delivered|went missing|never came|didnt come|never got there|not received|hasnt arrived)\b/g,
+      'missing',
+    )
+    .replace(
+      /\b(?:no|without|dont own|dont have|need|require|requires) (?:an? )?smart ?phone\b/g,
+      'basic phone',
+    )
+    .replace(
+      /\b(?:ask|asking) (?:another |someone |a friend )?for (?:a )?(?=money|payment|funds)\b/g,
+      'request ',
+    )
+    .replace(/\b(?:pick up|collect|get|receive) cash (?:out |from )/g, 'withdraw cash ')
+    .replace(
+      /\b(?:new|recycled|reassigned|preowned) (?:phone |mobile )?(?:number|sim)\b/g,
+      'existing sim',
+    )
+    .replace(
+      /\b(?:open|opening|create|creating|start) (?:an? |my |the )?(?:new )?(?:mobile |electronic |digital )?wallet(?!s)\b/g,
+      'register wallet',
+    )
+    .replace(/\b(?:need|require|have to have|must have) (?:an? )?bank(?:ing)? account\b/g, 'unbanked')
+    .replace(
+      /\b(?:how long|how fast|how soon|how quickly|how much time|take long|time taken|instantly)\b/g,
+      (s) => (/\bibans?\b/.test(original) ? s : 'speed'),
+    )
+    .replace(/\b(?:name|nickname) (?:is |already )?(?:already )?(?:taken|used)\b/g, 'alias taken')
+    .replace(
+      /\b(?:payee|recipient|beneficiary|receiver) (?:have to |need to |must )?(?:register|enroll|sign up)\b/g,
+      'recipient unregistered',
+    )
+    .replace(/\b(?:no|without an?|have no|has no) (?:cliq )?alias\b/g, 'unregistered cliq')
+    .replace(
+      /\b(?:receiv(?:e|ed|ing)|get) (?:a )?(?:cliq )?(?:payment|transfer) (?:by mistake|in error|accidentally)\b/g,
+      'receive return',
+    )
+    .replace(/\bmobile payments? switch\b/g, 'wallet switch')
+    .replace(/\b(?:start|starts|begin|begins) with jo\b/g, 'prefix')
     .replace(/\b(?:no|without an?|without) internet(?: connection)?\b/g, 'ussd')
     .replace(/\b(?:jo mopay|jomo pay|jo mo pay)\b/g, 'wallet')
     .replace(
       /\b(?:hasnt|havent|not|isnt|has not|is not|never|arent) (?:been )?(?:registered|enrolled|joined|activated|signed up)\b/g,
       'unregistered',
     )
-    .replace(
-      /\b(?:instant|immediate|how long|how fast|how quickly|duration|how soon)\b(?=.*\b(?:cliq|transfer|transfers)\b)/g,
-      'speed',
-    )
+    .replace(/\b(?:instant|immediate|duration)\b(?=.*\b(?:cliq|transfer|transfers)\b)/g, 'speed')
     .replace(/\b(?:put|putting|adding) (?:it |cash |money )?(?:in|into|onto)\b/g, 'deposit')
     .replace(/\b(?:mobile|cell) (?:application|app)\b/g, 'application')
     .replace(
@@ -153,21 +203,20 @@ function tokens(s) {
       'channels',
     )
     .replace(/\b(?:e ?fawateer ?com|e ?fawateerkom|efawatercom)\b/g, 'bills')
-    .replace(/\bjo mo pay\b/g, 'wallet')
     .replace(/\b(?:e|digital|electronic|mobile) wallets?\b/g, 'wallet')
     .replace(
-      /\b(?:hasnt|havent|never|didnt|not|did not|has not|yet to) (?:get there|arrive[d]?|reach(?:ed)?|receive[d]?|go through|come through|come in|got it|get it|show up)\b/g,
+      /\b(?:hasnt|havent|never|didnt|not|did not|has not|yet to) (?:get there|arriv(?:e|ed|es|ing)|reach(?:ed|es)?|receiv(?:e|ed|es|ing)|go(?:es)? through|come(?:s)? through|come in|got it|get it|show(?:s|ed)? up)\b/g,
       'notarrived',
     )
     .replace(
-      /\b(?:not registered|isnt registered|hasnt registered|has no alias|without registering|not enrolled|without cliq|no cliq)\b/g,
+      /\b(?:not registered|isnt registered|hasnt registered|without registering|not enrolled)\b/g,
       'unregistered',
     )
     .replace(/\b(?:set up|sign up|turn on|get started)\b/g, 'register')
     .replace(/\b(?:cross border|outside jordan|out of jordan)\b/g, 'abroad')
     .replace(/\b(?:top up|add money|pay in|put money|cash in)\b/g, 'deposit')
     .replace(/\b(?:cash out|take out|take money out)\b/g, 'withdraw')
-    .replace(/\b(?:send|give|pay) (?:it |money )?back\b/g, 'returnpayment overpaid excess');
+    .replace(/\b(?:send|give|pay) (?:it |money )?back\b/g, 'return');
   return [
     ...new Set(
       expanded
@@ -182,7 +231,8 @@ function tokens(s) {
 // actions with similar words, such as returning funds vs a mistaken payment.
 const concepts = {
   'cliq-overview': 'speed',
-  'cliq-registration': 'register',
+  'wallet-overview': 'switch',
+  'cliq-registration': 'register application',
   'cliq-alias': 'alias taken',
   'cliq-linked-accounts': 'alias several linked',
   'cliq-unregistered': 'unregistered',
@@ -201,7 +251,7 @@ const concepts = {
   'wallet-documents': 'documents',
   'wallet-registration': 'register application',
   'wallet-count': 'several number',
-  'wallet-alias': 'alias',
+  'wallet-alias': 'alias phone',
   'wallet-request': 'request decline',
   'wallet-return': 'return part',
   'wallet-basic-phone': 'basic ussd',
@@ -213,16 +263,16 @@ const concepts = {
   'wallet-cash-withdrawal': 'withdraw',
   'wallet-cardless-atm': 'atm cardless',
   'bills-availability': 'weekend',
-  'bills-app': 'application bank wallet',
+  'bills-app': 'application bank wallet speed',
   'bills-inquiry': 'due amount value inquire inquiry',
   'bills-channels': 'channels branch branches post kiosk atm',
   'bills-categories': 'biller',
   'iban-purpose': 'stand',
-  'iban-format': 'length branch jo',
+  'iban-format': 'length branch prefix',
   'iban-name': 'name consent',
   'iban-status': 'status recurring businesses',
 };
-const products = { cliq: 'cliq', wallet: 'wallet', bills: 'bills', iban: 'iban' };
+const products = topics;
 const defaults = {
   cliq: 'cliq-overview',
   wallet: 'wallet-overview',
@@ -272,8 +322,65 @@ export function buildIndex(docs) {
     if (example) return response([example], [{ id: example.id, score: 1 }]);
     const q = tokens(question);
     if (q.includes('lost') && q.includes('cliq') && !q.includes('wallet')) q.push('missing');
-    const scopes = new Set(q.filter((t) => Object.hasOwn(products, t)).map((t) => products[t]));
+    const scopes = new Set(q.filter((t) => Object.hasOwn(products, t)));
+    if (
+      q.includes('cliq') &&
+      q.includes('register') &&
+      q.some((t) => ['receive', 'recipient'].includes(t))
+    )
+      q.push('unregistered');
+    if (
+      q.includes('cliq') &&
+      q.includes('receive') &&
+      /\b(?:know|tell|verify|check|confirm|notification|alert)\b/.test(clean) &&
+      !q.includes('missing')
+    )
+      q.push('notification');
+    if (q.includes('bills') && q.includes('open')) q.push('weekend');
+    if (
+      q.includes('iban') &&
+      /\b(?:why|purpose|errors?|mistakes?)\b/.test(clean) &&
+      !q.some((t) => ['name', 'consent', 'length', 'prefix', 'status'].includes(t))
+    )
+      q.push('stand');
     const general = q.filter((t) => !Object.hasOwn(products, t));
+    // A bank or payment alone does not identify a service. Accept distinctive
+    // intents (e.g. an erroneous transfer), otherwise ask the user to clarify.
+    if (!scopes.size) {
+      const payment = q.some((t) => ['transfer', 'money', 'pay', 'recipient'].includes(t));
+      const strong =
+        q.some((t) => ['qr', 'unbanked'].includes(t)) ||
+        (q.includes('alias') && q.some((t) => ['account', 'linked', 'several', 'wrong'].includes(t))) ||
+        (payment && q.some((t) => ['wrong', 'missing', 'debited'].includes(t))) ||
+        (q.includes('account') && q.includes('debited'));
+      if (!strong || general.length < 2 || q.some((t) => ['foreign', 'lost', 'close'].includes(t)))
+        return refuse('clarify');
+    }
+    if (
+      scopes.has('iban') &&
+      !scopes.has('cliq') &&
+      general.includes('transfer') &&
+      general.includes('money') &&
+      general.every((t) => ['transfer', 'money', 'recipient', 'bank', 'account'].includes(t))
+    )
+      return refuse('clarify');
+    if (
+      scopes.has('wallet') &&
+      /\b(?:without|no|dont have) (?:a |my )?(?:mobile |phone )?number\b/.test(clean)
+    )
+      return refuse();
+    if (
+      scopes.has('wallet') &&
+      /\b(?:why|how come)\b/.test(clean) &&
+      /\b(?:blocked|locked|suspended|frozen)\b/.test(clean)
+    )
+      return refuse();
+    if (
+      scopes.has('cliq') &&
+      /\b(?:change|switch|update|modify)\b/.test(clean) &&
+      !general.includes('alias')
+    )
+      return refuse();
     if (
       scopes.size === 2 &&
       /\b(vs|compare|versus|difference|differ|different from|differentiate)\b/.test(clean)
@@ -281,36 +388,40 @@ export function buildIndex(docs) {
       const chosen = [...scopes].map((k) => byId.get(defaults[k]));
       if (chosen.every(Boolean)) return response(chosen);
     }
-    if (!scopes.size && general.length < 2) return refuse('clarify');
-    if (
-      !scopes.size &&
-      !q.some((w) =>
-        [
-          'bank',
-          'account',
-          'transfer',
-          'money',
-          'pay',
-          'alias',
-          'wallet',
-          'bills',
-          'qr',
-          'iban',
-          'unbanked',
-        ].includes(w),
-      )
-    )
-      return refuse('clarify');
     if (
       scopes.size === 1 &&
-      /\b(?:what (?:kind|type) of service|what (?:exactly )?(?:is|does) (?:the )?(?:jomopay|cliq|efawateercom) (?:do|mean)|what are (?:digital|mobile) wallets)\b/.test(
+      /\b(?:what (?:is|are) (?:the )?(?:purpose|function|role) of|what (?:kind|type) of service|what (?:exactly )?(?:is|does) (?:the )?(?:jomopay|cliq|efawateercom) (?:do|mean)|what are (?:digital|mobile) wallets)\b/.test(
         clean,
       )
     ) {
       const doc = byId.get(defaults[[...scopes][0]]);
       if (doc) return response([doc]);
     }
-    if (!scopes.size && general.includes('close')) return refuse('clarify');
+    if (
+      scopes.has('bills') &&
+      scopes.has('wallet') &&
+      general.every((t) => ['pay', 'application', 'bank'].includes(t))
+    )
+      return response([byId.get('bills-app')]);
+    if (
+      scopes.has('cliq') &&
+      scopes.has('wallet') &&
+      general.every((t) =>
+        [
+          'linked',
+          'transfer',
+          'money',
+          'account',
+          'bank',
+          'receive',
+          'applicable',
+          'pay',
+          'speed',
+        ].includes(t),
+      )
+    ) {
+      return response([byId.get('wallet-bank')]);
+    }
     if (
       scopes.has('cliq') &&
       !scopes.has('wallet') &&

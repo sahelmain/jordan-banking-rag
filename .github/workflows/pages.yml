@@ -24,6 +24,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run eval -- --check
+      - run: npm run eval:holdback -- --check
       - run: npm run build
       - run: node --check dist/app.mjs && node --check dist/generator.mjs
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
