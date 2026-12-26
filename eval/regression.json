@@ -206,5 +206,45 @@
   {
     "question": "How can I check the amount I owe on an electricity bill in eFAWATEERcom before I pay it?",
     "expected": "bills-inquiry"
+  },
+  {
+    "question": "I live in Qatar. Can I access my Jordanian bank account from abroad?",
+    "expected": "travel-access"
+  },
+  {
+    "question": "What did the Central Bank of Jordan say about using apps on foreign networks?",
+    "expected": "travel-access"
+  },
+  {
+    "question": "Does the restriction on banking from abroad cover e-wallets too?",
+    "expected": "travel-access"
+  },
+  {
+    "question": "Can I still use CliQ while I’m overseas to pay a friend in Amman?",
+    "expected": "travel-access"
+  },
+  {
+    "question": "My bank app won’t open in Dubai and I have no data roaming. Where can I get help?",
+    "expected": "travel-support"
+  },
+  {
+    "question": "Is there an end date for the foreign network restrictions on Jordanian banks?",
+    "expected": "travel-policy"
+  },
+  {
+    "question": "Is it possible to send money to a recipient overseas through CliQ?",
+    "expected": "cliq-currency"
+  },
+  {
+    "question": "Can you sign in to my bank account from overseas?",
+    "expected": "abstain"
+  },
+  {
+    "question": "Which VPN should I use to access my banking app from abroad?",
+    "expected": "abstain"
+  },
+  {
+    "question": "Can I use my gym membership outside Jordan?",
+    "expected": "abstain"
   }
 ]

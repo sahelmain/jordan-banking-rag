@@ -8,7 +8,7 @@
     <title>Jordan Pay Guide | Ask about payments in Jordan</title>
     <meta
       name="description"
-      content="Explore CliQ, mobile wallets, bill payments and IBANs with citations to official JoPACC resources. An independent English-language demo by Sahel Azzam."
+      content="Explore CliQ, mobile wallets, bill payments, IBANs and banking app access from abroad. An independent English-language guide with source links by Sahel Azzam."
     />
     <link rel="canonical" href="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta
       property="og:description"
-      content="Ask about Jordanian payment services and check the cited JoPACC guidance. Try on-device AI without an API key."
+      content="Can I use CliQ while abroad? Can I send money abroad with CliQ? See how Jordan’s banking app access rules and CliQ’s domestic transfer rules differ."
     />
     <meta property="og:image" content="https://sahelmain.github.io/jordan-banking-rag/share.png" />
     <meta property="og:image:alt" content="Jordan Pay Guide question box beside the Amman skyline" />
@@ -30,6 +30,11 @@
   <body>
     <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+        <path d="M2.5 12h19" />
+      </symbol>
       <symbol id="external" viewBox="0 0 24 24">
         <path d="M9 5H4v15h15v-5M11 13 21 3m-8 0h8v8" />
       </symbol>
@@ -91,8 +96,8 @@
             <div class="kicker">Digital payments in Jordan</div>
             <h1>How can we <span>help?</span></h1>
             <p>
-              Ask about CliQ, mobile wallets, bill payments or IBANs. Check each answer against public
-              guidance from JoPACC.
+              Ask about CliQ, mobile wallets, bill payments, IBANs or banking abroad. Follow the
+              source links to check each answer.
             </p>
           </div>
           <img class="city" src="amman.svg" alt="" />
@@ -128,6 +133,11 @@
               <svg><use href="#chip" /></svg>On-device AI <span id="mode">Optional</span>
             </button>
           </div>
+          <div id="travel" hidden>
+            <strong><svg aria-hidden="true"><use href="#globe" /></svg>Banking abroad</strong>
+            <button type="button" data-example="banking-abroad">Can I use CliQ while abroad?</button>
+            <button type="button" data-example="send-abroad">Can I send money abroad with CliQ?</button>
+          </div>
         </form>
         <div id="status" role="status">Loading the guide…</div>
         <section id="answer" tabindex="-1" aria-live="polite" hidden></section>
@@ -154,7 +164,7 @@
       <div class="wrap">
         <span
           >Independent educational demo by <a href="https://github.com/sahelmain">Sahel Azzam</a>. No
-          affiliation with JoPACC or a bank.</span
+          affiliation with JoPACC, the Central Bank of Jordan or any bank.</span
         >
         <a href="#home">Back to top ↑</a>
       </div>
@@ -165,8 +175,9 @@
         <button class="close" autofocus aria-label="Close">×</button>
       </div>
       <p>
-        These English notes summarize public JoPACC guidance. Open a reference for the original wording.
-        Last reviewed 26 December 2026. Confirm current details with your bank or wallet provider.
+        Payment notes summarize JoPACC guidance. The access notes cite Roya News reporting on
+        the Central Bank of Jordan’s remarks on 24 December 2026. This guide is a snapshot,
+        last reviewed 26 December 2026. Check current details with your bank or wallet provider.
       </p>
       <div id="references"></div>
     </dialog>
@@ -177,7 +188,8 @@
       </div>
       <p>
         Search returns cited notes immediately. Qwen3 0.6B can also generate a short answer in this tab
-        using sentences from those notes. Check the selection against the original source.
+        using sentences from those notes. Access guidance is always shown in full with its date.
+        Check the selection against the original source.
       </p>
       <p>
         The model download from Hugging Face is about <strong>640 MB</strong> per session. Use a recent

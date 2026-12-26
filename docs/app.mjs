@@ -1,4 +1,4 @@
-import { buildIndex, topics } from './retrieval.mjs';
+import { buildIndex, topics, trustedSource } from './retrieval.mjs';
 import { promptFor, extractAnswer } from './grounding.mjs';
 
 const $ = (s) => document.querySelector(s);
@@ -52,11 +52,7 @@ function suggest() {
     glyph.append(icon(d.topic));
     const q = d.queries[0];
     btn.append(glyph, label, text('span', q), icon('arrow'));
-    btn.onclick = () => {
-      input.value = q;
-      fitInput();
-      showAnswer();
-    };
+    btn.onclick = () => runExample(q);
     $('#cards').append(btn);
   }
   $('#suggestions').hidden = false;
@@ -102,7 +98,24 @@ function fitInput() {
   input.style.height = 'auto';
   input.style.height = Math.min(input.scrollHeight, 144) + 'px';
 }
+// Only named examples can be opened from a link. Never copy user input to a URL.
+const travelExamples = [...document.querySelectorAll('#travel button')];
+function clearExample() {
+  if (travelExamples.some((button) => location.hash === '#' + button.dataset.example))
+    history.replaceState(null, '', location.pathname + location.search);
+}
+function runExample(question, fromLink = false) {
+  if (!fromLink) clearExample();
+  input.value = question;
+  fitInput();
+  showAnswer();
+}
+function openLinkedExample() {
+  const example = travelExamples.find((button) => location.hash === '#' + button.dataset.example);
+  if (example && ask) runExample(example.textContent.trim(), true);
+}
 function reset() {
+  clearExample();
   turn?.abort();
   box.replaceChildren();
   box.hidden = true;
@@ -121,6 +134,7 @@ function showAnswer() {
   const { signal } = turn;
   const result = ask(question);
   const ok = result.status === 'answer';
+  const travel = result.sources[0]?.topic === 'travel';
   if (result.status === 'private') {
     input.value = '';
     fitInput();
@@ -134,7 +148,9 @@ function showAnswer() {
   clear.onclick = reset;
   const title = ok
     ? result.sources.length > 1
-      ? 'Comparing services'
+      ? travel
+        ? 'Using CliQ while abroad'
+        : 'Comparing services'
       : result.sources[0].title
     : {
         private: 'Protect your information',
@@ -146,7 +162,8 @@ function showAnswer() {
   heading.append(text('h2', title), clear);
   box.append(heading);
   if (ok) {
-    if (model) {
+    // The date, exception and provider check must stay together even in AI mode.
+    if (model && !travel) {
       const gen = text('div', '', 'gen');
       gen.append(text('small', 'Generating an answer on your device…'));
       box.append(gen);
@@ -161,7 +178,8 @@ function showAnswer() {
             gen.replaceChildren(
               text(
                 'small',
-                'On-device AI selected the full source note' + (result.sources.length > 1 ? 's.' : '.'),
+                'On-device AI selected the full source note' +
+                  (result.sources.length > 1 ? 's.' : '.'),
               ),
             );
           } else if (summary) {
@@ -185,6 +203,8 @@ function showAnswer() {
       });
     }
     result.sources.forEach((d, i) => {
+      if (travel && result.sources.length > 1)
+        box.append(text('h3', i === 0 ? d.title : 'Where the money can go'));
       const para = text('p', d.text);
       box.append(para);
       const a = sourceLink(d);
@@ -196,16 +216,22 @@ function showAnswer() {
     trace.append(
       text(
         'p',
-        'Search compares your words with English questions and notes, giving more weight to distinctive terms. The cited text is a human-readable summary of the source. The optional local model selects relevant sentences from these notes. The app checks the wording and keeps conditions and warnings.',
+        travel
+          ? 'The guide distinguishes the network you use to open your app from the destination of a transfer. It shows the full dated access note, even in AI mode. It cannot check your account or your provider’s current policy.'
+          : 'Search compares your words with English questions and notes, giving more weight to distinctive terms. The cited text summarizes the source. The optional local model selects relevant sentences from these notes. The app checks the wording and keeps conditions and warnings.',
         'excerpt',
       ),
     );
     if (result.matches?.length > 1) {
       trace.append(
-        text('small', 'Closest topics in order of relevance. Only the linked notes above were used.'),
+        text(
+          'small',
+          'Closest topics in order of relevance. Only the linked notes above were used.',
+        ),
       );
       const list = document.createElement('ol');
-      for (const m of result.matches) list.append(text('li', docs.find((d) => d.id === m.id).title));
+      for (const m of result.matches)
+        list.append(text('li', docs.find((d) => d.id === m.id).title));
       trace.append(list);
     }
     box.append(trace);
@@ -226,6 +252,7 @@ input.onkeydown = (e) => {
   }
 };
 input.oninput = () => {
+  clearExample();
   fitInput();
   turn?.abort();
   box.hidden = true;
@@ -302,8 +329,7 @@ try {
   const data = await fetch('./knowledge.json');
   if (!data.ok) throw Error('Missing source file');
   docs = await data.json();
-  for (const d of docs)
-    if (new URL(d.url).origin !== 'https://www.jopacc.com') throw Error('Unexpected source');
+  if (!docs.every(trustedSource)) throw Error('Unexpected source');
   ask = buildIndex(docs);
   const links = new Map(docs.map((d) => [d.url, d]));
   $('#references').append(...Array.from(links.values(), sourceLink));
@@ -312,6 +338,10 @@ try {
   suggest();
   $('#status').hidden = true;
   $('#submit').disabled = false;
+  for (const button of travelExamples) button.onclick = () => runExample(button.textContent.trim());
+  $('#travel').hidden = false;
+  window.addEventListener('hashchange', openLinkedExample);
+  openLinkedExample();
 } catch {
   $('#status').textContent = 'Could not load the sources. Please check your connection and reload.';
 }

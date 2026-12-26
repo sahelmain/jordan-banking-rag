@@ -36,6 +36,8 @@ export function extractAnswer(draft, result) {
       if (canonical(line) === proposed[accepted.length]) accepted.push(line);
       else if (condition.test(line)) return null;
     }
+    // Preserve the date, restrictions and qualifications of travel guidance together.
+    if (note.topic === 'travel' && accepted.length - start !== original.length) return null;
     // Do not lose one of the services in a comparison.
     if (accepted.length === start) return null;
   }

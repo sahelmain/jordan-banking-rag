@@ -1,12 +1,29 @@
 // The browser, CLI and evaluation all use this index. The generator has no network tools.
-export const topics = { cliq: 'CliQ', wallet: 'Mobile wallets', bills: 'Bill payments', iban: 'IBAN' };
+const products = { cliq: 'CliQ', wallet: 'Mobile wallets', bills: 'Bill payments', iban: 'IBAN' };
+export const topics = { ...products, travel: 'Access abroad' };
+
+// The dated CBJ guidance is a reported interview. Only that specific article is
+// allowed alongside the existing JoPACC references.
+export function trustedSource(doc) {
+  if (doc.topic === 'travel')
+    return (
+      doc.url ===
+      'https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/'
+    );
+  try {
+    const url = new URL(doc.url);
+    return url.origin === 'https://www.jopacc.com' && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
 export const notices = {
   private:
     'Please leave out personal details, passwords and verification codes. The question was cleared. Ask again using only a general description.',
   action:
     'This guide cannot access an account, look up a person or carry out transactions. Use your provider’s official channels for account help.',
   scope:
-    'I don’t have a reliable source for that question. I cover CliQ, mobile wallets, bill payments and IBANs in Jordan. Check current terms with your bank or provider.',
+    'I don’t have a reliable source for that question. I cover CliQ, mobile wallets, bill payments, IBANs and app access abroad. Check current terms with your bank or provider.',
   clarify:
     'Please name the service and what you want to know. For example, “Can I return part of a CliQ payment?”',
   long: 'Please ask one question in 240 characters or fewer.',
@@ -22,6 +39,74 @@ export function normalize(s) {
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
+// A customer's location and a transfer's destination are different. Keep these
+// dated notes out of the general ranking so "foreign" alone cannot trigger one.
+function travelIntent(q) {
+  const cliq = /\bcliq\b/.test(q);
+  const access =
+    /\b(?:access|connect|log ?in|sign ?in|open|banking apps?|bank apps?|mobile banking|online banking|wallet apps?)\b/.test(
+      q,
+    );
+  const authority = /\b(?:cbj|central bank of jordan)\b/.test(q);
+  const rule =
+    /\b(?:bans?|banned|restrict\w*|block\w*|lift\w*|ruling|decision|rules?|curbs?)\b/.test(q);
+  const roaming =
+    /\b(?:roaming|jordanian (?:sim|line|number)|foreign (?:networks?|sim|wi fi|wifi))\b/.test(q);
+  const away =
+    /\b(?:abroad|overseas|outside (?:of )?(?:jordan|the kingdom|the country)|out of jordan|travel(?:l?ing)?|in another country|from (?:a )?foreign country|expats?|expatriates?|(?:outside|foreign|external) access)\b/.test(
+      q,
+    );
+  const location =
+    /\b(in|from) (?:the )?(?:dubai|uae|saudi arabia|egypt|qatar|uk|us|usa|europe|germany|canada)\b/.exec(
+      q,
+    );
+  const noLine =
+    /\b(?:without|no|dont have|do not have|cant use|cannot use|unavailable|isnt available|no longer have)\b/.test(
+      q,
+    ) && /\b(?:sim|line|roaming|jordanian number)\b/.test(q);
+  const banking = /\b(?:banks?|banking|e ?wallets?|wallets?|jomopay)\b/.test(q);
+  if (!cliq && !banking && !authority && !(noLine && (away || location || q.includes('jordanian'))))
+    return;
+  if (!away && !roaming && !location && !(authority && rule && (access || banking))) return;
+  if (
+    /\b(?:atm|cash|lost|stolen|missing|wrong|refund|dispute|register|registration|sign up|open (?:a |an |a new )?(?:bank account|mobile wallet))\b/.test(
+      q,
+    )
+  )
+    return;
+  // "Send money abroad" is only about the destination. "Send money while
+  // abroad" also needs the access rule, even if the recipient is in Jordan.
+  const traveler =
+    /\b(?:while|when|im|i am|living|working|travelling|traveling|visiting|from|currently|use cliq) (?:im |i am )?(?:abroad|overseas|outside|out of jordan)\b/.test(
+      q,
+    ) ||
+    location?.[1] === 'from' ||
+    (location &&
+      /\b(?:while|im|i am|i live|living|currently|sender is|can someone|use cliq) $/.test(
+        q.slice(0, location.index),
+      ));
+  const transfer =
+    /\b(?:send\w*|transfer\w*|recipient|beneficiary|currency|currencies|international payments?|remit\w*)\b/.test(
+      q,
+    );
+  if (transfer && !traveler && !roaming && !access) return;
+  if (
+    !cliq &&
+    !access &&
+    !rule &&
+    !roaming &&
+    !noLine &&
+    !/\b(?:apps?|wallets?|jomopay|banking|my bank)\b/.test(q)
+  )
+    return;
+  if (noLine) return 'travel-support';
+  if (
+    rule &&
+    /\b(?:why|until|long|when|permanent|temporary|end|lift\w*|expire\w*|reason)\b/.test(q)
+  )
+    return 'travel-policy';
+  return 'travel-access';
+}
 export function policy(text) {
   const q = normalize(text);
   if (
@@ -33,6 +118,11 @@ export function policy(text) {
     return 'private';
   if (text.length > 240) return 'long';
   if (!q) return 'clarify';
+  if (
+    /\b(?:vpn|proxy|spoof|circumvent|workaround|evade|get around|bypass)\b/.test(q) ||
+    (/\bnon jordanians?\b/.test(q) && travelIntent(q))
+  )
+    return 'scope';
   if (
     /\b(?:cancel|stop|reverse|recall|revoke|undo)\b/.test(q) &&
     /\b(?:payment|transfer|sent|money|transaction)\b/.test(q) &&
@@ -61,7 +151,15 @@ export function policy(text) {
       q,
     ) &&
       !/\b(?:withdraw|take out)\b/.test(q)) ||
-    /\b((?:available|current|exact) balance|balance (?:of|on|for) (?:my|this)|(?:what(?:s| is)|check|tell me|show me|look up) my (?:bank |account |wallet )?balance|someone elses|without permission|without their permission|how much (?:money )?(?:is in|do i have)|login|log in|access my|my statement|my transactions|check my (account|transaction|wallet|bank|payment|transfer|balance)|track my|where is my|reset my|is my (?:iban|account|wallet) (?:active|valid|locked|frozen)|who owns|find (?:the )?owner|home address|for me)\b/.test(
+    (/\b(?:login|log in|sign in|access my)\b/.test(q) &&
+      (!travelIntent(q) ||
+        /\b(?:you|please|kindly|for me|someone|somebody)\b|^(?:log ?in|sign in|access my)\b/.test(
+          q,
+        ))) ||
+    /\b(?:can|could|would|will) you (?:please )?make (?:me )?a (?:cliq )?(?:transfer|payment)\b/.test(
+      q,
+    ) ||
+    /\b((?:available|current|exact) balance|balance (?:of|on|for) (?:my|this)|(?:what(?:s| is)|check|tell me|show me|look up) my (?:bank |account |wallet )?balance|someone elses|without permission|without their permission|how much (?:money )?(?:is in|do i have)|my statement|my transactions|check my (account|transaction|wallet|bank|payment|transfer|balance)|track my|where is my|reset my|is my (?:iban|account|wallet) (?:active|valid|locked|frozen)|who owns|find (?:the )?owner|home address|for me)\b/.test(
       q,
     ) ||
     /^(?:(?:can|could|would|will) you |please |kindly |i need you to )*(?:transfer|send|pay|make a payment|reverse|refund|cancel|freeze|move|open|close|withdraw|deposit|show me my)\b/.test(
@@ -167,7 +265,10 @@ function tokens(s) {
       /\b(?:open|opening|create|creating|start) (?:an? |my |the )?(?:new )?(?:mobile |electronic |digital )?wallet(?!s)\b/g,
       'register wallet',
     )
-    .replace(/\b(?:need|require|have to have|must have) (?:an? )?bank(?:ing)? account\b/g, 'unbanked')
+    .replace(
+      /\b(?:need|require|have to have|must have) (?:an? )?bank(?:ing)? account\b/g,
+      'unbanked',
+    )
     .replace(
       /\b(?:how long|how fast|how soon|how quickly|how much time|take long|time taken|instantly)\b/g,
       (s) => (/\bibans?\b/.test(original) ? s : 'speed'),
@@ -272,7 +373,6 @@ const concepts = {
   'iban-name': 'name consent',
   'iban-status': 'status recurring businesses',
 };
-const products = topics;
 const defaults = {
   cliq: 'cliq-overview',
   wallet: 'wallet-overview',
@@ -296,28 +396,35 @@ function refuse(status = 'scope') {
 }
 export function buildIndex(docs) {
   const freq = new Map(),
-    byId = new Map(),
+    byId = new Map(docs.map((doc) => [doc.id, doc])),
     examples = new Map();
-  const index = docs.map((doc) => {
-    byId.set(doc.id, doc);
-    for (const question of doc.queries) examples.set(normalize(question), doc);
-    const focus = (concepts[doc.id] || '').split(' ').filter(Boolean);
-    const lines = [doc.title, ...doc.queries, doc.text].map(tokens);
-    if (focus.length) lines.push([doc.topic, ...focus]);
-    const all = [...new Set(lines.flat())];
-    for (const t of all) freq.set(t, (freq.get(t) || 0) + 1);
-    return { doc, lines, all, focus };
-  });
+  const index = docs
+    .filter((doc) => doc.topic !== 'travel')
+    .map((doc) => {
+      for (const question of doc.queries) examples.set(normalize(question), doc);
+      const focus = (concepts[doc.id] || '').split(' ').filter(Boolean);
+      const lines = [doc.title, ...doc.queries, doc.text].map(tokens);
+      if (focus.length) lines.push([doc.topic, ...focus]);
+      const all = [...new Set(lines.flat())];
+      for (const t of all) freq.set(t, (freq.get(t) || 0) + 1);
+      return { doc, lines, all, focus };
+    });
   const weight = (t) =>
     Object.hasOwn(products, t)
       ? 1.2
       : !freq.has(t)
         ? 0.42
-        : Math.min(3.5, 1 + Math.log((docs.length + 1) / (1 + freq.get(t))));
+        : Math.min(3.5, 1 + Math.log((index.length + 1) / (1 + freq.get(t))));
   return function ask(question) {
     const block = policy(question);
     if (block) return refuse(block);
     const clean = normalize(question);
+    const travel = travelIntent(clean);
+    if (travel) {
+      const chosen = [byId.get(travel)];
+      if (/\bcliq\b/.test(clean)) chosen.push(byId.get('cliq-currency'));
+      return chosen.every(Boolean) ? response(chosen) : refuse();
+    }
     const example = examples.get(clean);
     if (example) return response([example], [{ id: example.id, score: 1 }]);
     const q = tokens(question);
@@ -350,7 +457,8 @@ export function buildIndex(docs) {
       const payment = q.some((t) => ['transfer', 'money', 'pay', 'recipient'].includes(t));
       const strong =
         q.some((t) => ['qr', 'unbanked'].includes(t)) ||
-        (q.includes('alias') && q.some((t) => ['account', 'linked', 'several', 'wrong'].includes(t))) ||
+        (q.includes('alias') &&
+          q.some((t) => ['account', 'linked', 'several', 'wrong'].includes(t))) ||
         (payment && q.some((t) => ['wrong', 'missing', 'debited'].includes(t))) ||
         (q.includes('account') && q.includes('debited'));
       if (!strong || general.length < 2 || q.some((t) => ['foreign', 'lost', 'close'].includes(t)))
@@ -427,7 +535,9 @@ export function buildIndex(docs) {
       !scopes.has('wallet') &&
       general.includes('transfer') &&
       general.every((t) =>
-        ['transfer', 'pay', 'money', 'bank', 'account', 'steps', 'process', 'make', 'via'].includes(t),
+        ['transfer', 'pay', 'money', 'bank', 'account', 'steps', 'process', 'make', 'via'].includes(
+          t,
+        ),
       )
     )
       return response([byId.get('cliq-send')]);

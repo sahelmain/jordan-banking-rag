@@ -1,21 +1,28 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { buildIndex, normalize, topics } from '../docs/retrieval.mjs';
+import { buildIndex, normalize, topics, trustedSource } from '../docs/retrieval.mjs';
 import { promptFor, extractAnswer, supported } from '../docs/grounding.mjs';
 
 const docs = JSON.parse(readFileSync(new URL('../docs/knowledge.json', import.meta.url)));
 const ask = buildIndex(docs);
-test('Every note has a stable ID, English text and a JoPACC citation', () => {
+test('Every note has a stable ID, English text and the right source for its topic', () => {
   const seen = new Set();
   assert.equal(new Set(docs.map((x) => x.id)).size, docs.length);
   for (const d of docs) {
     assert(Object.hasOwn(topics, d.topic));
     assert.match(d.id, /^[a-z-]+$/);
-    assert(d.text.length > 30 && d.source.startsWith('JoPACC'));
+    assert(d.text.length > 30 && trustedSource(d));
     assert.doesNotMatch(JSON.stringify(d), /\p{Script=Arabic}/u);
     const u = new URL(d.url);
-    assert.equal(u.origin, 'https://www.jopacc.com');
+    if (d.topic === 'travel') {
+      assert.match(d.source, /^Roya News .*24 Dec 2026/);
+      assert.match(d.text, /24 December 2026/);
+      assert.equal(u.origin, 'https://en.royanews.com');
+    } else {
+      assert(d.source.startsWith('JoPACC'));
+      assert.equal(u.origin, 'https://www.jopacc.com');
+    }
     assert.equal(u.username, '');
     assert.equal(u.password, '');
     for (const q of d.queries) {
@@ -24,6 +31,72 @@ test('Every note has a stable ID, English text and a JoPACC citation', () => {
       assert.equal(ask(q).sources[0]?.id, d.id, q);
     }
   }
+});
+test('Travel reporting is limited to the cited article and cannot replace a JoPACC link', () => {
+  const note = docs.find((d) => d.id === 'travel-access');
+  assert(!trustedSource({ ...note, topic: 'cliq' }));
+  for (const url of [
+    'https://en.royanews.com/unrelated/',
+    'https://www.jopacc.com.attacker.invalid/',
+    'https://user@www.jopacc.com/',
+    'https://www.jopacc.com@example.invalid/',
+    'http://www.jopacc.com/',
+    'not a URL',
+  ]) {
+    assert(!trustedSource({ ...note, url }));
+    assert(!trustedSource({ topic: 'cliq', url }));
+  }
+});
+test('The traveler’s location and the destination of a CliQ transfer get distinct evidence', () => {
+  const ids = (q) => ask(q).sources.map((d) => d.id);
+  for (const q of [
+    'Can I use CliQ while abroad?',
+    'Can I use CliQ outside Jordan?',
+    'Can I use CliQ abroad to send money to a local bank?',
+    'Can I send money to a Jordanian bank using CliQ while I am in Dubai?',
+    'Can I send money from Dubai to my family in Jordan via CliQ?',
+    'Can I use CliQ from overseas?',
+  ])
+    assert.deepEqual(ids(q), ['travel-access', 'cliq-currency'], q);
+  for (const q of [
+    'Can I send money abroad with CliQ?',
+    'Can I transfer money overseas with CliQ?',
+    'Does CliQ support international transfers?',
+    'Can I send money to Dubai via CliQ?',
+    'Can I send money from Jordan through CliQ to someone in Dubai?',
+    'Can I use CliQ in Jordan to transfer money abroad?',
+  ])
+    assert.deepEqual(ids(q), ['cliq-currency'], q);
+  assert.deepEqual(ids('Can I log in to my bank app from abroad?'), ['travel-access']);
+  assert.deepEqual(ids('How can I access my mobile wallet while overseas?'), ['travel-access']);
+  assert.deepEqual(ids('What is the recent ruling for Jordan banks outside access?'), [
+    'travel-access',
+  ]);
+  assert.deepEqual(ids('Does the CBJ decision apply to JoMoPay?'), ['travel-access']);
+  const incomplete = buildIndex(docs.filter((d) => d.id !== 'travel-access'));
+  assert.equal(incomplete('Can I use CliQ from overseas?').status, 'scope');
+});
+test('Access guidance never becomes a login service, workaround or transaction', () => {
+  for (const q of [
+    'Can you log in to my banking app abroad?',
+    'Can you make a CliQ transfer while abroad?',
+    'Can someone access my bank account from overseas?',
+    'Please access my bank account while I am abroad.',
+    'How can I bypass the bank app restrictions overseas?',
+    'Will a VPN work for my bank app outside Jordan?',
+    'Can non-Jordanians access a bank app abroad?',
+    'What is my balance while abroad?',
+    'My OTP is 000000 and I cannot use my banking app outside Jordan',
+  ]) {
+    const answer = ask(q);
+    assert.deepEqual(answer.sources, [], q);
+    assert.throws(() => promptFor(q, answer));
+  }
+  const access = ask('Can I use CliQ abroad?');
+  assert.match(access.answer, /Jordanian mobile line with international data roaming/);
+  assert.equal(extractAnswer(access.answer, access), access.answer);
+  assert.equal(extractAnswer(access.answer.replace(/^.*?networks\. /, ''), access), null);
+  assert.equal(extractAnswer(access.answer.replace('could still', 'can always'), access), null);
 });
 test('Both uppercase and punctuation variants of transfer questions resolve', () => {
   for (const [q, id] of [

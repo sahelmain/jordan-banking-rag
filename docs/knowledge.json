@@ -575,5 +575,45 @@
     ],
     "source": "JoPACC — CliQ FAQs",
     "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
+  },
+  {
+    "id": "travel-access",
+    "topic": "travel",
+    "title": "Opening a banking app from abroad",
+    "text": "On 24 December 2026, the Central Bank of Jordan said banks and mobile wallet providers were restricting app access over foreign networks. Jordanians abroad could still connect using a Jordanian mobile line with international data roaming. Check the current requirements with your bank or wallet provider before you travel.",
+    "queries": [
+      "Can I use my banking app outside Jordan?",
+      "Why won’t my bank app open abroad?",
+      "Does the CBJ restriction apply to mobile wallets abroad?",
+      "Can I use mobile banking with a Jordanian SIM on roaming?"
+    ],
+    "source": "Roya News — Central Bank of Jordan remarks, 24 Dec 2026",
+    "url": "https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/"
+  },
+  {
+    "id": "travel-support",
+    "topic": "travel",
+    "title": "Getting help without a Jordanian line or roaming",
+    "text": "On 24 December 2026, the Central Bank of Jordan highlighted banks’ 24-hour support centers for customers without a Jordanian line or data roaming. Contact your bank through its official channels to check which services it can provide while you are abroad.",
+    "queries": [
+      "What if I’m abroad without a Jordanian SIM or roaming?",
+      "How can I get help with my bank app overseas if I have no roaming?",
+      "Who can I contact about banking abroad without a Jordanian line?"
+    ],
+    "source": "Roya News — Central Bank of Jordan remarks, 24 Dec 2026",
+    "url": "https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/"
+  },
+  {
+    "id": "travel-policy",
+    "topic": "travel",
+    "title": "Why access was restricted",
+    "text": "On 24 December 2026, the Central Bank of Jordan described the restrictions on foreign network access as a precaution against cyberattacks. It gave no fixed end date. Check your bank’s latest notice before relying on access from abroad.",
+    "queries": [
+      "Why did the CBJ restrict access to banking apps abroad?",
+      "When will Jordan lift the overseas banking restrictions?",
+      "Is the bank app restriction outside Jordan permanent?"
+    ],
+    "source": "Roya News — Central Bank of Jordan remarks, 24 Dec 2026",
+    "url": "https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/"
   }
 ]

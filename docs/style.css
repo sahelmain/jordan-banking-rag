@@ -281,6 +281,36 @@ textarea::placeholder {
 .formbar {
   margin: 14px 2px 0;
 }
+#travel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding: 13px 2px 0;
+  font-size: 15px;
+}
+#travel strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#travel strong svg {
+  width: 18px;
+  height: 18px;
+}
+#travel button {
+  text-align: left;
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #a2b9ce;
+  text-underline-offset: 4px;
+}
+#travel button:hover {
+  text-decoration-color: var(--blue);
+}
 small {
   display: flex;
   align-items: center;
@@ -440,6 +470,13 @@ h2 {
   font-size: 23px;
   text-align: left;
 }
+#answer h3 {
+  margin: 18px 0 0;
+  font-size: 17px;
+}
+#answer h3 + p {
+  margin-top: 4px;
+}
 #answer p {
   font-size: 18px;
   margin: 12px 0;
@@ -503,6 +540,7 @@ footer a:hover {
 }
 #tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   justify-content: center;
   margin: 25px auto 18px;
@@ -609,6 +647,13 @@ progress {
   accent-color: var(--blue);
 }
 @media (max-width: 925px) {
+  #travel {
+    column-gap: 16px;
+    font-size: 14px;
+  }
+  #travel strong {
+    width: 100%;
+  }
   nav {
     gap: 15px;
     font-size: 14px;
@@ -710,6 +755,14 @@ progress {
   }
 }
 @media (max-width: 600px) {
+  #travel {
+    display: grid;
+    gap: 2px;
+    padding-top: 10px;
+  }
+  #travel button {
+    min-height: 38px;
+  }
   .wrap {
     width: 91%;
   }
@@ -846,6 +899,10 @@ progress {
   #tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+  #tabs button:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
   }
   #tabs button {
     justify-content: center;
