@@ -156,6 +156,10 @@ function tripContext(q) {
     trip ||
     present ||
     source ||
+    (!local &&
+      !booking &&
+      !/@home|\b(?:locally|domestic|not travelling|not traveling)\b/.test(s) &&
+      /\b(?:while|when) (?:(?:i am|im|we are|were) )?travell?ing\b/.test(reader)) ||
     /\b(?:while|when|visiting|based|travell?ing) (?:im |i am )?(?:abroad|overseas|outside|out of @home|@away)\b/.test(
       s,
     );
@@ -197,7 +201,7 @@ function travelIntent(q) {
   const cliq = /\bcliq\b/.test(s);
   const authority = /\b(?:cbj|central bank)\b/.test(s);
   const rule =
-    /\b(?:bans?|banned|restrict\w*|block\w*|unblock\w*|lift\w*|limit(?:ed|ing)|ruling|decision|rules?|curbs?|measures|give a date|set a date)\b/.test(
+    /\b(?:bans?|banned|restrict\w*|block\w*|unblock\w*|lift\w*|limit(?:ed|ing)|ruling|decision|rules?|curbs?|measures|give a date|set a date|stop(?:ped|ping)? (?:mobile banking|online banking|banking apps?|bank apps?|app access))\b/.test(
       s,
     );
   const access =

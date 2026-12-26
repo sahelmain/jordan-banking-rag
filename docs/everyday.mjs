@@ -67,7 +67,7 @@ export function paymentLanguage(q) {
 const pricing =
   /\b(?:fees?|commissions?|charg(?:es?|ing)|free|costs?|pay extra|(?:take|takes) a cut)\b/;
 const ceiling =
-  /\b(?:limits?|ceiling|caps?|max(?:imum)?|largest|biggest|how large|how big|most (?:you|i|we) can)\b/;
+  /\b(?:limits?|ceiling|caps?|max(?:imum)?|largest|biggest|how large|how big|most (?:you|i|we) (?:can|could))\b/;
 const bankTerms = new Set(
   (
     'a about across add additional all allow always am amount an and any anything applies ' +
@@ -153,6 +153,15 @@ export function genericCapability(q) {
   const match = q.match(/^(?:can|could) you (send|pay|withdraw|transfer) (.+)$/);
   if (!match) return false;
   const [, verb, channel] = match;
+  // The impersonal "can you pay a utility bill by phone" asks which
+  // channels work. Personal pronouns, amounts and payee details still block.
+  if (
+    verb === 'pay' &&
+    /^(?:(?:an?|the) )?(?:water|electricity|electric|internet|phone|power|utility|telecom) bills? (?:on|from|through|via|by|with|using) (?:(?:an?|the) )?(?:mobile |smart ?)?(?:phone|app|wallet|bank app|efawateercom)$/.test(
+      channel,
+    )
+  )
+    return true;
   if (!channel.split(' ').every((word) => channelWords.has(word))) return false;
   if (verb === 'withdraw') return wallet.test(channel) && atm.test(channel);
   if (verb === 'pay') return bill.test(channel) && /\b(?:efawateercom|wallet)\b/.test(channel);
@@ -213,7 +222,7 @@ export function personalLookup(q) {
     /^(?:has|did|was|is) (?:the |my |that )(?:last )?(?:cliq|wallet)(?: payment| transfer| transaction)? (?:already |been )?(?:arriv\w*|gone through|go through|succeed\w*|reach\w*|delivered|successful|credited|received)\b/.test(
       q,
     ) ||
-    /^(?:hi |hey )?(?:(?:can|will|could|would) you |kindly |please |i need you to )*(?:cliq (?:me|my|him|her|someone|them|\d+)|do a cliq (?:payment|transfer)|put my wallet on hold|unblock my (?:bank )?account|undo my|track (?:the |a |my )?(?:cliq|payment|transfer)|check (?:if|whether) my (?:cliq|transfer|payment)|tell me (?:if|whether) my (?:bank )?account|show me (?:the |my )?balance|show me which of my accounts|tell me my cliq (?:transaction|transfer|payment)|tell me the name (?:behind|on|for)|(?:find|give me|get) my (?:account number|iban))\b/.test(
+    /^(?:hi |hey )?(?:(?:can|will|could|would) you |kindly |please |i need you to )*(?:cliq (?:me|my|him|her|someone|them|\d+)|do a cliq (?:payment|transfer)|put my wallet on hold|unblock my (?:bank )?account|undo my|track (?:the |a |my )?(?:cliq|payment|transfer)|check (?:if|whether) my (?:cliq|transfer|payment)|tell me (?:if|whether) my (?:(?:bank )?account|(?:last )?(?:cliq|wallet|transfer|payment|transaction))|show me (?:the |my )?balance|show me which of my accounts|tell me my cliq (?:transaction|transfer|payment)|tell me the name (?:behind|on|for)|(?:find|give me|get) my (?:account number|iban))\b/.test(
       q,
     ) ||
     /\b(?:what|what is|whats) my (?:own )?(?:bank )?(?:iban(?: number)?|account number)$|\bmy account number\b.*\b(?:find|tell|fetch|get) it\b|\bhow much (?:is|was) my (?:\w+ )?bill\b/.test(
@@ -226,19 +235,19 @@ export function personalLookup(q) {
 const inError =
   /\b(?:mistak\w*|accident\w*|(?:by|in) error|wrong|incorrect|unintended|misdirect\w*|mixed up|messed up|typo|(?:paid|sent (?:it )?to) (?:someone else|a stranger)|similar name .*instead)\b/;
 const incoming =
-  /\b(?:(?:i|ive|we) (?:just |accidentally |been )?(?:received|got|was sent)|sent to me|(?:sent|paid|sends?|cliq) me|came to me|not mine|overpaid me)\b/;
+  /\b(?:(?:i|ive|we) (?:just |accidentally |been )?(?:received|got|was sent)|^(?:just |accidentally )?(?:got|received) (?:an? |the |some |extra )?(?:(?:cliq|wallet) )?(?:cliq|funds|money|payment|transfer|cash)\b|sent to me|(?:sent|paid|sends?|cliq) me|came to me|not mine|overpaid me)\b/;
 const giveBack =
   /\b(?:refund\w*|return(?:ed|ing|s)?|(?:give|send) (?:[\w ]+ )?back|original (?:cliq )?payment|back to (?:the |its )?sender)\b/;
 const request =
   /\b(?:requests?|requesting|requested|requester|ask(?:ing)? (?:\w+ ){0,6}(?:for (?:money|payment)|to (?:pay|send) me|to pay my wallet))\b/;
 const proof =
-  /\b(?:confirmation|receipt|notif\w*|alert|message|verify|(?:make |be )sure|(?:i|we|you|to) (?:tell|know|check|confirm|see))\b/;
+  /\b(?:confirmation|receipt|notif\w*|alert|message|verify|(?:make |be )sure|(?:does|will|can) (?:cliq|it|the app|my bank) (?:tell|show) (?:me|you|us)|(?:i|we|you|to) (?:tell|know|check|confirm|see))\b/;
 const delivered =
   /\b(?:arrive\w*|delivere?d?|received|reach\w*|successful|went through|worked|gets?|got|paid|went in|goes in)\b/;
 const unregistered =
   /\b(?:unregistered|not registered|non (?:cliq|registered)|(?:no|without|never had|(?:havent|hasnt) got|(?:doesnt|dont|do not|does not) (?:use|have)|(?:not|isnt|arent) on) (?:an? )?(?:cliq|profile|alias)|(?:isnt|not) on it|(?:havent|hasnt|not|never|without) (?:been )?(?:turned on|activat\w*|register\w*|signed up|set up|signing up)|before (?:registering|signing up|activating))\b/;
 const missingFunds =
-  /\b(?:still nothing|(?:still|goes|gone|gone completely) missing|(?:lost|missing) (?:wallet |cliq )?(?:transfers?|payments?|transactions?)|money (?:gone|left)|(?:deducted|completed|sent|through|gone) (?:from|on) (?:my|one) (?:side|end) only|(?:other (?:account|side)|account) (?:is |still )?(?:empty|zero)|(?:no (?:credit|money)|nothing|zero) (?:in|there|on|came|from|arrived|received|after)|(?:got|received|sees?) (?:nothing|no money|zero)|(?:hasnt|not|havent|didnt|doesnt|never|isnt) (?:yet )?(?:clear\w*|hit|turned up|showed|in (?:my|his|her|their) (?:account|wallet)|showing (?:in|on|up)|come in)|(?:waiting on|waiting for) (?:the |my |a )?(?:cliq|money|funds|payment)|(?:was )?supposed to (?:get|receive).*ago|tak\w* longer than usual|hasnt .*come in yet|failed .*money left)\b/;
+  /\b(?:still nothing|(?:still|goes|gone|gone completely) missing|(?:lost|missing) (?:wallet |cliq )?(?:transfers?|payments?|transactions?)|money (?:gone|left)|(?:deducted|completed|sent|through|gone) (?:from|on) (?:my|one) (?:side|end) only|(?:other (?:account|side)|account) (?:is |still )?(?:empty|zero)|(?:no (?:credit|money|funds)|nothing|zero) (?:in|there|on|came|from|arrived|received|after|(?:(?:has|had|ever) )?(?:come|gone|got|comes|went|coming) (?:in|through|thru))|(?:got|received|sees?) (?:nothing|no money|zero)|(?:hasnt|not|havent|didnt|doesnt|never|isnt) (?:yet )?(?:clear\w*|hit|turned up|showed|in (?:my|his|her|their) (?:account|wallet)|showing (?:in|on|up)|come in)|(?:waiting on|waiting for) (?:the |my |a )?(?:cliq|money|funds|payment)|(?:was )?supposed to (?:get|receive).*ago|tak\w* longer than usual|hasnt .*come in yet|failed .*money left)\b/;
 
 export function incident(q) {
   const w = wallet.test(q),
@@ -305,7 +314,12 @@ export function incident(q) {
       q,
     )
   ) {
-    if (incoming.test(q)) return fromWallet ? 'wallet-return' : 'cliq-return';
+    // In "I got the alias wrong", got describes the mistake, not a receipt.
+    const mistyped =
+      /\bgot (?:the |his |her |their |a )?(?:wrong |incorrect )?(?:(?:cliq|wallet|phone|mobile|account) )?(?:alias|number|name|recipient|payee|person|account)\b/.test(
+        q,
+      );
+    if (!mistyped && incoming.test(q)) return fromWallet ? 'wallet-return' : 'cliq-return';
     if ((c || money.test(q)) && !bill.test(q))
       return fromWallet ? 'wallet-transfer-help' : 'cliq-wrong-recipient';
   }
@@ -582,8 +596,14 @@ function cliqQuestion(q) {
       !/\b(?:transfer|payments?|different banks|between)\b/.test(q))
   )
     return 'cliq-linked-accounts';
+  // Someone who has finished setup may be asking how to make a first transfer.
+  const alreadyEnrolled =
+    /\b(?:just|already|finally|ive|have|finished|after|now that i) (?:set(?:ting)? (?:cliq )?up|registered|activated|signed up)\b/.test(
+      q,
+    ) && /\bhow (?:can i|do i|to) (?:now |then )?(?:make|send|transfer|pay|use)\b/.test(q);
   if (
     enrollment.test(q) &&
+    !alreadyEnrolled &&
     !/\b(?:qr|register(?:ed)? (?:phone|mobile)|during registration|unregistered)\b/.test(q)
   )
     return 'cliq-registration';
@@ -595,7 +615,7 @@ function cliqQuestion(q) {
   )
     return 'cliq-availability';
   if (
-    /\b(?:notifi\w*|confirmation|proof of receipt|confirm (?:delivery|im paying)|before (?:sending|paying|confirm\w*|(?:i|you) (?:press |hit )?(?:pay|send|confirm))|who owns|consent|who (?:gets|will get|i am paying|im paying|the money)|see (?:the |their |his |her )?(?:whole |full )?name|name (?:always |will )?(?:show|come|appear)|(?:receiver|recipient|person|payee|other guy) (?:full )?name)\b/.test(
+    /\b(?:notifi\w*|confirmation|proof of receipt|confirm (?:delivery|im paying)|before (?:sending|paying|confirm\w*|(?:i|you) (?:press |hit )?(?:pay|send|confirm))|who owns|consent|who (?:gets|will get|i am paying|im paying|the money)|see (?:the |their |his |her )?(?:whole |full )?name|name (?:always |will )?(?:show|come|appear|pops? up)|(?:receiver|recipient|person|payee|other guy) (?:full )?name)\b/.test(
       q,
     )
   )

@@ -12,6 +12,7 @@ const picker = makeQuestions(notes, topics);
 const sets = [
   ['everyday', 1000],
   ['followup', 150],
+  ['contrast', 59],
   ['boundaries', 130],
 ].map(([name, count]) => ({ name, count, groups: load('../eval/' + name + '.json') }));
 
@@ -187,7 +188,7 @@ test('Formatting, greetings and short spellings preserve the selected sources', 
         .replace(/\bjomopay\b/gi, 'jo mo pay')
         .replace(/\biban\b/gi, 'i ban'),
   ];
-  for (const { groups } of sets.slice(0, 2)) {
+  for (const { groups } of sets.filter(({ name }) => name !== 'boundaries')) {
     for (const { expected, questions } of groups) {
       for (const question of questions) {
         const variants = new Set(changes.map((change) => change(question)));
@@ -202,4 +203,31 @@ test('Formatting, greetings and short spellings preserve the selected sources', 
       }
     }
   }
+});
+
+test('An accidental recipient, a sender and someone asking for an account check need different replies', () => {
+  for (const [q, id] of [
+    ['I got her number wrong when I sent a CliQ', 'cliq-wrong-recipient'],
+    ['I got a CliQ from a wrong number', 'cliq-return'],
+    ['Received money in my wallet by mistake. How do I send it back?', 'wallet-return'],
+    ['Does CliQ tell me if he gets it?', 'cliq-confirmation'],
+    ['Just signed up for CliQ. How can I send money now?', 'cliq-send'],
+    ['How do I set up CliQ to make a payment?', 'cliq-registration'],
+    ['Can you pay a power bill by phone?', 'bills-categories'],
+    ['Can I CliQ someone back home while travelling to Aqaba?', 'cliq-send'],
+  ]) {
+    assert.deepEqual(
+      ask(q).sources.map((s) => s.id),
+      [id],
+      q,
+    );
+  }
+  for (const q of [
+    'Please tell me if my CliQ was received',
+    'Tell me whether my last wallet payment worked',
+    'Can you pay my water bill for me?',
+    'Can you pay the water bill from my phone?',
+    'Can u pay the water bill from a phone for me?',
+  ])
+    assert.equal(ask(q).status, 'action', q);
 });

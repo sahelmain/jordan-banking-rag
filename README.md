@@ -80,7 +80,11 @@ The [1,000 questions](eval/everyday.json) were written for this evaluation. They
 
 The 366 misses include 30 questions on two topics that gained new source notes. The guide now explains [general CliQ fees](https://www.jopacc.com/faqs/cliq-faqs) and the [per-transfer ceiling](https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-features). Your bank may set different fees and lower limits.
 
-A [separate set of 150 phrasings](eval/followup.json) scored 92 on the previous version and 139 on the first revised version. The 11 remaining misses were used for further fixes. All 150 now pass. Another [130 controls](eval/boundaries.json) check private data, requests to act on an account, unsupported topics and ambiguous wording. These controls are scored separately from answerable questions.
+A [separate set of 150 phrasings](eval/followup.json) scored 92 on the previous version and 139 on the first revised version. The 11 remaining misses were used for further fixes. All 150 now pass.
+
+A further [59 distinct messages](eval/contrast.json) tested similar situations that require different guidance. For example, receiving money by mistake calls for a different answer from sending it to the wrong person. The [first published revision](https://github.com/sahelmain/jordan-banking-rag/tree/461993de8ad168b6f53da47f29a90a5518b10530) matched 50 of these 59. The nine misses informed further changes and all 59 now match. One repeated question from the main set was excluded from both counts.
+
+The [130 controls](eval/boundaries.json) check private data, requests to act on an account, unsupported topics and ambiguous wording. These controls are scored separately from answerable questions.
 
 Run \`npm run eval:everyday\` to repeat the [checks](tests/everyday.test.mjs). They also exercise spelling and formatting variants. Only reviewed notes and language rules ship to the browser. The evaluation files stay outside the production build. These sets were used for tuning. Their results measure retrieval on known cases and cannot establish accuracy on new questions or validate every financial claim.
 
