@@ -2,7 +2,7 @@
 
 [Open the live assistant](https://sahelmain.github.io/jordan-banking-rag/) · [Inspect the source notes](docs/knowledge.json) · [Run the evaluation](eval/run.mjs)
 
-**Can I use CliQ while abroad?** Your location affects access to the app. The destination of the transfer determines whether CliQ can carry it. Jordan Pay Guide answers these questions in English and shows the evidence for each part.
+**Can I use CliQ while abroad?** If you’re in Dubai and want to pay a friend in Amman, you need to know whether you can open your banking app. If you’re in Amman and want to send money to a bank in Dubai, you need to know which transfers CliQ supports. Jordan Pay Guide answers both questions in English and links to its sources.
 
 [Try using CliQ while abroad](https://sahelmain.github.io/jordan-banking-rag/#banking-abroad) · [Compare sending money abroad](https://sahelmain.github.io/jordan-banking-rag/#send-abroad)
 
@@ -54,9 +54,13 @@ The [regression set](eval/regression.json) contains 62 cases, including 10 cover
 
 The [leave-one-out diagnostic](eval/leave-one-out.mjs) removes each example before rebuilding the index. Of 177 questions, **164** retrieved the intended note first (92.7%), **9** produced no answer and **4** retrieved another note. This includes 154 of 167 payment examples and all 10 travel examples. The travel rule runs without indexing those examples. These are development checks. Run with `--verbose` to see every miss.
 
-A separate browser check ran Qwen3 on ten questions. It returned two shorter excerpts and seven full notes that passed the sentence check. One paraphrase was discarded. These observations check the local generation path and do not measure general accuracy.
+The [payment scenarios](tests/payment-scenarios.json) add 150 questions to `npm test`. They cover travelers, overseas recipients, missing SIM cards, basic phones, personal balances and transaction requests. The [tests](tests/intent.test.mjs) check the source IDs in order or the expected refusal. Two local-trip controls only check that the guide avoids foreign-access advice. These questions helped tune the rules. They never enter the search index.
 
-The [checks](tests/guide.test.mjs) also cover source URLs, privacy handling, comparisons, model prompts and draft rejection. The [Pages workflow](.github/workflows/pages.yml) runs the checks and publishes the static build. It does not download weights or test a browser LLM.
+The guide uses English phrasing patterns and a limited set of place names. Unfamiliar wording can still produce an incomplete answer. For example, a question about a trip can require two notes, one on banking access and one on supported payments. A source link alone cannot establish that the guide interpreted the trip correctly.
+
+In a Chrome check with on-device AI enabled, 12 questions reached Qwen3. Two returned shorter excerpts, six kept the full source text and four fell back to the original guidance because the draft failed validation. Nine travel questions kept the complete dated notes. Five questions involving private details, account actions or unsupported topics received no sourced answer. The final search changes preserved the responses and model inputs for all 26 questions.
+
+The [core checks](tests/guide.test.mjs) also cover source URLs, privacy handling, comparisons, model prompts and draft rejection. The [Pages workflow](.github/workflows/pages.yml) runs the tests, checks both evaluations and publishes the static build. Browser and model checks run separately.
 
 ## Sources and scope
 

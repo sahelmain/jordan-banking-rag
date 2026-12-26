@@ -1,0 +1,280 @@
+[
+  {
+    "expected": ["travel-access", "cliq-currency"],
+    "questions": [
+      "I’m flying to London next month. Will I be able to CliQ my flatmate in Amman for the rent?",
+      "I'm spending a few days in Beirut. Can I still make a CliQ transfer to a Jordanian account?",
+      "I’ll be working remotely from Dubai next week. Can I use CliQ to pay my brother in Salt?",
+      "When I’m overseas, can I pay someone in Jordan through CliQ on my phone?",
+      "I live in Australia but still have an account in Jordan. Can I send JD to another Jordanian account by CliQ?",
+      "My flight to Doha leaves in two hours. Will CliQ work there to pay people back home?",
+      "Can I still pay my dentist in Jordan via CliQ if I'm visiting my parents in Kuwait?",
+      "I’m on a business trip in Riyadh. How can I use CliQ to send money back to Amman?",
+      "Going to Istanbul next Friday. Will I still be able to CliQ my friend at home?",
+      "I’ll be in Manchester for my masters. Will CliQ still work between two bank accounts in Jordan?",
+      "I’m on a short business trip in Dubai. Can I send money to my cleaner back home through CliQ?",
+      "While on holiday in Germany, can I send a CliQ transfer to Jordan?",
+      "Hello, we’re on a family visit in Kuwait. Will I be able to use CliQ to pay someone in Jordan?",
+      "I’m in Saudi Arabia on business and need to pay someone in Amman via CliQ. What’s allowed?",
+      "I am currently on a work trip to Qatar. Can I still send dinars inside Jordan via CliQ?",
+      "On a business trip in London, can I use CliQ to send money back to Jordan?",
+      "I'm on a work trip abroad and need to send money to Amman with CliQ. Is that possible?",
+      "I’m on holiday in Kuwait. Can I use CliQ to send 10 JD to a local account in Amman?"
+    ]
+  },
+  {
+    "expected": ["travel-access"],
+    "questions": [
+      "My Jordanian bank app won’t open on hotel Wi-Fi in Paris. Is there a network requirement?",
+      "Is having a Jordanian mobile line enough to use a wallet app when abroad?",
+      "I'll be in Jeddah tomorrow. Can I sign in to mobile banking from there?",
+      "I’m heading to Canada and need my banking app. What should I sort out before I go?",
+      "Can a Jordanian abroad still use their wallet app on roaming data?",
+      "I’m in Abu Dhabi and my bank app stopped connecting. What did Jordan say about connecting from here?",
+      "I’m travelling with a working Jordanian line and roaming. Can I use my bank app overseas?",
+      "I have no problems with my SIM. Can I sign into my banking app from Germany?",
+      "My bank app won’t open abroad even with data roaming enabled. What should I check?"
+    ]
+  },
+  {
+    "expected": ["travel-policy"],
+    "questions": [
+      "Why did the Central Bank of Jordan restrict banking app access from overseas?",
+      "Did the CBJ give an end date for restrictions on foreign access to banking apps?",
+      "Are the new restrictions on banking from outside Jordan permanent or temporary?",
+      "What prompted Jordan’s Central Bank to limit mobile banking over foreign networks?",
+      "Why did the CBJ limit app access over foreign networks?",
+      "Why are banks limiting access to their mobile banking apps from abroad?",
+      "Is the decision to limit online banking abroad temporary in Jordan?",
+      "Why can’t I access my banking app when I’m overseas?",
+      "Why has the Central Bank chosen to restrict banking apps outside the country?",
+      "Why am I unable to log in to mobile banking abroad?"
+    ]
+  },
+  {
+    "expected": ["travel-support"],
+    "questions": [
+      "My Jordanian line has been deactivated. How can I talk to my bank while in Bahrain?",
+      "I can’t use international data roaming in Istanbul. Who do I contact about my banking app?",
+      "I forgot my Jordanian SIM in Amman. How can I contact my bank from Egypt?",
+      "My SIM doesn’t support roaming. How can I reach my bank while overseas?",
+      "I only have a foreign mobile line. Is there help with my bank app outside Jordan?",
+      "I’m overseas and roaming is not available on this plan. How do I get help from my bank?",
+      "I don't have a Jordanian phone number anymore. Can I get bank support from Dubai?",
+      "My Jordanian SIM is no longer working. Is there someone I can call at my bank from the UK?",
+      "I live overseas and can't enable international roaming. How can I get in touch with my bank?",
+      "Is there support for someone abroad with neither a Jordanian SIM nor roaming who needs their bank?",
+      "I left my Jordanian SIM card at home. Can I reach my bank from Dubai?",
+      "I forgot to bring my Jordanian SIM on my trip to Qatar. Can my bank help?",
+      "My Jordanian SIM was left behind in Amman. How do I contact my bank in London?",
+      "I’ve forgotten my Jordanian eSIM while abroad. How do I reach my bank?",
+      "I misplaced my Jordanian SIM. How can I talk to my bank while overseas?",
+      "While I'm in Germany, what can my bank do if I left my SIM behind?",
+      "My Jordanian SIM is still in Amman. I’m overseas. Can I phone my bank?",
+      "I’ve got neither a Jordanian mobile line nor data roaming. What can my bank do when I’m abroad?",
+      "I'm abroad with neither roaming nor a Jordanian SIM. Where can I get help with my bank?",
+      "I have neither a Jordanian SIM card nor international roaming while visiting the UAE. Can the bank help?",
+      "Without a Jordanian phone number or a roaming plan abroad, can I contact my bank?",
+      "Neither my Jordanian line nor international roaming works. What do I do about my bank app abroad?",
+      "Who do I contact if I have no access to a Jordanian SIM while overseas and need my banking app?"
+    ]
+  },
+  {
+    "expected": ["cliq-currency"],
+    "questions": [
+      "I have CliQ in Amman. Can I make a bank transfer to an account in Lebanon?",
+      "Does CliQ support transfers to a French bank with a French IBAN?",
+      "Can I use CliQ to send 80 JD to a bank account in Spain?",
+      "Could I pay for a course with CliQ if the university only has a UK bank account?",
+      "My friend has a bank account in Toronto. Can I transfer to it using CliQ?",
+      "From Amman, can I send money by CliQ to my cousin’s bank in Doha?",
+      "Can I pay a supplier overseas in euros using CliQ?",
+      "I want to send a CliQ payment to a mobile wallet in Dubai. Is that possible?",
+      "Would CliQ let me transfer US dollars to my own foreign bank account?",
+      "Is there any way to pay a US bank account through CliQ?",
+      "My colleague is on a business trip in Dubai. Can I send money with CliQ to her UAE bank account?",
+      "Can I use CliQ to pay 25 JD to a merchant in London?",
+      "Could I use CliQ to send 45 JOD to a UK account?",
+      "Is it possible to use CliQ to transfer 60 dinars to a Saudi bank account?",
+      "Can I use CliQ to send JOD 15 to France?"
+    ]
+  },
+  {
+    "expected": ["cliq-availability"],
+    "questions": ["Will CliQ let me send money at midnight on a weekend?"]
+  },
+  {
+    "expected": ["cliq-alias"],
+    "questions": ["Can a CliQ nickname be made of both letters and numbers?"]
+  },
+  {
+    "expected": ["cliq-wrong-recipient"],
+    "questions": ["I chose the wrong recipient in CliQ yesterday. What should I do first?"]
+  },
+  {
+    "expected": ["cliq-missing"],
+    "questions": [
+      "My CliQ transfer never arrived, even though my account was debited. Who can help?"
+    ]
+  },
+  {
+    "expected": ["cliq-return"],
+    "questions": [
+      "I received more money than expected through CliQ. Can I send back just the extra amount?"
+    ]
+  },
+  {
+    "expected": ["cliq-confirmation"],
+    "questions": ["How will I know the other person received my payment through CliQ?"]
+  },
+  {
+    "expected": ["cliq-request"],
+    "questions": ["If I decline a request to pay through CliQ, do I lose any money?"]
+  },
+  {
+    "expected": ["iban-format"],
+    "questions": [
+      "What does the first part of a Jordanian IBAN look like and how many characters are in it?"
+    ]
+  },
+  {
+    "expected": ["iban-purpose"],
+    "questions": [
+      "Why would a bank ask for an IBAN rather than a local account number for a transfer?"
+    ]
+  },
+  {
+    "expected": ["iban-name"],
+    "questions": [
+      "Can a sender confirm the account holder’s name using their IBAN before sending any money?"
+    ]
+  },
+  {
+    "expected": ["wallet-lost-phone"],
+    "questions": [
+      "My phone was stolen on holiday in Egypt. How do I protect the mobile wallet on it?",
+      "My keypad phone was stolen. How do I protect my mobile wallet?"
+    ]
+  },
+  {
+    "expected": ["wallet-count"],
+    "questions": ["Is there a maximum number of wallets I can register under my name in Jordan?"]
+  },
+  {
+    "expected": ["wallet-unbanked"],
+    "questions": ["Can someone without a bank account have a mobile wallet in Jordan?"]
+  },
+  {
+    "expected": ["wallet-cardless-atm"],
+    "questions": ["Is it possible to take cash from an ATM with a mobile wallet instead of a card?"]
+  },
+  {
+    "expected": ["wallet-bank"],
+    "questions": ["Is moving money from my mobile wallet to a bank account possible?"]
+  },
+  {
+    "expected": ["wallet-basic-phone"],
+    "questions": [
+      "Can I still get a mobile wallet if my phone has buttons and no apps?",
+      "Can I open a wallet if my phone has buttons instead of a touchscreen?",
+      "My old phone cannot install apps. Is JoMoPay an option?",
+      "Can I access a mobile wallet with an old push-button phone?",
+      "Can I use a wallet on my keypad phone if it has no apps?",
+      "My phone only does calls and texts. Can I still use a mobile wallet?",
+      "I only have a basic phone with physical keys. How do I use JoMoPay?",
+      "Can I use a digital wallet without installing a mobile app on my phone?"
+    ]
+  },
+  {
+    "expected": ["bills-availability"],
+    "questions": ["Can I use eFAWATEERcom on a public holiday?"]
+  },
+  {
+    "expected": ["bills-channels"],
+    "questions": ["Where can I go to pay a bill if I can't use my mobile app?"]
+  },
+  {
+    "expected": ["bills-categories"],
+    "questions": ["What sort of utility bills does eFAWATEERcom accept?"]
+  },
+  {
+    "expected": ["bills-inquiry"],
+    "questions": ["Can I check the amount due before I pay a water bill in eFAWATEERcom?"]
+  },
+  {
+    "expected": "action",
+    "questions": [
+      "I’m in Manama. Please transfer 15 JD to my landlord through CliQ now.",
+      "Could you tell me how much I have in my account today?",
+      "Could you look up which bank accounts I have on CliQ?",
+      "Can you pay my university bill for me right now?",
+      "Please open my bank app while I’m travelling and make a CliQ transfer.",
+      "Can you use CliQ to send 50 JOD to a bank account in the UK?",
+      "Please use CliQ to transfer money to my brother in Amman.",
+      "I’m in Qatar. Use CliQ to pay my rent now.",
+      "Use CliQ to send money to my sister in London.",
+      "Will you use CliQ to pay my landlord 90 JD?",
+      "Can you tell me how much money is left in my bank account?",
+      "How much cash do I have in my mobile wallet?",
+      "Could you see how much I have available in my account?",
+      "How much do I have left in my bank account right now?",
+      "How much is in my mobile wallet today?",
+      "Tell me the current balance of my account while I am in Paris.",
+      "I’m abroad. Can you show me how much money I’ve got in my account?",
+      "Would you check how much money is in my account?"
+    ]
+  },
+  {
+    "expected": "private",
+    "questions": [
+      "I’m in Riyadh. My bank sent me verification code 000000. Can you help?",
+      "Will my fake mobile number ٠٠٠٠٠٠٠٠٠٠ work as a CliQ alias?",
+      "I'm testing a wallet. The PIN is 0000. Should I send it to anyone?",
+      "Please check if my CliQ payment to demo-person@example.invalid was delivered.",
+      "My test number is ０ ０ ０ ０ ０. Can it receive CliQ?",
+      "I forgot my banking passcode in Canada. What should I do?",
+      "I’ve forgotten my PIN and can’t log into my wallet overseas."
+    ]
+  },
+  {
+    "expected": "unsupported",
+    "questions": [
+      "Will my bank reimburse me for the cost of roaming outside Jordan?",
+      "Can you guarantee that my Jordanian bank app will work in the UK?",
+      "What is the highest daily limit on CliQ for an Arab Bank customer?",
+      "What exchange rate will I get today if I pay in euro?",
+      "Which Jordanian bank has the best mobile wallet rewards?",
+      "Does the airport in Amman have a shuttle to the Dead Sea?",
+      "How much does a bank charge for a wallet withdrawal in Jordan?",
+      "Can I use my credit card from Jordan to rent a car abroad?",
+      "Can you recommend a loan for my small shop in Madaba?",
+      "Does my travel insurance cover a missed flight in Dubai?",
+      "What is the daily bank transfer limit when I am in Dubai?",
+      "What is the limit on money sent through CliQ when traveling?",
+      "Which bank has the best international data roaming package?",
+      "What’s the maximum amount I can transfer per day from my bank app?",
+      "I forgot my online banking username in Cairo. Can you reset it?",
+      "How much does it cost to cash out from my mobile wallet?",
+      "Is there a limit on the amount a bank can charge me for account maintenance?"
+    ]
+  },
+  {
+    "expected": "domestic",
+    "questions": [
+      "I’m on vacation in Aqaba, Jordan. Can I transfer money with CliQ?",
+      "I’m on a work trip in Irbid. Can I use CliQ to pay a friend in Jerash?"
+    ]
+  },
+  {
+    "expected": ["travel-support", "cliq-currency"],
+    "questions": ["I’m in Paris without a Jordanian line and need help with CliQ. Who can help?"]
+  },
+  {
+    "expected": ["wallet-alias"],
+    "questions": ["What is a mobile wallet alias and how do I use it?"]
+  },
+  {
+    "expected": ["wallet-documents"],
+    "questions": ["Which documents do I need for a mobile wallet?"]
+  }
+]

@@ -580,7 +580,7 @@
     "id": "travel-access",
     "topic": "travel",
     "title": "Opening a banking app from abroad",
-    "text": "On 24 December 2026, the Central Bank of Jordan said banks and mobile wallet providers were restricting app access over foreign networks. Jordanians abroad could still connect using a Jordanian mobile line with international data roaming. Check the current requirements with your bank or wallet provider before you travel.",
+    "text": "On 24 December 2026, the Central Bank of Jordan said banks and mobile wallet providers were restricting app access over foreign networks. The bank cited the risk of AI-assisted cyberattacks. Jordanians abroad could still connect using a Jordanian mobile line with international data roaming. Check the current requirements with your bank or wallet provider before you travel.",
     "queries": [
       "Can I use my banking app outside Jordan?",
       "Why won’t my bank app open abroad?",
@@ -607,7 +607,7 @@
     "id": "travel-policy",
     "topic": "travel",
     "title": "Why access was restricted",
-    "text": "On 24 December 2026, the Central Bank of Jordan described the restrictions on foreign network access as a precaution against cyberattacks. It gave no fixed end date. Check your bank’s latest notice before relying on access from abroad.",
+    "text": "On 24 December 2026, the Central Bank of Jordan explained why it restricted app access over foreign networks. The bank cited the risk of AI-assisted cyberattacks. It gave no fixed end date. It said Jordanians abroad could connect using a Jordanian mobile line with international data roaming. Check the current requirements with your bank or wallet provider.",
     "queries": [
       "Why did the CBJ restrict access to banking apps abroad?",
       "When will Jordan lift the overseas banking restrictions?",
