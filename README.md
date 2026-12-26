@@ -17,7 +17,13 @@
 - **Compare services** — What is the difference between CliQ and JoMoPay?
 - **Access abroad** — What if I’m abroad without a Jordanian SIM or roaming?
 
-Try [“I’m outside Jordan.”](https://sahelmain.github.io/jordan-banking-rag/#outside-jordan) The guide shows when the Central Bank explained its access rules and offers three follow-up questions about roaming and CliQ. It recognizes a limited set of place names in your text. Each button asks a complete question, so the guide doesn’t need to remember your location.
+Type a location or try one of these examples.
+
+- [“I’m in São Paulo, Brazil.”](https://sahelmain.github.io/jordan-banking-rag/#city-example) opens the dated guidance on app access abroad. Three follow-ups are visible immediately. Expand **More about app access and payments** for six more.
+- [“I’m in Japan. Can I use CliQ to pay someone in Amman?”](https://sahelmain.github.io/jordan-banking-rag/#country-example) shows separate sources for opening the app and where the money can go.
+- [“I’m in Safi.”](https://sahelmain.github.io/jordan-banking-rag/#which-place) asks whether you mean a place in Jordan. Add a country, as in “Safi, Morocco”, to skip that question.
+
+Each button asks a complete question. The guide uses only the location you type for the current question. It never requests GPS permission or sends the name to a geocoding service.
 
 The guide starts in retrieval mode, with no model download. To try retrieval-augmented generation (RAG), select **On-device AI** and **Download and run Qwen3**. Use a recent desktop version of Chrome with enough memory and bandwidth for approximately 640 MB per session. Questions and model inference stay in the tab. The hosting services see normal page and model download requests.
 
@@ -45,6 +51,7 @@ Open [localhost on port 8080](http://127.0.0.1:8080). No API key is needed. To i
 npm run ask -- "Can I use CliQ abroad?" --prompt
 npm test
 npm run eval -- --check
+npm run eval:places
 npm run eval:holdback -- --check --verbose
 ```
 
@@ -58,11 +65,28 @@ The [leave-one-out diagnostic](eval/leave-one-out.mjs) removes each example befo
 
 The [payment scenarios](tests/payment-scenarios.json) add 150 questions to `npm test`. They cover travelers, overseas recipients, missing SIM cards, basic phones, personal balances and transaction requests. The [tests](tests/intent.test.mjs) check the source IDs in order or the expected refusal. Two local-trip controls only check that the guide avoids foreign-access advice. These questions helped tune the rules. They never enter the search index.
 
-The guide uses English phrasing patterns and a limited set of place names. Unfamiliar wording can still produce an incomplete answer. For example, a question about a trip can require two notes, one on banking access and one on supported payments. A source link alone cannot establish that the guide interpreted the trip correctly.
+The [location tests](tests/places.test.mjs) cover all country names, listed capitals, alternative spellings, local trips, overseas recipients and the choices shown for ambiguous names. Run [the extended evaluation](eval/places.mjs) with `npm run eval:places` to exercise every stored locality spelling paired with its country. On the December 2026 snapshot, 177,042 of 177,042 checks passed. The test uses templated questions and the same place list as the guide. It checks which sources or prompts appear. It cannot establish accuracy on unfamiliar wording, verify the underlying geography or tell you whether your bank will let you sign in.
 
 In a Chrome check with on-device AI enabled before the location update, 12 questions reached Qwen3. Two returned shorter excerpts, six kept the full source text and four fell back to the original guidance because the draft failed validation. Nine travel questions kept the complete dated notes. Five questions involving private details, account actions or unsupported topics received no sourced answer.
 
 The [core checks](tests/guide.test.mjs) also cover source URLs, privacy handling, comparisons, model prompts and draft rejection. The [Pages workflow](.github/workflows/pages.yml) runs the tests, checks both evaluations and publishes the static build. Browser and model checks run separately.
+
+## Place names and updates
+
+The [offline index](docs/place-data.mjs) adapts the [GeoNames export](https://download.geonames.org/export/dump/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 26 December 2026 snapshot covers all 249 ISO 3166-1 countries and territories plus Kosovo. It includes 34,312 usable city and locality records from the worldwide `cities15000` file and supplements them with 1,753 populated-place records from Jordan. Some of those local records overlap. The [compiler](scripts/compile-places.mjs) skips a duplicate marker, normalizes names, selects alternate spellings and removes repeats within each country. This produces 58,520 locality-name and country pairs, including districts and spelling variants. No coordinates or personal data are needed.
+
+The [matcher](docs/places.mjs) looks for the longest name in an English question and distinguishes Jordan from places abroad. It also supports common abbreviations, US states, selected local scripts and country labels from the browser’s language data. A city name alone can refer to the user or to a payment destination. When a place shares its name with a country, the country generally takes precedence. An explicit country qualifier helps resolve ambiguity. Some small places, aliases and misspellings will be missed.
+
+To refresh the index, download `countryInfo.txt`, `cities15000.zip`, `JO.zip` and `alternateNamesV2.zip` from the export above. Extract the text files into one directory, then run the following from the repository root.
+
+```sh
+node scripts/compile-places.mjs /path/to/extracted-files
+npm test
+npm run eval:places
+npm run build
+```
+
+The generated header records input hashes. New exports can change coverage or introduce name collisions. Review the diff and rerun the checks before publishing. Visitors and normal builds use the committed snapshot.
 
 ## Sources and scope
 

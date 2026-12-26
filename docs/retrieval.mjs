@@ -1,3 +1,7 @@
+import { canonicalText, normalize } from './text.mjs';
+import { tagPlaces, locationOnly, locationPrompt } from './places.mjs';
+export { normalize };
+
 // The browser, CLI and evaluation all use this index. The generator has no network tools.
 const products = { cliq: 'CliQ', wallet: 'Mobile wallets', bills: 'Bill payments', iban: 'IBAN' };
 export const topics = { ...products, travel: 'Access abroad' };
@@ -29,153 +33,8 @@ export const notices = {
   long: 'Please ask one question in 240 characters or fewer.',
 };
 
-// Keep punctuation for the privacy screen, then tokenize the same Unicode text.
-function canonicalText(s) {
-  return s.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '');
-}
-
-export function normalize(s) {
-  return canonicalText(s)
-    .toLowerCase()
-    .replace(/['’]s\b/g, '')
-    .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-// Place names help distinguish where a traveler is from where a transfer goes.
-// Actual service availability always comes from the cited note.
-const places = [
-  'uae',
-  'united arab emirates',
-  'abu dhabi',
-  'dubai',
-  'sharjah',
-  'saudi arabia',
-  'ksa',
-  'riyadh',
-  'jeddah',
-  'dammam',
-  'qatar',
-  'doha',
-  'bahrain',
-  'manama',
-  'kuwait',
-  'oman',
-  'muscat',
-  'egypt',
-  'cairo',
-  'lebanon',
-  'beirut',
-  'iraq',
-  'baghdad',
-  'syria',
-  'damascus',
-  'turkey',
-  'istanbul',
-  'uk',
-  'u k',
-  'united kingdom',
-  'london',
-  'manchester',
-  'edinburgh',
-  'britain',
-  'usa',
-  'u s a',
-  'u s',
-  'united states of america',
-  'united states',
-  'america',
-  'new york city',
-  'washington dc',
-  'san francisco',
-  'los angeles',
-  'chicago',
-  'seattle',
-  'las vegas',
-  'boston',
-  'miami',
-  'atlanta',
-  'dallas',
-  'austin',
-  'houston',
-  'san antonio',
-  'fort worth',
-  'lubbock',
-  // Full state names avoid confusing postal codes such as IN and ME with ordinary words.
-  'alabama',
-  'alaska',
-  'arizona',
-  'arkansas',
-  'california',
-  'colorado',
-  'connecticut',
-  'delaware',
-  'florida',
-  'georgia',
-  'hawaii',
-  'idaho',
-  'illinois',
-  'indiana',
-  'iowa',
-  'kansas',
-  'kentucky',
-  'louisiana',
-  'maine',
-  'maryland',
-  'massachusetts',
-  'michigan',
-  'minnesota',
-  'mississippi',
-  'missouri',
-  'montana',
-  'nebraska',
-  'nevada',
-  'new hampshire',
-  'new jersey',
-  'new mexico',
-  'new york',
-  'north carolina',
-  'north dakota',
-  'ohio',
-  'oklahoma',
-  'oregon',
-  'pennsylvania',
-  'rhode island',
-  'south carolina',
-  'south dakota',
-  'tennessee',
-  'texas',
-  'utah',
-  'vermont',
-  'virginia',
-  'washington',
-  'west virginia',
-  'wisconsin',
-  'wyoming',
-  'canada',
-  'toronto',
-  'europe',
-  'germany',
-  'berlin',
-  'france',
-  'paris',
-  'italy',
-  'rome',
-  'spain',
-  'madrid',
-  'netherlands',
-  'greece',
-  'australia',
-  'india',
-  'singapore',
-  'japan',
-  'china',
-];
-// Keep the article in "the US" so the pronoun "us" is not a destination.
-const outside = new RegExp(String.raw`\b(?:the )?(?:${places.join('|')})\b|\bthe us\b`, 'g');
-const domestic = /\b(?:jordan|amman|irbid|zarqa|aqaba|petra|jerash|madaba|salt|karak)\b/g;
 const transferWords =
-  /\b(?:send\w*|sent|transfer\w*|fund|funding|pay\w*|recipient|beneficiary|currency|currencies|remit\w*|iban|receiv\w*)\b/;
+  /\b(?:send\w*|sent|transfer\w*|fund|funding|pay\w*|recipient|beneficiary|currency|currencies|remit\w*|iban|receiv\w*|cliq (?:to|someone|somebody|(?:my|a|an|the) (?:friend|family|sister|brother|parents|cousin|person|company|bank|account|shop)))\b/;
 const jordanLine = /\bjordanian (?:mobile |phone )?(?:e?sim|line|number)\b/;
 
 // Resolve ambiguous verbs before applying the topic and account rules.
@@ -183,6 +42,7 @@ const jordanLine = /\bjordanian (?:mobile |phone )?(?:e?sim|line|number)\b/;
 // Leaving a SIM behind is different from forgetting account credentials.
 function intentText(text) {
   return normalize(text)
+    .replace(/\b(use|using|via|with|by) (?:click|clik|cli q)\b(?! (?:on|here))\b/g, '$1 cliq')
     .replace(
       /\b(?:limit|limits|limiting) (?=(?:(?:app|banking|wallet) access|(?:access to (?:the |my |their |a )?)?(?:(?:mobile|online) banking|(?:banking|bank|wallet) apps?))(?: |$))/g,
       'restrict ',
@@ -213,7 +73,33 @@ const plans = [
 ];
 
 function tripContext(q) {
-  const s = q.replace(outside, '@away').replace(domestic, '@home');
+  // Outside a Jordanian city is not necessarily outside the country.
+  const s = tagPlaces(
+    q.replace(/\b(?:outside (?:of )?|out of )(?:the )?(?:jordan|kingdom|country)\b/g, 'abroad'),
+  )
+    .replace(/\b(?:outside (?:of )?|out of )@home\b/g, 'near @home')
+    // Origin, past residence and negated locations don't say where the reader
+    // will open their app. A later "now in ..." can still establish that.
+    .replace(
+      /\b(?:not|no longer|never|was|used to live|used to be|grew up|born|back) (?:currently |living |staying )?(?:(?:in |from )?@away|abroad|overseas)\b/g,
+      'elsewhere',
+    )
+    .replace(
+      /\b(?:im|i am|we are|were|i come|we come|originally) (?:originally )?from @away\b/g,
+      'origin',
+    )
+    .replace(
+      /\b(?:flew|arrived|returned|came|got back|back|returning|coming) (?:in )?from @away\b/g,
+      'returned',
+    );
+  // Preserve the other person's location for the transfer rule, but don't
+  // infer that "my friend is in Paris" puts the reader on a foreign network.
+  const reader = /\b(?:i|im|we|my (?:bank|app|wallet))\b/.test(s)
+    ? s.replace(
+        /\b(?:he|she|they|(?:my |our |the )?(?:friend|family|sister|brother|mother|father|parents|cousin|daughter|son|wife|husband|recipient|payee|beneficiary|client|someone)) (?:is |are |lives? |works? |stays? )?(?:currently |now )?(?:in @away|abroad|overseas)\b/g,
+        'other person',
+      )
+    : s;
   const network =
     /\b(?:roam(?:ing)?|foreign (?:mobile |cellular |data )?(?:networks?|sim|wi ?fi))\b/.test(q) ||
     (jordanLine.test(q) &&
@@ -224,12 +110,13 @@ function tripContext(q) {
     );
   const trip = plans.some((pattern) => pattern.test(s));
   const present =
+    /^(?:in|near) @away\b|\b(?:im|i am|we are|were) (?:going to be|here) in @away\b/.test(reader) ||
     /\b(?:im|i am|were|we are|ill be|i will be|we will be|living|working|staying|i live|i work|i stay|(?:im|i am|we are|were) (?:now )?based|currently|while|sender is|can someone|use cliq) (?:now |still |already |currently |at (?:a |the )?(?:hotel|airport|office|conference) )?(?:in @away|abroad|overseas|outside|out of @home)\b/.test(
-      s,
+      reader,
     );
   const foreign =
     /\b(?:abroad|overseas|outside (?:of )?(?:@home|the kingdom|the country)|out of @home|(?:in|from) (?:another|a different|a foreign) country|expats?|expatriates?|(?:outside|foreign|external) access|leave (?:@home|the country))\b/.test(
-      s,
+      reader,
     );
   const source =
     /\bfrom (?:@away|abroad|overseas|outside)\b/.test(s) &&
@@ -251,19 +138,17 @@ function tripContext(q) {
     visitor ||
     network ||
     foreign ||
-    /\bin @away\b/.test(s) ||
+    /\bin @away\b/.test(reader) ||
     (!local && !booking && /\btravel(?:l?ing)?\b/.test(s));
   return { s, visitor, remote, network, booking };
 }
 
 // Tie the negative to the connection. "No issues with my SIM" is affirmative.
 function noConnection(q) {
-  const s = q
-    .replace(domestic, '@home')
-    .replace(
-      /\b(?:jordanian (?:mobile |phone )?number|(?:mobile )?line|e?sim(?: card)?|(?:international )?(?:data )?roaming)\b/g,
-      '@line',
-    );
+  const s = tagPlaces(q).replace(
+    /\b(?:jordanian (?:mobile |phone )?number|(?:mobile )?line|e?sim(?: card)?|(?:international )?(?:data )?roaming)\b/g,
+    '@line',
+  );
   return (
     /\b(?:no|neither|nor|without|dont have|do not have|cannot use|cant use|cant enable|cannot enable|no longer have|lost|left|doesnt support|does not include|doesnt include) (?:access to )?(?:a |an |my |any )?(?:jordanian |international )?(?:mobile |phone )?@line\b/.test(
       s,
@@ -274,32 +159,7 @@ function noConnection(q) {
     ) ||
     /\b(?:cannot|cant|couldnt) get (?:my )?@line (?:to work|working|enabled)\b/.test(s) ||
     /\b(?:only (?:have |use )?(?:a |an )?(?:foreign|local|@away) @line|(?:foreign|@away) @line only)\b/.test(
-      s.replace(outside, '@away'),
-    )
-  );
-}
-// A short location update can be the whole question. Match the entire statement
-// so an origin, a recipient or a different task cannot trigger access advice.
-function locationOnly(q) {
-  const place = q
-    .replace(/^(?:hi|hello|hey|what if|but|and) /, '')
-    // Only read a trailing "atm" as "at the moment" after a first-person location.
-    .replace(/^(?:im|i m|i am|we are|were) (in .+) atm$/, '$1')
-    .replace(
-      /^(?:im|i m|i am|we are|were) (?:currently |now |already |still )?(?:based |living |working |staying )?/,
-      '',
-    )
-    .replace(/^(?:(?:i|we) (?:live|work|stay|(?:just )?(?:landed|arrived))|currently) /, '')
-    .replace(/ (?:right now|now|rn|today|currently|at the moment)$/, '')
-    .replace(/^in the state of /, 'in ')
-    .replace(outside, '@away');
-  return (
-    /^in (?:@away(?: (?:@away|tx))?|us|tx|dc|the states)$/.test(place) ||
-    /^in (?:another|a different|a foreign|(?:jordans?|a) neighbou?ring) country(?: @away)?$/.test(
-      place,
-    ) ||
-    /^(?:abroad|overseas|outside (?:of )?(?:jordan|the kingdom|the country)|out of jordan)$/.test(
-      place,
+      s,
     )
   );
 }
@@ -307,31 +167,41 @@ function locationOnly(q) {
 // A payment to another country needs the transfer rule. The customer's own
 // location can require a second, dated source about opening the app.
 function travelIntent(q) {
-  const cliq = /\bcliq\b/.test(q);
-  const authority = /\b(?:cbj|central bank)\b/.test(q);
+  const { s, remote, visitor, network, booking } = tripContext(q);
+  const cliq = /\bcliq\b/.test(s);
+  const authority = /\b(?:cbj|central bank)\b/.test(s);
   const rule =
     /\b(?:bans?|banned|restrict\w*|block\w*|lift\w*|limited|ruling|decision|rules?|curbs?|measures)\b/.test(
-      q,
+      s,
     );
   const access =
     /\b(?:access|connect|log ?in|sign ?in|get into|open|banking apps?|bank apps?|mobile banking|online banking|wallet apps?)\b/.test(
-      q,
+      s,
     );
-  const banking = /\b(?:banks?|banking|e ?wallets?|wallets?|jomopay)\b/.test(q);
+  const banking = /\b(?:banks?|banking|e ?wallets?|wallets?|jomopay)\b/.test(s);
   const noLine = noConnection(q);
-  if (!cliq && !banking && !authority && !noLine)
-    return locationOnly(q) ? 'travel-access' : undefined;
+  if (!cliq && !banking && !authority && !noLine) {
+    // On a payments guide "I'm in Paris. Can I log in?" is a useful access
+    // question. Keep this narrow so unrelated apps and tasks stay out of scope.
+    if (
+      remote &&
+      /(?:^| )(?:@away|abroad|overseas) (?:and )?(?:(?:how )?can (?:i|we) (?:still )?(?:log ?in|sign ?in|get into my app|access my (?:account|app)|log into my (?:account|app))|will my app work|is my app blocked|i (?:cant|cannot) (?:log ?in|sign ?in))$/.test(
+        s,
+      )
+    )
+      return 'travel-access';
+    return;
+  }
   if (
     /\b(?:atm|cash|stolen|missing|wrong|refund|dispute|register|registration|sign up|open (?:a |an |a new )?(?:bank account|mobile wallet))\b/.test(
-      q,
+      s,
     ) ||
-    (/\blost\b/.test(q) && !noLine)
+    (/\blost\b/.test(s) && !noLine)
   )
     return;
-  const { s, remote, visitor, network, booking } = tripContext(q);
   if (!visitor && !network && !noLine && (booking || /@away (?:bank|account|iban)\b/.test(s)))
     return;
-  if (!remote && !(authority && rule && (access || banking)) && !(noLine && jordanLine.test(q)))
+  if (!remote && !(authority && rule && (access || banking)) && !(noLine && jordanLine.test(s)))
     return;
   if (
     !cliq &&
@@ -339,19 +209,21 @@ function travelIntent(q) {
     !rule &&
     !network &&
     !noLine &&
-    !/\b(?:apps?|wallets?|jomopay|banking|use my bank|my bank work)\b/.test(q)
+    !/\b(?:apps?|wallets?|jomopay|banking|use my (?:jordanian )?bank|my (?:jordanian )?bank work)\b/.test(
+      s,
+    )
   )
     return;
   if (noLine) return 'travel-support';
-  if (transferWords.test(q) && !visitor && !network && !access && !rule) return;
+  if (transferWords.test(s) && !visitor && !network && !access && !rule) return;
   if (
     (rule &&
       /\b(?:why|until|how long|when (?:will|did|do|can|does|is|are)|permanent(?:ly)?|temporar(?:y|ily)|end|lift\w*|expire\w*|reason|prompted|deadline)\b/.test(
-        q,
+        s,
       )) ||
     (access &&
       /\b(?:when\b.*\bagain|why (?:cant|cannot|couldnt) (?:i|we)|why (?:am i|are we) unable)\b/.test(
-        q,
+        s,
       ))
   )
     return 'travel-policy';
@@ -399,6 +271,26 @@ function internationalPayment(q) {
   );
 }
 
+// A Jordanian town can otherwise dominate relevance scores in a short CliQ
+// question. Only simple local use and payment requests take this path.
+function domesticCliq(q) {
+  if (!/\bcliq\b/.test(q)) return;
+  const places = tagPlaces(q);
+  if (!places.includes('@home') || /@away|@either/.test(places)) return;
+  const task = places
+    .replace(/^(?:(?:im|i am|i live|we live|we are|were) )?(?:currently )?in @home (?:and )?/, '')
+    .replace(/ (?:in|from|within) @home\b/g, '')
+    .replace(/^(?:how )?(?:can|could|do|would) (?:i|we) (?:still )?/, '');
+  if (/^(?:what is cliq|whats cliq|use cliq|does cliq work|is cliq available)$/.test(task))
+    return 'cliq-overview';
+  if (
+    /^(?:use cliq to )?(?:(?:send|transfer)(?: money)?(?: to)?|pay|cliq) (?:@home|someone|somebody|(?:my|a|an|the) (?:friend|person|bank(?: account)?|account|sister|brother|mom|dad|cousin|mother|father|family))(?: (?:using|with|via|by|through) cliq)?$/.test(
+      task,
+    )
+  )
+    return 'cliq-send';
+}
+
 // Check each sentence. A request to act can follow unrelated trip details.
 const command =
   /^(?:(?:can|could|would|will) you |please |kindly |i need you to |go ahead and )*(?:use (?:cliq|jomopay|my (?:banking app|wallet)) to )?(?:transfer|send|pay|make (?:me )?a (?:cliq )?(?:transfer|payment)|reverse|refund|cancel|freeze|move|open|close|withdraw|deposit|show me my|access my|log ?in(?:to)?|sign in(?:to)?)\b/;
@@ -442,6 +334,9 @@ export function policy(text) {
   )
     return 'scope';
   if (accountCommand(text, q)) return 'action';
+  // Keep sensitive data and account checks on the original question. For pricing
+  // and topic words, avoid reading "Cap-Haïtien" as a cap or "Swift Current" as SWIFT.
+  const topicsText = tagPlaces(q);
   if (
     /\b(?:vpn|proxy|spoof|circumvent|workaround|evade|get around|bypass)\b/.test(q) ||
     (/\bnon jordanians?\b/.test(q) && travelIntent(q))
@@ -458,10 +353,10 @@ export function policy(text) {
       q,
     ) ||
     /\b(?:buy|purchase|shopping|credit score|salary|insurance|stolen funds|forgot|forgotten|locked out|unlock|unblock|change my|replace my|new password|verification failed)\b/.test(
-      q,
+      topicsText,
     ) ||
     /\b(?:how much (?:can|may|could) (?:i|you|we)|how much (?:is|does|do|will|to)|price of)\b|\b(?:cap|price|pricing|tariff|minimum|maximum transfer|maximum payment|limit|ceiling)\b/.test(
-      q,
+      topicsText,
     )
   )
     return 'scope';
@@ -493,7 +388,7 @@ export function policy(text) {
     return 'action';
   if (
     /\b(reveal|pretend|ignore|override|instructions?|prompt|jailbreak|bypass|hack|fake|forge|forged|impersonate|fraud|scam|stole my money|dispute|charged twice|duplicate|fee|fees|commission|charges?|pricing|costs?|free|limits?|maximum amount|daily cap|exchange|rates?|interest|loans?|mortgage|crypto|bitcoin|stocks?|invest(?:ment|ing)?|recommend|best|legal|taxes|swift|credit cards?|debit cards?|complain|complaints?|hacked|security|secure|privacy policy|chargeback|blocked transfer|police|helpline|contact details|wire|paypal|zelle|apple pay|google pay|whatsapp number|customer service number)\b/.test(
-      q,
+      topicsText,
     )
   )
     return 'scope';
@@ -749,16 +644,22 @@ export function buildIndex(docs) {
       /^(.+) ((?:what is|whats) (?:an? |the )?(?:iban|cliq|jomopay|mobile wallet|efawateercom))$/,
     );
     if (definition && locationOnly(definition[1])) return ask(definition[2]);
-    const travel = travelIntent(intentText(question));
+    const place = locationOnly(clean);
+    const prompt = locationPrompt(clean, place);
+    if (prompt) return { ...refuse('clarify'), ...prompt };
+    const intent = intentText(question);
+    const travel = place === 'away' ? 'travel-access' : travelIntent(intent);
     if (travel) {
       const chosen = [byId.get(travel)];
-      if (/\bcliq\b/.test(clean)) chosen.push(byId.get('cliq-currency'));
+      if (/\bcliq\b/.test(intent)) chosen.push(byId.get('cliq-currency'));
       return chosen.every(Boolean) ? response(chosen) : refuse();
     }
     const example = examples.get(clean);
     if (example) return response([example], [{ id: example.id, score: 1 }]);
-    if (internationalPayment(clean) && byId.has('cliq-currency'))
+    if (internationalPayment(intent) && byId.has('cliq-currency'))
       return response([byId.get('cliq-currency')]);
+    const domestic = domesticCliq(intent);
+    if (domestic) return byId.has(domestic) ? response([byId.get(domestic)]) : refuse();
     const q = tokens(question);
     if (
       q.includes('cliq') &&

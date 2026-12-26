@@ -30,6 +30,9 @@ await build({
 const files = [
   'app.mjs',
   'retrieval.mjs',
+  'places.mjs',
+  'place-data.mjs',
+  'text.mjs',
   'grounding.mjs',
   'generator.mjs',
   'knowledge.json',
@@ -43,7 +46,14 @@ const files = [
 const hash = createHash('sha256');
 for (const name of files) hash.update(await readFile('dist/' + name));
 const version = hash.digest('hex').slice(0, 12);
-for (const entry of ['index.html', 'app.mjs', 'style.css', 'generator.mjs']) {
+for (const entry of [
+  'index.html',
+  'app.mjs',
+  'retrieval.mjs',
+  'places.mjs',
+  'style.css',
+  'generator.mjs',
+]) {
   const path = 'dist/' + entry;
   const source = await readFile(path, 'utf8');
   const updated = source.replace(/(["'])(\.\/)?([\w./-]+)\1/g, (match, quote, prefix = '', name) =>

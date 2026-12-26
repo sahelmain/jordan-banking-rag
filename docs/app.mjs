@@ -102,6 +102,9 @@ function fitInput() {
 const travelExamples = [...document.querySelectorAll('#travel button')];
 const linkedExamples = new Map([
   ['#outside-jordan', 'I’m outside Jordan.'],
+  ['#city-example', 'I’m in São Paulo, Brazil.'],
+  ['#country-example', 'I’m in Japan. Can I use CliQ to pay someone in Amman?'],
+  ['#which-place', 'I’m in Safi.'],
   ...travelExamples.map((button) => ['#' + button.dataset.example, button.textContent.trim()]),
 ]);
 function clearExample() {
@@ -114,22 +117,43 @@ function runExample(question, fromLink = false) {
   fitInput();
   showAnswer();
 }
-function accessQuestions() {
-  const group = text('div', '', 'followups');
+function choices(label, items, cls = 'followups') {
+  const group = text('div', '', cls);
   group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', 'More questions about banking abroad');
-  for (const question of [
-    'What if I don’t have roaming?',
-    'Can I use CliQ from abroad to pay in Jordan?',
-    'Can I pay a foreign account with CliQ?',
-  ]) {
-    const button = text('button', question);
+  group.setAttribute('aria-label', label);
+  for (const item of items) {
+    const [caption, question] = Array.isArray(item) ? item : [item, item];
+    const button = text('button', caption);
     button.type = 'button';
     button.append(icon('arrow'));
     button.onclick = () => runExample(question);
     group.append(button);
   }
   return group;
+}
+function accessQuestions() {
+  const primary = choices('More questions about banking abroad', [
+    'What if I don’t have roaming?',
+    'Can I use CliQ from abroad to pay in Jordan?',
+    'Can I pay a foreign account with CliQ?',
+  ]);
+  const related = document.createElement('details');
+  related.append(
+    text('summary', 'More about app access and payments'),
+    choices(
+      'Related questions',
+      [
+        'Why did the CBJ restrict access to banking apps abroad?',
+        'When will Jordan lift the overseas banking restrictions?',
+        'Which currencies does CliQ accept?',
+        'What if a CliQ transfer never arrives?',
+        'What if I send money to the wrong person?',
+        'I lost my phone abroad. How can I freeze my wallet?',
+      ],
+      'related',
+    ),
+  );
+  box.append(primary, related);
 }
 function openLinkedExample() {
   const question = linkedExamples.get(location.hash);
@@ -176,7 +200,7 @@ function showAnswer() {
     : {
         private: 'Protect your information',
         action: 'I can explain how it works',
-        clarify: 'Which service do you mean?',
+        clarify: result.title || 'Which service do you mean?',
         scope: 'I couldn’t verify that',
         long: 'Please shorten your question',
       }[result.status];
@@ -232,8 +256,7 @@ function showAnswer() {
       a.prepend(document.createTextNode('[' + (i + 1) + '] '));
       box.append(a);
     });
-    if (result.sources.length === 1 && result.sources[0].id === 'travel-access')
-      box.append(accessQuestions());
+    if (result.sources.length === 1 && result.sources[0].id === 'travel-access') accessQuestions();
     const trace = document.createElement('details');
     trace.append(text('summary', 'How was this answer found?'));
     trace.append(
@@ -258,7 +281,10 @@ function showAnswer() {
       trace.append(list);
     }
     box.append(trace);
-  } else box.append(text('p', result.answer));
+  } else {
+    box.append(text('p', result.answer));
+    if (result.choices) box.append(choices(title, result.choices));
+  }
   box.focus({ preventScroll: true });
   const { top, bottom } = box.getBoundingClientRect();
   if (top < 0 || bottom > innerHeight - 15) {
