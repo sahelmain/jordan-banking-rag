@@ -110,7 +110,9 @@ function tripContext(q) {
     );
   const trip = plans.some((pattern) => pattern.test(s));
   const present =
-    /^(?:in|near) @away\b|\b(?:im|i am|we are|were) (?:going to be|here) in @away\b/.test(reader) ||
+    /^(?:in|near) @away\b|\b(?:im|i am|we are|were) (?:going to be|here|stuck) in @away|\bwaiting for (?:a |my )?flight in @away\b/.test(
+      reader,
+    ) ||
     /\b(?:im|i am|were|we are|ill be|i will be|we will be|living|working|staying|i live|i work|i stay|(?:im|i am|we are|were) (?:now )?based|currently|while|sender is|can someone|use cliq) (?:now |still |already |currently |at (?:a |the )?(?:hotel|airport|office|conference) )?(?:in @away|abroad|overseas|outside|out of @home)\b/.test(
       reader,
     );
@@ -175,7 +177,7 @@ function travelIntent(q) {
       s,
     );
   const access =
-    /\b(?:access|connect|log ?in|sign ?in|get into|open|banking apps?|bank apps?|mobile banking|online banking|wallet apps?)\b/.test(
+    /\b(?:access|connect|log ?in|sign ?in|get into|open|receive (?:an? )?sms|banking apps?|bank apps?|mobile banking|online banking|wallet apps?)\b/.test(
       s,
     );
   const banking = /\b(?:banks?|banking|e ?wallets?|wallets?|jomopay)\b/.test(s);
@@ -229,37 +231,119 @@ function travelIntent(q) {
     return 'travel-policy';
   return 'travel-access';
 }
-// Handle high-confidence payment issues before a travel detail can obscure them.
-function paymentIssue(q) {
+// People often describe what is happening instead of asking an FAQ verbatim.
+// Exclude messages about approvals, registration, receipts and verification codes.
+function delayedTransfer(q) {
   if (
-    /\b(?:wallet|jomopay)\b/.test(q) &&
-    /\b(?:lost|stolen)\b/.test(q) &&
-    /\b(?:phone|device|mobile|handset)\b/.test(q)
-  )
-    return 'wallet-lost-phone';
-  if (!/\bcliq\b/.test(q)) return;
-  if (
-    /\b(?:how (?:do|can|will) i (?:know|tell|verify|confirm)|how to confirm)\b/.test(q) &&
-    /\b(?:went through|was delivered|was received|reached the recipient)\b/.test(q)
-  )
-    return 'cliq-confirmation';
-  if (
-    /\b(?:i received|sent to me|i was sent)\b/.test(q) &&
-    /\b(?:send back|return|refund)\b/.test(q) &&
-    !/\brequest\b/.test(q)
-  )
-    return 'cliq-return';
-  if (
-    /\b(?:wrong|incorrect|unintended) (?:cliq )?(?:alias|person|recipient|number|account|contact)\b/.test(
+    /\b(?:request|registration|activation|register|approval|approve|verification|code|notification|receipt|confirmation|refund|return|reversal|appointment|delivery driver|sms|text message|e?mail|get into|log ?in|sign ?in|app (?:is )?stuck|flight|luggage)\b/.test(
       q,
     )
   )
-    return 'cliq-wrong-recipient';
+    return false;
   if (
-    /\b(?:never|hasnt|didnt|not) (?:arriv\w*|reach\w*|receiv\w*|delivered|got there)\b/.test(q) &&
-    /\b(?:sent|payment|transfer|money|transaction)\b/.test(q)
+    /\b(?:no (?:delay|problem)|not (?:waiting|late|delayed|missing|pending)|no longer (?:waiting|pending|missing)|finally (?:arrived|received)|already (?:arrived|received))\b/.test(
+      q,
+    )
   )
-    return 'cliq-missing';
+    return false;
+  if (
+    /\b(?:still waiting|waiting (?:for|on|to receive)|been waiting)\b/.test(q) &&
+    /\b(?:payments?|trans(?:fer|action)s?|money|funds|deposit|receive|sent|cliq(?:$| (?:for|from|since|to|all|now)\b))\b/.test(
+      q,
+    )
+  )
+    return true;
+  if (
+    /\b(?:pending|delays?|delayed|stuck|undelivered|taking (?:(?:too|so|a) long|forever|ages)|still processing|nothing yet|nothing (?:came|arrived|turned up)|no money (?:arrived|landed|came|received)|no one got|not showing up|not (?:here|there) yet|no cliq yet)\b/.test(
+      q,
+    )
+  )
+    return true;
+  if (
+    /\b(?:payment|transfer|transaction|money|cliq) (?:is |was |has been )?(?:late|missing)\b(?! (?:at|in) (?:night|the evening))/.test(
+      q,
+    )
+  )
+    return true;
+  return (
+    /\b(?:never|hasnt|havent|didnt|doesnt|dont|cannot|cant|isnt|not|yet to) (?:still |yet )?(?:been |being )?(?:arriv\w*|reach\w*|receiv\w*|reciev\w*|delivered|credited|come|came|land\w*|show\w* up|(?:go|gone|went) (?:through|thru)|(?:got|gotten|get) (?:it|anything|paid|(?:my |the |a )?(?:money|cliq|payment|transfer|funds))|see (?:it|the money)|hit (?:my|the) account|there yet)\b/.test(
+      q,
+    ) ||
+    /\b(?:hasnt|didnt|havent|never) (?:my |the |a )?(?:cliq )?(?:payment|transaction|transfer|money|cliq) (?:still |yet )?(?:arriv\w*|reach\w*|com\w* through|show\w* up|land\w*)\b/.test(
+      q,
+    ) ||
+    /\bno cliq (?:payment|transfer|transaction) (?:has )?(?:arrived|received|yet)\b/.test(q)
+  );
+}
+
+// Handle high-confidence payment issues before a travel detail can obscure them.
+function paymentIssue(q) {
+  const wallet = /\b(?:e?wallets?|jomopay|jo mo ?pay)\b/.test(q);
+  if (
+    wallet &&
+    /\b(?:lost|stolen)\b/.test(q) &&
+    /\b(?:phone|device|mobile(?! wallets?\b)|handset)\b/.test(q)
+  )
+    return 'wallet-lost-phone';
+  q = q
+    .replace(/\b(?:cli q|clik|click)(?= (?:payment|transaction|transfer)\b)/g, 'cliq')
+    .replace(/\b(via|using|through|by|on|with) (?:click|clik|cli q)\b/g, '$1 cliq');
+  const cliq = /\bcliq\b/.test(q);
+  if (!cliq && !wallet) return;
+  if (/\b(?:(?:im|i am|were|we are) stuck in|sms|text message|get into|log ?in|sign ?in)\b/.test(q))
+    return;
+  const wrongRecipient =
+    /\b(?:wrong|incorrect|unintended) (?:cliq |wallet )?(?:alias|person|recipient|number|account|contact)\b/.test(
+      q,
+    );
+  // The JoMoPay handbook sends wallet users to their wallet provider.
+  if (wallet && (!cliq || /\bfrom (?:a |my |the )?(?:mobile )?wallet\b/.test(q))) {
+    if (
+      /\b(?:sent|send|paid|transfers?|transactions?|payments?|money|funds)\b/.test(q) &&
+      !/\b(?:bills?|refund|request|registration|activation)\b/.test(q) &&
+      (wrongRecipient ||
+        delayedTransfer(q) ||
+        /\b(?:missing|lost) (?:wallet )?(?:transfer|payment|transaction)\b/.test(q))
+    )
+      return 'wallet-transfer-help';
+    if (!cliq) return;
+  }
+  // A delay in a registration or a refund isn't evidence of a missing payment.
+  // Stop here before the general index can mistake those words for an issue.
+  if (
+    /\b(?:pending|waiting|delay\w*|stuck|missing|not received|hasnt arrived|didnt get|havent received)\b/.test(
+      q,
+    )
+  ) {
+    if (/\b(?:confirmation|notification)\b/.test(q)) return 'cliq-confirmation';
+    if (/\brequest\b/.test(q) && /\bpending\b/.test(q) && !/\bwallet\b/.test(q))
+      return 'cliq-request';
+    if (
+      /\b(?:request|registration|activation|approval|refund|reversal|receipt|app (?:is )?stuck|stuck (?:in|on) (?:my |the |a )?(?:cliq )?app)\b/.test(
+        q,
+      )
+    )
+      return 'clarify';
+  }
+  if (
+    /\b(?:no delay|not (?:waiting|delayed|pending)|no longer (?:waiting|pending|missing))\b/.test(q)
+  )
+    return 'clarify';
+  if (
+    /\b(?:(?:do|can|will) i (?:know|tell|verify|confirm|check)|how to confirm)\b/.test(q) &&
+    /\b(?:went through|was delivered|was received|reached the recipient|arrived|sent successfully|was successful)\b/.test(
+      q,
+    )
+  )
+    return 'cliq-confirmation';
+  if (
+    /\b(?:i received|sent to me|i was sent|i got|sends? me|sent me)\b/.test(q) &&
+    /\b(?:send back|return|refund|by mistake|by accident|accidentally|in error)\b/.test(q) &&
+    !/\brequest\b/.test(q)
+  )
+    return 'cliq-return';
+  if (wrongRecipient) return 'cliq-wrong-recipient';
+  if (delayedTransfer(q)) return 'cliq-missing';
 }
 function internationalPayment(q) {
   if (!/\bcliq\b/.test(q)) return false;
@@ -291,11 +375,148 @@ function domesticCliq(q) {
     return 'cliq-send';
 }
 
+// Short questions often lack the distinctive nouns that the index needs.
+// Route only specific combinations, after privacy, travel and destination checks.
+function commonQuestion(q) {
+  const cliq = /\bcliq\b/.test(q);
+  const wallet = /\b(?:e?wallets?|jomopay)\b/.test(q);
+  const bill = /\b(?:bills?|efawateercom)\b/.test(q);
+  if (cliq) {
+    if (
+      /^(?:whats|what is|explain) (?:a |the )?cliq(?: payment| transfer| app| service| system)?$/.test(
+        q,
+      )
+    )
+      return 'cliq-overview';
+    if (
+      /^(?:please )?(?:explain cliq|is cliq (?:really )?(?:instant|immediate)|(?:who|which (?:bank )?accounts?) can use cliq|can (?:anyone|everybody|everyone) use cliq)$/.test(
+        q,
+      ) ||
+      (/\bcliq (?:connect|link|work between)\b/.test(q) && /\bbanks?\b/.test(q) && wallet)
+    )
+      return 'cliq-overview';
+    if (
+      /\b(?:non cliq (?:user|recipient)|(?:dont|doesnt|do not|does not) have cliq|(?:other person|recipient|payee|receiver|beneficiary) (?:need|require) (?:to have )?cliq)\b/.test(
+        q,
+      )
+    )
+      return 'cliq-unregistered';
+    if (
+      /^(?:how (?:do i|can i|to)|can i) (?:(?:use cliq to pay|cliq) (?:someone|somebody|a friend|my friend)|pay (?:someone|somebody|(?:my|a) (?:friend|relative|family)) (?:using|via|with|through) cliq)$/.test(
+        q,
+      ) ||
+      (!wallet &&
+        !/\b(?:phone|number|mobile|alias)\b/.test(q) &&
+        /\b(?:without (?:my |their |an? )?iban|iban (?:needed|required)|(?:dont|do not) have (?:an? )?iban)\b/.test(
+          q,
+        ))
+    )
+      return 'cliq-send';
+    if (
+      !bill &&
+      !wallet &&
+      !/\b(?:request|scheduled|automatic|refund|return|register)\b/.test(q) &&
+      (/\b(?:when|how late|what time) can (?:i|we) (?:make|send|use|transfer)\b/.test(q) ||
+        /\b(?:can|could) (?:i|we|you) (?:send|make|use|transfer)\b.*\b(?:fridays?|saturdays?|sundays?|weekends?|midnight|night)\b/.test(
+          q,
+        ))
+    )
+      return 'cliq-availability';
+  }
+  if (wallet) {
+    if (
+      /^(?:(?:how (?:do i|can i|to)|can i|i (?:want|need) to) get (?:a |an |my )?(?:mobile |digital |e )?wallet)(?: online)?$/.test(
+        q,
+      )
+    )
+      return 'wallet-registration';
+    if (
+      /\b(?:between (?:mobile )?wallets|wallet to (?:another |a )?(?:mobile )?wallet)\b/.test(q) &&
+      /\b(?:pay|transfer|send|move)\b/.test(q)
+    )
+      return 'wallet-interprovider';
+    if (/^what (?:does|can) (?:a |my )?(?:mobile )?wallet (?:allow me to )?do$/.test(q))
+      return 'wallet-overview';
+    if (/\b(?:cant|cannot) find (?:my |the )?(?:wallet )?(?:mobile |cell )?phone\b/.test(q))
+      return 'wallet-lost-phone';
+    if (
+      /\b(?:how many (?:mobile |digital |e )?wallets|both (?:of )?my (?:mobile )?wallets|my two wallets|(?:have|open|register|create|own|use) (?:more than one|another|multiple|two|2|three|3) (?:mobile |digital |e )?wallets?)\b/.test(
+        q,
+      ) &&
+      !/\b(?:send|transfer|close|pay)\b/.test(q)
+    )
+      return 'wallet-count';
+    if (/\bboth (?:mobile )?wallets\b.*\bsame (?:company|operator|provider)\b/.test(q))
+      return 'wallet-interprovider';
+    if (/\b(?:add|load|deposit|put) (?:some )?cash (?:in|into|to|onto)\b/.test(q))
+      return 'wallet-cash-deposit';
+    if (
+      /\b(?:show|display|see|check)\b.*\b(?:beneficiary|account holder|payee|recipient) (?:full )?name\b/.test(
+        q,
+      ) &&
+      !cliq
+    )
+      return 'iban-name';
+  }
+  if (bill) {
+    if (/^how (?:do i|can i|to) pay (?:my |a |the )?bills?(?: online)?$/.test(q))
+      return 'bills-app';
+    if (/\b(?:when|what time|how late) can (?:i|we) pay\b/.test(q)) return 'bills-availability';
+    if (/\b(?:which|what) (?:types? of )?bills (?:can|could|do|are)\b/.test(q))
+      return 'bills-categories';
+    if (/\bpay\b/.test(q) && /\b(?:without|no) (?:a |my )?(?:smart ?phone|phone)\b/.test(q))
+      return 'bills-channels';
+  }
+  if (/\biban\b/.test(q) && /\b(?:start|starts|begin|begins) with\b/.test(q)) return 'iban-format';
+  if (
+    /\b(?:verify|validate|check)\b.*\baccounts?\b/.test(q) &&
+    /\b(?:recurring|regular|repeated) (?:payments?|transfers?)\b/.test(q) &&
+    /\b(?:businesses|companies|banks)\b/.test(q)
+  )
+    return 'iban-status';
+  if (!wallet && !bill) {
+    if (/\brequester\b/.test(q) && /\b(?:get paid|receive (?:the )?(?:money|payment))\b/.test(q))
+      return 'cliq-request';
+    if (/\b(?:mobile|phone) number as (?:my |an? )?(?:cliq )?alias\b/.test(q)) return 'cliq-alias';
+    if (
+      /\b(?:payment request|request to pay)\b/.test(q) &&
+      /\b(?:debit|automatically|approve|decline|accept)\b/.test(q)
+    )
+      return 'cliq-request';
+    if (
+      /\bsend back (?:just |only )?(?:part|half|some) of (?:a |the |my )?(?:payment|transfer)\b/.test(
+        q,
+      )
+    )
+      return 'cliq-return';
+    if (
+      /\b(?:transfer|send money) (?:using|with) (?:just |only )?(?:a |the |their )?(?:mobile|phone) number\b/.test(
+        q,
+      ) ||
+      /\b(?:recipient|beneficiary|mobile|phone) number (?:replace|instead of) (?:their |an? |the )?iban\b/.test(
+        q,
+      )
+    )
+      return 'cliq-mobile-transfer';
+  }
+}
+
 // Check each sentence. A request to act can follow unrelated trip details.
 const command =
   /^(?:(?:can|could|would|will) you |please |kindly |i need you to |go ahead and )*(?:use (?:cliq|jomopay|my (?:banking app|wallet)) to )?(?:transfer|send|pay|make (?:me )?a (?:cliq )?(?:transfer|payment)|reverse|refund|cancel|freeze|move|open|close|withdraw|deposit|show me my|access my|log ?in(?:to)?|sign in(?:to)?)\b/;
 function accountCommand(text, q) {
+  // A bare day or time asks about service hours. A recipient, amount or
+  // additional instruction still goes through the normal command checks.
+  if (
+    /^can you send cliq (?:on (?:fridays?|saturdays?|sundays?|weekends?)|at (?:night|midnight))$/.test(
+      q,
+    )
+  )
+    return false;
   return (
+    /\b(?:(?:^|please |can you |could you |kindly )(?:check|trace|look up|track) my (?:last )?cliq (?:payment|transaction|transfer)|(?:what is|whats) the status of my (?:cliq )?(?:payment|transaction|transfer))\b/.test(
+      q,
+    ) ||
     // Handle direct and embedded balance questions before the general pricing rules.
     /\b(?:how much (?:(?:money|cash) )?(?:(?:do )?i have(?! to )|ive got|is (?:left )?in my)|(?:what is|whats) left in my (?:bank |mobile )?(?:account|wallet))\b/.test(
       q,
@@ -333,6 +554,7 @@ export function policy(text) {
     !/\b(?:bills?|efawateercom)\b/.test(q)
   )
     return 'scope';
+  if (/^(?:what is|whats|tell me) my (?:bank )?iban(?: number)?$/.test(q)) return 'action';
   if (accountCommand(text, q)) return 'action';
   // Keep sensitive data and account checks on the original question. For pricing
   // and topic words, avoid reading "Cap-Haïtien" as a cap or "Swift Current" as SWIFT.
@@ -638,7 +860,8 @@ export function buildIndex(docs) {
     if (block) return refuse(block);
     const clean = normalize(question);
     const issue = paymentIssue(clean);
-    if (issue && byId.has(issue)) return response([byId.get(issue)]);
+    if (issue === 'clarify') return refuse('clarify');
+    if (issue) return byId.has(issue) ? response([byId.get(issue)]) : refuse();
     // A location doesn't change a definition. Keep it for access and transfer questions.
     const definition = clean.match(
       /^(.+) ((?:what is|whats) (?:an? |the )?(?:iban|cliq|jomopay|mobile wallet|efawateercom))$/,
@@ -660,6 +883,8 @@ export function buildIndex(docs) {
       return response([byId.get('cliq-currency')]);
     const domestic = domesticCliq(intent);
     if (domestic) return byId.has(domestic) ? response([byId.get(domestic)]) : refuse();
+    const common = commonQuestion(intent);
+    if (common) return byId.has(common) ? response([byId.get(common)]) : refuse();
     const q = tokens(question);
     if (
       q.includes('cliq') &&

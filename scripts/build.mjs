@@ -29,6 +29,7 @@ await build({
 // imports the same content stamp so an updated page never uses a cached index.
 const files = [
   'app.mjs',
+  'questions.mjs',
   'retrieval.mjs',
   'places.mjs',
   'place-data.mjs',
@@ -49,6 +50,7 @@ const version = hash.digest('hex').slice(0, 12);
 for (const entry of [
   'index.html',
   'app.mjs',
+  'questions.mjs',
   'retrieval.mjs',
   'places.mjs',
   'style.css',

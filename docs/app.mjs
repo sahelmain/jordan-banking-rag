@@ -1,5 +1,6 @@
 import { buildIndex, topics, trustedSource } from './retrieval.mjs';
 import { promptFor, extractAnswer } from './grounding.mjs';
+import { makeQuestions, findQuestions } from './questions.mjs';
 
 const $ = (s) => document.querySelector(s);
 const text = (tag, value, cls) => {
@@ -24,9 +25,20 @@ function sourceLink(d) {
   link.append(icon('external'));
   return link;
 }
+function appendSources(parent, note, number) {
+  const main = sourceLink(note);
+  if (number) main.prepend(document.createTextNode('[' + number + '] '));
+  parent.append(main);
+  if (note.handbook) {
+    const extra = text('span', '', 'handbook');
+    extra.append(sourceLink(note.handbook));
+    parent.append(extra);
+  }
+}
 const box = $('#answer'),
   input = $('#question');
 let docs,
+  questions,
   ask,
   model,
   turn,
@@ -34,7 +46,7 @@ let docs,
   round = 0;
 let pending = Promise.resolve();
 const sets = [
-  ['cliq-missing', 'wallet-lost-phone', 'bills-channels', 'iban-format'],
+  ['cliq-send', 'wallet-lost-phone', 'bills-channels', 'iban-format'],
   ['cliq-return', 'wallet-bank', 'bills-categories', 'iban-name'],
   ['cliq-wrong-recipient', 'wallet-close', 'bills-app', 'iban-purpose'],
   ['cliq-alias', 'wallet-request', 'bills-availability', 'iban-status'],
@@ -69,7 +81,8 @@ function populateFAQs() {
       const detail = document.createElement('details');
       detail.name = 'faq';
       const question = d.queries.find((q) => q.endsWith('?')) || d.title;
-      detail.append(text('summary', question), text('p', d.text), sourceLink(d));
+      detail.append(text('summary', question), text('p', d.text));
+      appendSources(detail, d);
       list.append(detail);
     }
   }
@@ -99,13 +112,13 @@ function fitInput() {
   input.style.height = Math.min(input.scrollHeight, 144) + 'px';
 }
 // Only named examples can be opened from a link. Never copy user input to a URL.
-const travelExamples = [...document.querySelectorAll('#travel button')];
 const linkedExamples = new Map([
   ['#outside-jordan', 'I’m outside Jordan.'],
   ['#city-example', 'I’m in São Paulo, Brazil.'],
   ['#country-example', 'I’m in Japan. Can I use CliQ to pay someone in Amman?'],
   ['#which-place', 'I’m in Safi.'],
-  ...travelExamples.map((button) => ['#' + button.dataset.example, button.textContent.trim()]),
+  ['#banking-abroad', 'Can I use CliQ while abroad?'],
+  ['#send-abroad', 'Can I send money abroad with CliQ?'],
 ]);
 function clearExample() {
   if (linkedExamples.has(location.hash))
@@ -116,6 +129,78 @@ function runExample(question, fromLink = false) {
   input.value = question;
   fitInput();
   showAnswer();
+}
+const chooser = $('#chooser');
+const filter = $('#filter');
+let selectedTopic = '';
+function promptButton({ topic, question }) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.append(icon(topic === 'travel' ? 'globe' : topic), text('span', question), icon('arrow'));
+  button.onclick = () => {
+    if (chooser.open) chooser.close();
+    runExample(question);
+  };
+  return button;
+}
+function renderQuick() {
+  if (!questions) return;
+  const value = input.value.trim();
+  const matches = value.length >= 3 ? findQuestions(questions.all, value) : [];
+  const suggest = matches.length && matches.length < questions.all.length;
+  $('#quick-title').textContent = suggest ? 'Suggested questions' : 'Quick questions';
+  $('#quick-list').replaceChildren(
+    ...(suggest ? matches.slice(0, 6) : questions.quick).map(promptButton),
+  );
+  $('#quick').hidden = false;
+}
+function renderCatalog() {
+  for (const btn of $('#topics').children)
+    btn.setAttribute('aria-pressed', String(btn.dataset.topic === selectedTopic));
+  const items = questions.all.filter((item) => !selectedTopic || item.topic === selectedTopic);
+  const results = findQuestions(items, filter.value);
+  const list = $('#catalog');
+  list.replaceChildren(...results.map(promptButton));
+  list.scrollTop = 0;
+  $('#count').textContent = results.length
+    ? results.length + (results.length === 1 ? ' question' : ' questions')
+    : 'No matching questions. Try a different word or topic.';
+  list.hidden = !results.length;
+  $('#clear-filter').hidden = !!results.length;
+}
+function clearFilters() {
+  filter.value = '';
+  selectedTopic = '';
+  renderCatalog();
+}
+function browse() {
+  clearFilters();
+  chooser.showModal();
+}
+function setupQuestions() {
+  questions = makeQuestions(docs, topics);
+  for (const { id, question } of questions.all) linkedExamples.set('#ask-' + id, question);
+  $('#browse').append('Browse all ' + questions.all.length, icon('arrow'));
+  $('#browse').onclick = browse;
+  for (const [id, name] of Object.entries({ '': 'All', ...topics })) {
+    const btn = text('button', name);
+    btn.type = 'button';
+    btn.dataset.topic = id;
+    btn.onclick = () => {
+      selectedTopic = id;
+      renderCatalog();
+    };
+    $('#topics').append(btn);
+  }
+  filter.oninput = renderCatalog;
+  chooser.onclose = () => {
+    filter.value = '';
+  };
+  $('#clear-filter').onclick = () => {
+    clearFilters();
+    filter.focus();
+  };
+  renderQuick();
 }
 function choices(label, items, cls = 'followups') {
   const group = text('div', '', cls);
@@ -156,8 +241,16 @@ function accessQuestions() {
   box.append(primary, related);
 }
 function openLinkedExample() {
+  if (location.hash === '#all-questions') {
+    history.replaceState(null, '', location.pathname + location.search);
+    browse();
+    return;
+  }
   const question = linkedExamples.get(location.hash);
-  if (question && ask) runExample(question, true);
+  if (question && ask) {
+    if (chooser.open) chooser.close();
+    runExample(question, true);
+  }
 }
 function reset() {
   clearExample();
@@ -166,6 +259,7 @@ function reset() {
   box.hidden = true;
   input.value = '';
   fitInput();
+  renderQuick();
   input.focus();
 }
 function showAnswer() {
@@ -186,6 +280,7 @@ function showAnswer() {
   }
   box.replaceChildren();
   box.hidden = false;
+  $('#quick').hidden = true;
   box.dataset.response = ok ? 'match' : 'notice';
   const heading = document.createElement('div');
   heading.className = 'row';
@@ -252,11 +347,21 @@ function showAnswer() {
         box.append(text('h3', i === 0 ? d.title : 'Where the money can go'));
       const para = text('p', d.text);
       box.append(para);
-      const a = sourceLink(d);
-      a.prepend(document.createTextNode('[' + (i + 1) + '] '));
-      box.append(a);
+      appendSources(box, d, i + 1);
     });
     if (result.sources.length === 1 && result.sources[0].id === 'travel-access') accessQuestions();
+    if (result.sources[0].id === 'cliq-missing') {
+      box.append(
+        choices(
+          'Related CliQ questions',
+          [
+            'How do I know they received my CliQ transfer?',
+            'What if I sent CliQ to the wrong person?',
+          ],
+          'related',
+        ),
+      );
+    }
     const trace = document.createElement('details');
     trace.append(text('summary', 'How was this answer found?'));
     trace.append(
@@ -282,8 +387,31 @@ function showAnswer() {
     }
     box.append(trace);
   } else {
-    box.append(text('p', result.answer));
+    const needsTopic = result.status === 'clarify' && !result.choices;
+    if (!needsTopic) box.append(text('p', result.answer));
     if (result.choices) box.append(choices(title, result.choices));
+    else if (['scope', 'clarify', 'action'].includes(result.status)) {
+      const matches = findQuestions(questions.all, question);
+      const items =
+        matches.length && matches.length < questions.all.length ? matches : questions.quick;
+      const more = text(
+        'button',
+        'Browse all ' + questions.all.length + ' questions',
+        'link browse',
+      );
+      more.setAttribute('aria-haspopup', 'dialog');
+      more.onclick = browse;
+      box.append(
+        needsTopic
+          ? text('p', 'Choose the closest question below or add more detail to yours.')
+          : text('h3', 'Try a question below'),
+        choices(
+          'Suggested questions',
+          items.slice(0, 3).map((item) => item.question),
+        ),
+        more,
+      );
+    }
   }
   box.focus({ preventScroll: true });
   const { top, bottom } = box.getBoundingClientRect();
@@ -310,6 +438,7 @@ input.oninput = () => {
   turn?.abort();
   box.hidden = true;
   box.replaceChildren();
+  renderQuick();
 };
 window.addEventListener('resize', fitInput);
 $('#swap').onclick = () => {
@@ -382,17 +511,17 @@ try {
   const data = await fetch('./knowledge.json');
   if (!data.ok) throw Error('Missing source file');
   docs = await data.json();
-  if (!docs.every(trustedSource)) throw Error('Unexpected source');
+  const sources = docs.flatMap((note) => (note.handbook ? [note, note.handbook] : [note]));
+  if (!sources.every(trustedSource)) throw Error('Unexpected source');
   ask = buildIndex(docs);
-  const links = new Map(docs.map((d) => [d.url, d]));
+  const links = new Map(sources.map((d) => [d.url, d]));
   $('#references').append(...Array.from(links.values(), sourceLink));
   populateFAQs();
   fitInput();
   suggest();
   $('#status').hidden = true;
   $('#submit').disabled = false;
-  for (const button of travelExamples) button.onclick = () => runExample(button.textContent.trim());
-  $('#travel').hidden = false;
+  setupQuestions();
   window.addEventListener('hashchange', openLinkedExample);
   openLinkedExample();
 } catch {

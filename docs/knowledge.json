@@ -87,8 +87,8 @@
   {
     "id": "cliq-missing",
     "topic": "cliq",
-    "title": "Tracking a CliQ transfer that has not arrived",
-    "text": "The sender’s bank tracks a missing CliQ transfer. It checks whether the payment reached the recipient or returned to the sender’s account.",
+    "title": "What to do about a missing CliQ transfer",
+    "text": "The sender’s bank tracks a missing CliQ transfer. As the recipient, ask the sender to contact their bank. As the sender, ask your bank whether the money was delivered or returned to you.",
     "queries": [
       "What if a CliQ transfer never arrives?",
       "Who tracks a missing CliQ payment?",
@@ -96,6 +96,10 @@
       "Which bank handles a delayed CliQ transfer?",
       "Who can trace a lost CliQ transfer?"
     ],
+    "handbook": {
+      "source": "CliQ handbook, page 23 (PDF)",
+      "url": "https://www.jopacc.com/sites/default/files/2023-11/cliq_user_handbook.pdf#page=23"
+    },
     "source": "JoPACC — CliQ FAQs",
     "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
   },
@@ -379,6 +383,20 @@
     ],
     "source": "JoPACC — JoMoPay FAQs · page 2",
     "url": "https://www.jopacc.com/faqs/jomopay-faqs?page=1"
+  },
+  {
+    "id": "wallet-transfer-help",
+    "topic": "wallet",
+    "title": "A missing or misdirected wallet transfer",
+    "text": "If a transfer to or from your mobile wallet hasn’t arrived, contact your wallet provider directly. Your provider also handles transfers to the wrong account.",
+    "queries": [
+      "What if my mobile wallet transfer hasn’t arrived?",
+      "Who handles a delayed JoMoPay transfer?",
+      "I sent a wallet payment to the wrong account",
+      "My wallet transfer is still pending"
+    ],
+    "source": "JoPACC — JoMoPay user handbook, page 29",
+    "url": "https://www.jopacc.com/sites/default/files/2023-11/jomopay_user_handbook.pdf#page=29"
   },
   {
     "id": "wallet-unbanked",

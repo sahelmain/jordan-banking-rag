@@ -281,35 +281,64 @@ textarea::placeholder {
 .formbar {
   margin: 14px 2px 0;
 }
-#travel {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 24px;
+#quick {
   border-top: 1px solid var(--line);
   margin-top: 15px;
-  padding: 13px 2px 0;
-  font-size: 15px;
+  padding: 8px 0 3px;
 }
-#travel strong {
-  display: flex;
-  align-items: center;
+#quick .row {
   gap: 8px;
+  margin-bottom: 6px;
 }
-#travel strong svg {
-  width: 18px;
-  height: 18px;
+#quick h2 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
 }
-#travel button {
+#browse {
+  flex: none;
+  min-height: 40px;
+}
+.prompts {
+  display: grid;
+  gap: 8px 14px;
+}
+#quick-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.prompts button {
+  min-height: 46px;
+  padding: 10px 14px;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 590;
   text-align: left;
-  color: var(--blue);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: #a2b9ce;
-  text-underline-offset: 4px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--mist);
+  border: 1px solid transparent;
+  border-radius: 6px;
 }
-#travel button:hover {
-  text-decoration-color: var(--blue);
+.prompts button:hover,
+.prompts button:focus-visible {
+  background: #edf4fa;
+  border-color: #95b2d0;
+}
+.prompts button span {
+  flex: 1;
+}
+.prompts button svg {
+  color: var(--blue);
+}
+.prompts button svg:last-child {
+  width: 17px;
+  opacity: 0.78;
+}
+#answer .browse {
+  margin-top: 14px;
+  min-height: 36px;
+}
+#answer h3 + .followups {
+  margin-top: 10px;
 }
 small {
   display: flex;
@@ -483,6 +512,10 @@ h2 {
   margin: 12px 0;
   max-width: 84ch;
   line-height: 1.65;
+}
+.handbook {
+  display: inline-flex;
+  margin-inline-start: 20px;
 }
 .link,
 #references a {
@@ -677,17 +710,89 @@ dialog .primary {
   justify-content: space-between;
   border-top: 1px solid var(--line);
 }
+#chooser[open] {
+  width: min(720px, 94%);
+  height: min(760px, 90dvh);
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#chooser .close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+#filter {
+  font: inherit;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #b6c9db;
+  background: var(--mist);
+  color: var(--ink);
+  padding: 10px 14px;
+  min-height: 46px;
+}
+#topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#topics button {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--blue);
+  background: var(--mist);
+  border-radius: 6px;
+  padding: 7px 11px;
+}
+#topics button:hover {
+  background: #e3edf8;
+}
+#topics [aria-pressed='true'],
+#topics [aria-pressed='true']:hover {
+  background: var(--ink);
+  color: white;
+}
+#count {
+  font-size: 14px;
+  color: var(--muted);
+}
+#catalog {
+  overflow-y: auto;
+  align-content: start;
+  min-height: 90px;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  gap: 0;
+}
+#catalog button {
+  background: white;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  min-height: 52px;
+  outline-offset: -3px;
+}
+#catalog button:hover,
+#catalog button:focus-visible {
+  background: var(--mist);
+}
+#clear-filter {
+  min-height: 44px;
+}
 progress {
   width: 100%;
   accent-color: var(--blue);
 }
 @media (max-width: 925px) {
-  #travel {
-    column-gap: 16px;
+  .prompts button {
     font-size: 14px;
-  }
-  #travel strong {
-    width: 100%;
+    padding-inline: 10px;
+    gap: 8px;
   }
   nav {
     gap: 15px;
@@ -795,13 +900,34 @@ progress {
   }
 }
 @media (max-width: 600px) {
-  #travel {
-    display: grid;
-    gap: 2px;
-    padding-top: 10px;
+  .handbook {
+    display: block;
+    margin: 6px 0 0;
   }
-  #travel button {
-    min-height: 38px;
+  #questions .handbook a {
+    margin-top: 0;
+  }
+  #quick h2 {
+    font-size: 16px;
+  }
+  #quick-list {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  #browse {
+    font-size: 14px;
+    gap: 5px;
+  }
+  #chooser {
+    padding: 18px 14px;
+    gap: 10px;
+  }
+  #chooser h2 {
+    font-size: 21px;
+  }
+  #topics button {
+    padding: 6px 9px;
+    font-size: 13px;
   }
   .wrap {
     width: 91%;

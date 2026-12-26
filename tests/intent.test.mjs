@@ -11,7 +11,10 @@ const examples = new Set(docs.flatMap((note) => note.queries.map(normalize)));
 const seen = new Set();
 
 // These questions are regression fixtures and never enter the search index.
-for (const { expected, questions } of load('./payment-scenarios.json')) {
+for (const { expected, questions } of [
+  ...load('./payment-scenarios.json'),
+  ...load('./quick-scenarios.json'),
+]) {
   for (const question of questions) {
     test(question, () => {
       const key = normalize(question);

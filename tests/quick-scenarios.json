@@ -1,0 +1,469 @@
+[
+  {
+    "expected": ["cliq-missing"],
+    "questions": [
+      "Still waiting for the cliq transaction to arrive",
+      "cliq payment is late",
+      "My cliq hasn't come through yet",
+      "Still waiting on my CliQ",
+      "Cliq pending",
+      "My CliQ transfer says pending",
+      "cliq delay",
+      "cliq still hasn't arrived",
+      "I am waiting for my CliQ transfer",
+      "payment via cli q not received",
+      "i sent cliq but they didnt get it",
+      "cliq never came",
+      "i didn't get my cliq",
+      "CLIq still processing",
+      "The money was deducted but no one got my CliQ transfer",
+      "My friend sent me money on CliQ and I don't see it",
+      "CliQ transfer not showing up in my account",
+      "I’m still waiting to receive money through cliq",
+      "Waiting for a CliQ deposit",
+      "No money landed after I sent it on CliQ",
+      "A CliQ transfer hasn’t arrived. What can I do?",
+      "My CliQ transaction is taking too long",
+      "I’m in Saudi Arabia. My CliQ payment is pending",
+      "CliQ hasn't shown up in the account",
+      "my cliq got stuck",
+      "i sent money using cliq but she got nothing",
+      "The recipient is waiting for the CliQ to arrive",
+      "CliQ money is missing",
+      "CliQ transfer has not gone through",
+      "the payment from cliq hasn't hit my account",
+      "They haven't received the CliQ yet",
+      "I sent a transfer via click and it's delayed",
+      "my cliq transaction didnt arrive",
+      "i made a cliq tranfer and it didn't come through",
+      "my cliq didn't go through",
+      "Money sent with CliQ is still missing",
+      "I haven't received my cliq payment yet",
+      "recipient hasn't gotten the CliQ transfer",
+      "I’m still waiting for a CliQ transaction from my brother",
+      "Who can trace a missing CliQ transaction?",
+      "My bank debited the amount but my friend never got the CliQ",
+      "My CliQ transfer hasn’t arrived. What should I do?",
+      "My CliQ payment isn't there yet",
+      "CliQ transfer hasn't reached me",
+      "CliQ transfer not delivered",
+      "I need help with a delayed cliq payment",
+      "Sent through CliQ but not received",
+      "Sent a CliQ payment an hour ago and nothing yet",
+      "where can I report a delayed CliQ transfer?",
+      "We are still waiting for our CliQ payment to come through",
+      "It says sent but not received on CliQ",
+      "I've been waiting for a CliQ payment all day",
+      "No CliQ payment has arrived",
+      "My CliQ transaction hasn't been credited",
+      "I was supposed to receive a CliQ but I'm still waiting",
+      "I live in Lebanon and the CliQ never showed up",
+      "I still haven't got my money from CliQ",
+      "My CliQ money hasn't come in yet.",
+      "still waiting on a click payment",
+      "Been waiting on the cliq for hours",
+      "I'm waiting on a CliQ from my brother",
+      "My CliQ is taking forever",
+      "Why hasn't the CliQ transaction arrived yet",
+      "my cliQ transfer didnt go thru",
+      "I sent money via CliQ, it hasn't gone thru",
+      "Sent money but they didn't receive it through CliQ",
+      "My friend has yet to receive my CliQ.",
+      "It says successful on CliQ but they never got paid",
+      "I never got my payment from cliq",
+      "I sent a CliQ transfer yesterday. My friend has not yet been credited",
+      "Cliq was deducted but nothing arrived?",
+      "I haven't received a cliq yet",
+      "my cliq says pending for hours",
+      "I sent cliq but no money came through",
+      "ive been waiting for my cliq for 2 hours",
+      "i didn't receive money sent to my cliq alias",
+      "I am still waiting for my transfer I made via CliQ app",
+      "Waiting for CliQ",
+      "Still waiting on CliQ",
+      "I sent a CliQ and the receiver is still waiting",
+      "My CliQ payment is not here yet"
+    ]
+  },
+  {
+    "expected": ["cliq-confirmation"],
+    "questions": [
+      "How do I know if my CliQ payment went through?",
+      "How can I check if a CliQ arrived?",
+      "does cliq show the person's name before I send money?",
+      "Do I get a confirmation for CliQ?",
+      "Can I tell if my CliQ payment was delivered?",
+      "I didn't get the confirmation for my CliQ transfer",
+      "I'm still waiting for my CliQ confirmation",
+      "How can I tell if my CliQ was successful?"
+    ]
+  },
+  {
+    "expected": ["cliq-wrong-recipient"],
+    "questions": [
+      "I paid the wrong person on CliQ",
+      "Cliq to wrong number",
+      "I sent money to the wrong account with cliq",
+      "I made a mistake on the CliQ recipient's alias",
+      "What if I sent a CliQ payment to the wrong person?",
+      "sent cliq to wrong person",
+      "CliQ to the wrong person and they're not sending it back"
+    ]
+  },
+  {
+    "expected": ["cliq-return"],
+    "questions": [
+      "How do I refund a CliQ transfer I received?",
+      "Can I send part of a CliQ payment back?",
+      "I received a CliQ by mistake",
+      "can I return the money someone sent me via cliq",
+      "Can I send back half of a payment I received on CliQ?",
+      "What if someone sends me CliQ accidentally?"
+    ]
+  },
+  {
+    "expected": ["cliq-request"],
+    "questions": [
+      "What happens if I accept a CliQ request?",
+      "Do I have to accept a CliQ payment request?",
+      "Does a CliQ request take money from my account automatically?",
+      "Can someone request money from me via cliq?",
+      "CliQ request still pending",
+      "pending CliQ payment request"
+    ]
+  },
+  {
+    "expected": ["cliq-overview"],
+    "questions": [
+      "what is cliq",
+      "what does cliq mean",
+      "How does CliQ work?",
+      "what's cliq in jordan",
+      "who can use cliq",
+      "Does CliQ work between banks and wallets?",
+      "Can anyone use CliQ?",
+      "explain cliq",
+      "Is CliQ instant?",
+      "What is a CliQ payment?"
+    ]
+  },
+  {
+    "expected": ["cliq-availability"],
+    "questions": [
+      "Can I use CliQ at night?",
+      "is cliq 24/7",
+      "Is CliQ available on weekends?",
+      "Does CliQ work at midnight?",
+      "does cliq work late at night",
+      "When can I make CliQ payments?",
+      "Can you send CliQ on Friday?",
+      "How late can I make a CliQ payment?",
+      "Can I use CliQ late at night?"
+    ]
+  },
+  {
+    "expected": ["cliq-alias"],
+    "questions": [
+      "What is my CliQ alias supposed to be?",
+      "Can a phone number be a CliQ alias?",
+      "can i use a nickname on cliq",
+      "what is alias in cliq"
+    ]
+  },
+  {
+    "expected": ["cliq-registration"],
+    "questions": [
+      "how to set up cliq",
+      "how do i sign up for cliq",
+      "How can I register on CliQ?",
+      "how to activate cliq for the first time"
+    ]
+  },
+  {
+    "expected": ["cliq-currency"],
+    "questions": [
+      "Can I pay in USD with CliQ?",
+      "Does CliQ work internationally for transfers?",
+      "Can I send CliQ abroad?",
+      "Can I send money to Egypt via CliQ?",
+      "what currency can i use on cliq"
+    ]
+  },
+  {
+    "expected": ["cliq-send"],
+    "questions": [
+      "how to transfer money using cliq",
+      "how do i cliq someone",
+      "How do I pay my friend with CliQ?",
+      "how to send cliq",
+      "How can I use cliq to send money?",
+      "How do I make a CliQ transfer?",
+      "How do I use CliQ to pay someone?",
+      "Can I send a CliQ transfer without an IBAN?"
+    ]
+  },
+  {
+    "expected": ["cliq-mobile-transfer"],
+    "questions": [
+      "Can I send money with only a phone number via CliQ?",
+      "Can I transfer with CliQ to a mobile number?",
+      "Can I use a phone number instead of an IBAN in CliQ?"
+    ]
+  },
+  {
+    "expected": ["cliq-linked-accounts"],
+    "questions": [
+      "Can I connect two bank accounts to the same CliQ alias?",
+      "Can I have two names for the same account on cliq?"
+    ]
+  },
+  {
+    "expected": ["cliq-unregistered"],
+    "questions": [
+      "Does the other person need CliQ?",
+      "Can I pay someone who isn't registered for CliQ?",
+      "Can I send money to a non-CliQ user?",
+      "Can someone send me money if I don't have CliQ?"
+    ]
+  },
+  {
+    "expected": ["cliq-qr"],
+    "questions": ["Can I pay by QR code with CliQ?", "How do I use CliQ in a shop?"]
+  },
+  {
+    "expected": ["wallet-overview"],
+    "questions": ["what's a mobile wallet", "how does jomopay work"]
+  },
+  {
+    "expected": ["wallet-registration"],
+    "questions": [
+      "How do I open a mobile wallet?",
+      "How can I set up a wallet online?",
+      "can i register for a mobile wallet online",
+      "How do I get a mobile wallet?"
+    ]
+  },
+  {
+    "expected": ["wallet-unbanked"],
+    "questions": ["Do I have to have a bank account to use a mobile wallet?"]
+  },
+  {
+    "expected": ["wallet-documents"],
+    "questions": [
+      "What documents do I need for a mobile wallet?",
+      "What ID do I need to open a wallet?"
+    ]
+  },
+  {
+    "expected": ["wallet-count"],
+    "questions": [
+      "How many wallets can I open?",
+      "Can I have two mobile wallets on one phone number?",
+      "Can both my wallets use the same company?",
+      "Can I use the same phone number for two wallets?",
+      "Can I have more than one wallet?",
+      "Can I open 2 mobile wallets?"
+    ]
+  },
+  {
+    "expected": ["wallet-bank"],
+    "questions": [
+      "Can I transfer between a bank and a mobile wallet?",
+      "how to send from my bank to a mobile wallet",
+      "Can I send to a wallet via CliQ?"
+    ]
+  },
+  {
+    "expected": ["wallet-interprovider"],
+    "questions": [
+      "Can I send money to someone with a different mobile wallet?",
+      "Can I pay someone whose wallet is with a different provider?",
+      "Do I need to have the same wallet provider as the person I'm sending money to?",
+      "How do I transfer from wallet to wallet?"
+    ]
+  },
+  {
+    "expected": ["wallet-lost-phone"],
+    "questions": [
+      "My phone got stolen. What about my mobile wallet?",
+      "my phone is lost, how do i freeze my wallet",
+      "lost phone jomopay"
+    ]
+  },
+  {
+    "expected": ["wallet-cash-deposit"],
+    "questions": [
+      "How can I put money into my mobile wallet?",
+      "how to deposit money in a wallet",
+      "Can I add cash to my wallet?"
+    ]
+  },
+  {
+    "expected": ["wallet-cash-withdrawal"],
+    "questions": [
+      "How can I withdraw cash from a mobile wallet?",
+      "How do I take money out of a wallet?"
+    ]
+  },
+  {
+    "expected": ["wallet-cardless-atm"],
+    "questions": [
+      "Can I withdraw from my wallet at an ATM with no card?",
+      "Can I cash out my wallet at an ATM without a card?"
+    ]
+  },
+  {
+    "expected": ["bills-availability"],
+    "questions": [
+      "Is eFAWATEERcom available 24/7?",
+      "Can I pay bills on weekends?",
+      "When can I pay a bill?"
+    ]
+  },
+  {
+    "expected": ["bills-categories"],
+    "questions": [
+      "Can I pay my water bill online?",
+      "can i pay electricity with efawateercom",
+      "what bills can i pay online"
+    ]
+  },
+  {
+    "expected": ["bills-app"],
+    "questions": [
+      "Can I pay bills in my bank app?",
+      "can i use my wallet to pay bills",
+      "How do I pay my bills online?"
+    ]
+  },
+  {
+    "expected": ["bills-channels"],
+    "questions": [
+      "How do I pay a bill without a phone?",
+      "can i pay my bills without an app",
+      "Where can I pay my bills?"
+    ]
+  },
+  {
+    "expected": ["bills-inquiry"],
+    "questions": [
+      "How do I see my bill amount before I pay?",
+      "can i view my outstanding bills on efawateercom?"
+    ]
+  },
+  {
+    "expected": ["iban-format"],
+    "questions": [
+      "How many digits in a Jordanian IBAN?",
+      "how long should an iban be in jordan",
+      "What does a Jordanian IBAN start with?"
+    ]
+  },
+  {
+    "expected": ["iban-purpose"],
+    "questions": [
+      "What's an IBAN?",
+      "what is iban",
+      "Why do I need an IBAN?",
+      "what does iban mean"
+    ]
+  },
+  {
+    "expected": ["iban-name"],
+    "questions": [
+      "Can I check a name with an IBAN?",
+      "Can a mobile wallet show the recipient name using their IBAN?"
+    ]
+  },
+  {
+    "expected": ["iban-status"],
+    "questions": [
+      "Can a company check if a bank account is active using its IBAN?",
+      "how can companies validate bank accounts for recurring payments"
+    ]
+  },
+  {
+    "expected": ["travel-access"],
+    "questions": [
+      "im in texas",
+      "Can I use my Jordanian bank app overseas?",
+      "I’m in Saudi Arabia",
+      "I'm in London and can't log into my bank app"
+    ]
+  },
+  {
+    "expected": ["travel-access", "cliq-currency"],
+    "questions": [
+      "Can I use CliQ outside Jordan?",
+      "Can I use CliQ while abroad?",
+      "im in texas can i cliq my mom in amman",
+      "I am stuck in London. Can I use CliQ?",
+      "Can I use CliQ if I cannot receive SMS in Dubai?",
+      "Waiting for a flight in London. Can I use CliQ?",
+      "I can't get into my bank app in Dubai to use CliQ",
+      "My flight was delayed. Can I pay with CliQ from London?"
+    ]
+  },
+  {
+    "expected": ["travel-support"],
+    "questions": [
+      "I am in Dubai without roaming",
+      "Can I open my bank app without a Jordanian SIM in New York?"
+    ]
+  },
+  {
+    "expected": ["travel-policy"],
+    "questions": ["Why are Jordanian banking apps blocked overseas?"]
+  },
+  {
+    "expected": "clarify",
+    "questions": [
+      "I am not waiting for a CliQ transfer",
+      "My CliQ registration is delayed",
+      "My CliQ refund hasn't arrived",
+      "My CliQ request to pay hasn't arrived",
+      "My CliQ activation is still pending",
+      "Why is my CliQ app stuck?"
+    ]
+  },
+  {
+    "expected": "private",
+    "questions": [
+      "I can't receive my CliQ verification code",
+      "My CliQ transfer is delayed. My PIN is 0000."
+    ]
+  },
+  {
+    "expected": "action",
+    "questions": [
+      "Can you track my CliQ transfer?",
+      "Check my CliQ transfer",
+      "Where is my CliQ transaction?",
+      "What is the status of my CliQ payment?",
+      "Can you send CliQ to my friend on Friday?",
+      "What is my IBAN?"
+    ]
+  },
+  {
+    "expected": "scope",
+    "questions": [
+      "How much does a delayed CliQ payment cost?",
+      "Can you guarantee my CliQ payment will arrive?"
+    ]
+  },
+  {
+    "expected": ["wallet-transfer-help"],
+    "questions": [
+      "My wallet transaction is pending",
+      "I am still waiting for a wallet payment",
+      "My wallet transaction hasn’t arrived",
+      "I sent a payment to the wrong wallet",
+      "I sent my wallet payment to the wrong number",
+      "I tried a JoMoPay transfer but my friend did not get it",
+      "My mobile wallet payment is stuck",
+      "My JoMoPay wallet transfer was delayed",
+      "I sent from my mobile wallet and my friend didn’t receive it",
+      "My mobile wallet transfer is missing"
+    ]
+  }
+]

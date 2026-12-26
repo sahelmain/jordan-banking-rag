@@ -96,8 +96,8 @@
             <div class="kicker">Digital payments in Jordan</div>
             <h1>How can we <span>help?</span></h1>
             <p>
-              Ask about CliQ, mobile wallets, bill payments, IBANs or banking abroad. Follow the
-              source links to check each answer.
+              Choose a question or ask your own about payments in Jordan.
+              Each answer links to its source.
             </p>
           </div>
           <img class="city" src="amman.svg" alt="" />
@@ -114,7 +114,7 @@
             <textarea
               id="question"
               rows="1"
-              placeholder="What if my CliQ transfer hasn’t arrived?"
+              placeholder="Ask about payments or banking abroad"
               maxlength="240"
               required
               autocomplete="off"
@@ -133,11 +133,13 @@
               <svg><use href="#chip" /></svg>On-device AI <span id="mode">Optional</span>
             </button>
           </div>
-          <div id="travel" hidden>
-            <strong><svg aria-hidden="true"><use href="#globe" /></svg>Banking abroad</strong>
-            <button type="button" data-example="banking-abroad">Can I use CliQ while abroad?</button>
-            <button type="button" data-example="send-abroad">Can I send money abroad with CliQ?</button>
-          </div>
+          <section id="quick" aria-labelledby="quick-title" hidden>
+            <div class="row">
+              <h2 id="quick-title">Quick questions</h2>
+              <button id="browse" type="button" class="link" aria-haspopup="dialog" aria-controls="chooser"></button>
+            </div>
+            <div id="quick-list" class="prompts"></div>
+          </section>
         </form>
         <div id="status" role="status">Loading the guide…</div>
         <section id="answer" tabindex="-1" aria-live="polite" hidden></section>
@@ -171,6 +173,18 @@
         <a href="#home">Back to top ↑</a>
       </div>
     </footer>
+    <dialog id="chooser" aria-labelledby="chooser-title">
+      <div class="row">
+        <h2 id="chooser-title">Choose a question</h2>
+        <button type="button" class="close" autofocus aria-label="Close questions">×</button>
+      </div>
+      <label class="sr" for="filter">Search questions</label>
+      <input type="search" id="filter" maxlength="120" placeholder="Search for a topic or a problem" autocomplete="off" />
+      <div id="topics" role="group" aria-label="Filter by topic"></div>
+      <div id="count" role="status"></div>
+      <div id="catalog" class="prompts"></div>
+      <button id="clear-filter" class="link" type="button" hidden>Show all questions</button>
+    </dialog>
     <dialog id="library" aria-labelledby="libtitle">
       <div class="row">
         <h2 id="libtitle">Source library</h2>
