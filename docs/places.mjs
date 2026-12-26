@@ -236,7 +236,8 @@ export function tagPlaces(q) {
 // and sensitive details have already been screened by the caller.
 export function locationOnly(q) {
   const where = q
-    .replace(/^(?:hi|hello|hey|what if|but|and) /, '')
+    .replace(/^(?:(?:hi+|hello|hey|what if|but|and) )+/, '')
+    .replace(/ (?:pls|plz|thanks|thank you)$/, '')
     .replace(
       / (?:please help|help(?: me)?|what (?:should|can|do) (?:i|we) do(?: now)?|now what|what now)$/,
       '',
@@ -245,7 +246,9 @@ export function locationOnly(q) {
       / (?:for (?:a|an|one|two|three|a few|\d{1,2}) (?:days?|weeks?|months?|years?)|this (?:week|weekend|month)|next month)$/,
       '',
     )
-    .replace(/^(?:im|i m|i am|we are|were) (in .+) atm$/, '$1')
+    .replace(/^(?:(?:im|i m|i am|we are|were|living|staying|working) )?(in .+) atm$/, '$1')
+    .replace(/^(?:just (?:got|moved)|(?:i|we|ive|weve) (?:just )?moved) to /, 'in ')
+    .replace(/^(.+) here$/, 'in $1')
     .replace(
       /^(?:im|i m|i am|we are|were|ill be|i will be|we will be) (?:currently |here |now |already |still )?(?:based |living |working |staying |located |going to be )?/,
       '',
@@ -259,7 +262,7 @@ export function locationOnly(q) {
       'in ',
     )
     .replace(
-      /^(?:visiting (?:my |our )?(?:family|parents|friends|relatives)|at (?:the |an? )?airport) in /,
+      /^(?:visiting (?:my |our )?(?:family|parents|friends?|relatives|brother|sister|mom|dad|mother|father|cousin|partner|wife|husband)|at (?:the |an? )?airport) in /,
       'in ',
     )
     .replace(/^at (.+) (?:international )?airport$/, 'in $1')

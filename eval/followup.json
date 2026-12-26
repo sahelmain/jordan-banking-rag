@@ -1,0 +1,505 @@
+[
+  {
+    "expected": [
+      "cliq-overview"
+    ],
+    "questions": [
+      "does click work if we have accounts at different banks",
+      "is cliq a thing inside my mobile banking or do i download it separately",
+      "what's the idea of a cliq transfer anyway"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-registration"
+    ],
+    "questions": [
+      "i got mobile banking today how do i switch on cliq",
+      "can i enroll in CliQ from the app",
+      "okay where do i go in the app to setup a cliq"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-alias"
+    ],
+    "questions": [
+      "i tried a username in cliq and its taken now what",
+      "can i mix letters with numbers in my cliq nickname",
+      "what can be my cliq handle"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-linked-accounts"
+    ],
+    "questions": [
+      "can 2 aliases be linked to a single bank account in cliq",
+      "if i have two banks for one cliq id which one gets paid",
+      "could i give both of my accounts the same cliq nickname"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-unregistered"
+    ],
+    "questions": [
+      "my aunt isn't on cliq how do i send it to her",
+      "they havent set up click yet can i still pay them",
+      "can i get a payment by cliq if i never signed up"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-currency"
+    ],
+    "questions": [
+      "cliq to a french bank possible",
+      "can cliq send money in pounds instead of jd",
+      "i want to cliq from here in jordan to my dad's account in canada"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-missing"
+    ],
+    "questions": [
+      "bank says paid on cliq but they still have zero on their end",
+      "nothing arrived from a cliq my sister sent last nite",
+      "cliq went through on my side only who checks it"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-wrong-recipient"
+    ],
+    "questions": [
+      "help i accidentally cliqd a random number",
+      "the name was similar on cliq and i picked the wrong one",
+      "can the bank help get it back if i cliq someone else by mistake"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-return"
+    ],
+    "questions": [
+      "i got paid too much over click how can i give the extra back",
+      "can the person i paid refund some of a cliq",
+      "what if someone cliqs me money that isnt mine can i return it"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-request"
+    ],
+    "questions": [
+      "do i have to say yes to a cliq money request",
+      "what does declining a request on cliq do",
+      "can my cousin ask me to send jd with a request in CliQ"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-qr"
+    ],
+    "questions": [
+      "how do i scan and pay at a restaurant by cliq",
+      "store has a qr at the register can i pay with click",
+      "will cliq work for paying at a shop counter"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-confirmation"
+    ],
+    "questions": [
+      "do i get any message after my cliq gets delivered",
+      "can cliq show the other guys name before i press confirm",
+      "where do i see if my CliQ was received"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-availability"
+    ],
+    "questions": [
+      "can a cliq be sent on a bank holiday",
+      "is click working at 4am",
+      "what time is the latest i can cliq someone"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-mobile-transfer"
+    ],
+    "questions": [
+      "is a cell number enough to cliq him",
+      "can i just put in his mobile no to transfer with cliq",
+      "how do i use the phone number option on CliQ"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-send"
+    ],
+    "questions": [
+      "what do i tell someone who wants to cliq me",
+      "how do i make my first payment on click",
+      "can i use his email address to cliq him"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-fees"
+    ],
+    "questions": [
+      "does cliq cost anything to send between banks",
+      "whos in charge of setting cliq fees",
+      "is there a charge per cliq or is it free"
+    ]
+  },
+  {
+    "expected": [
+      "cliq-limit"
+    ],
+    "questions": [
+      "is there a maximum per cliq transaction in jordan",
+      "can the bank lower the cliq limit",
+      "biggest amount you can cliq in one payment"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-overview"
+    ],
+    "questions": [
+      "is jomopay the network behind wallets",
+      "what exactly are ewallets used for",
+      "how quickly does jomo pay move money"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-bank"
+    ],
+    "questions": [
+      "can my brother pay me on CliQ if i only use a wallet",
+      "bank to wallet in jordan possible",
+      "i have an ewallet can someone send to me from their bank"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-alias"
+    ],
+    "questions": [
+      "does the wallet let me put an email as my alias",
+      "can someone send money to a wallet nickname",
+      "how can i identify my wallet to receive a payment"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-request"
+    ],
+    "questions": [
+      "can i send a request from my ewallet to a bank cliq customer",
+      "could i ask another wallet to pay me through the app",
+      "can i reject a wallet payment request"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-return"
+    ],
+    "questions": [
+      "can i give a bit of a wallet payment back to the person who sent it",
+      "can i send a mobile wallet payment back to the sender",
+      "what's a partial return on a wallet"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-basic-phone"
+    ],
+    "questions": [
+      "can my dad use a wallet on his non smart phone",
+      "is a keypad phone ok for a mobile wallet",
+      "wallet with no data on a basic mobile possible"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-reassigned-number"
+    ],
+    "questions": [
+      "this sim is new to me but already linked to someone elses wallet",
+      "just got a number and it says theres an existing wallet on it",
+      "old owner has an ewallet on the sim i bought"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-close"
+    ],
+    "questions": [
+      "which company can close an e wallet",
+      "how can i shut my wallet down for good",
+      "is my wallet provider responsible for cancelling the account"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-lost-phone"
+    ],
+    "questions": [
+      "someone took my mobile what do i do about the ewallet",
+      "my phone with my mobile wallet has disappeared help",
+      "wallet app was on the phone i lost on holiday"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-transfer-help"
+    ],
+    "questions": [
+      "i sent a wallet payment and they didnt receive anything",
+      "paid to another wallet by accident picked the wrong number",
+      "still no money after bank transfer to my e wallet"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-unbanked"
+    ],
+    "questions": [
+      "i have no bank can i still open an ewallet",
+      "do i have to be with a bank to use a digital wallet",
+      "is it mandatory to open a bank account before my wallet"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-documents"
+    ],
+    "questions": [
+      "do i need a passport or id to apply for a wallet",
+      "what documents do i send to make an ewallet",
+      "what are the mobile wallet signup requirements"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-registration"
+    ],
+    "questions": [
+      "where can i apply for a mobile wallet without leaving home",
+      "setting up e wallet online how",
+      "can i get registered through the wallet company's app"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-count"
+    ],
+    "questions": [
+      "is there a maximum number of wallets i can have",
+      "can i register another wallet at the same company",
+      "can i have more than 1 e wallet per sim"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-interprovider"
+    ],
+    "questions": [
+      "can i send from orange money to zain cash",
+      "do we both have to use the same wallet company to pay each other",
+      "can two different wallet providers do an instant transfer"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-cash-deposit"
+    ],
+    "questions": [
+      "how can i load physical cash into my e wallet",
+      "where's the right place to put cash on my wallet",
+      "can i give an agent cash to add to my wallet"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-cash-withdrawal"
+    ],
+    "questions": [
+      "can the wallet agent give me cash from my account",
+      "how do i cash out the money in a mobile wallet at an agent",
+      "can i get physical money out of my ewallet through the provider"
+    ]
+  },
+  {
+    "expected": [
+      "wallet-cardless-atm"
+    ],
+    "questions": [
+      "wallet cash at atm possible without a card",
+      "how do i take out wallet money at a cash machine",
+      "can i add cash to my wallet at the atm"
+    ]
+  },
+  {
+    "expected": [
+      "bills-availability"
+    ],
+    "questions": [
+      "can we pay bills online at 1 in the morning",
+      "is efawateer open on fridays and saturdays",
+      "what is that efawateer thing in my wallet"
+    ]
+  },
+  {
+    "expected": [
+      "bills-categories"
+    ],
+    "questions": [
+      "can i pay a school bill through efawateer",
+      "does this bank bill payment system work for water and power",
+      "can i pay for home internet using efawateer com"
+    ]
+  },
+  {
+    "expected": [
+      "bills-app"
+    ],
+    "questions": [
+      "can i pay bills directly out of my wallet funds",
+      "how do i make a bill payment on mobile",
+      "how soon will the money leave my bank if i pay a bill online"
+    ]
+  },
+  {
+    "expected": [
+      "bills-channels"
+    ],
+    "questions": [
+      "can i pay a bill at a post office in jordan",
+      "what if i dont use a bank app where can i pay my bills",
+      "does the atm let me settle bills too"
+    ]
+  },
+  {
+    "expected": [
+      "bills-inquiry"
+    ],
+    "questions": [
+      "can i see the total for electricity before paying through the wallet",
+      "can the app tell me whats due on a bill",
+      "can i do just an inquiry on efawateercom"
+    ]
+  },
+  {
+    "expected": [
+      "iban-purpose"
+    ],
+    "questions": [
+      "what's the reason they want the iban instead of account no",
+      "whats the long name for IBAN",
+      "does the iban help avoid bounced transfers"
+    ]
+  },
+  {
+    "expected": [
+      "iban-format"
+    ],
+    "questions": [
+      "how many characters including jo are there in our iban",
+      "what comes after the two check digits on a jordan iban",
+      "is the branch code included in a JO iban"
+    ]
+  },
+  {
+    "expected": [
+      "iban-name"
+    ],
+    "questions": [
+      "is there permission needed for my name to appear in iban confirmation",
+      "will typing someones iban in my bank app show their name",
+      "why isn't there a name after i paste the iban"
+    ]
+  },
+  {
+    "expected": [
+      "iban-status"
+    ],
+    "questions": [
+      "how can a firm confirm accounts for salary payments by iban",
+      "do businesses have access to iban checking through their bank",
+      "can the bank use iban confirmation to check that the account is still open"
+    ]
+  },
+  {
+    "expected": [
+      "travel-access"
+    ],
+    "questions": [
+      "hi im visiting family in seattle",
+      "going to italy is the bank app gonna work there",
+      "im in pakistan will my wallet app open"
+    ]
+  },
+  {
+    "expected": [
+      "travel-support"
+    ],
+    "questions": [
+      "im in cairo with no jordan sim can someone at my bank help",
+      "i cant enable roaming in germany how do i call the bank about access",
+      "no jordanian number abroad what can my bank do"
+    ]
+  },
+  {
+    "expected": [
+      "travel-policy"
+    ],
+    "questions": [
+      "what led to the foreign network rules on banking apps",
+      "how long until they allow jordanian bank apps overseas again",
+      "was there a reason they limited access to wallet apps abroad"
+    ]
+  },
+  {
+    "expected": [
+      "travel-access",
+      "cliq-currency"
+    ],
+    "questions": [
+      "if i go to london can i still cliq people back home",
+      "can i use cliq in muscat for a jordan to jordan transfer",
+      "im visiting family in saudi can i open my cliq"
+    ]
+  },
+  {
+    "expected": [
+      "travel-support",
+      "cliq-currency"
+    ],
+    "questions": [
+      "can i get help with cliq while abroad if i have no sim from jordan",
+      "in ireland with no data roaming and cant open cliq",
+      "missing my jordanian sim while overseas can the bank help me use cliq"
+    ]
+  },
+  {
+    "expected": [
+      "travel-policy",
+      "cliq-currency"
+    ],
+    "questions": [
+      "did cbj say when cliq will work overseas again",
+      "why limit cliq use on a foreign network",
+      "how long will the restriction on accessing cliq abroad last"
+    ]
+  }
+]

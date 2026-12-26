@@ -3,7 +3,7 @@
     "id": "cliq-overview",
     "topic": "cliq",
     "title": "What CliQ does",
-    "text": "CliQ is JoPACC’s instant payment system. Customers of participating banks can move money between bank accounts or between a bank account and a mobile wallet. Each bank decides which CliQ features it offers.",
+    "text": "CliQ is JoPACC’s instant payment system. You use it in a participating bank’s app. You can send money between accounts at different participating banks or between a bank account and a mobile wallet. Each bank decides which CliQ features it offers.",
     "queries": [
       "What is CliQ in Jordan?",
       "Which accounts can use CliQ?",
@@ -85,6 +85,32 @@
     "url": "https://www.jopacc.com/faqs/cliq-faqs?page=0"
   },
   {
+    "id": "cliq-fees",
+    "topic": "cliq",
+    "title": "Fees for CliQ transfers",
+    "text": "JoPACC’s FAQ describes CliQ transfers as free at the time of review (26 December 2026). Banks may set their own fees. Check your bank’s current charges before you send money.",
+    "queries": [
+      "Are there fees for sending money with CliQ?",
+      "Who sets the cost of a CliQ transfer?",
+      "Do banks charge a commission to use CliQ?"
+    ],
+    "source": "JoPACC — CliQ FAQs",
+    "url": "https://www.jopacc.com/faqs/cliq-faqs"
+  },
+  {
+    "id": "cliq-limit",
+    "topic": "cliq",
+    "title": "The limit for a single CliQ transfer",
+    "text": "JoPACC sets a maximum of JOD 10,000 for one CliQ transfer. Your bank may set a lower limit per transfer or a separate daily limit. Check your bank’s app or contact the bank for the limit on your account.",
+    "queries": [
+      "What is the maximum amount per CliQ transfer?",
+      "Can banks set lower CliQ limits?",
+      "How large can a single CliQ payment be?"
+    ],
+    "source": "JoPACC — CliQ features",
+    "url": "https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-features"
+  },
+  {
     "id": "cliq-missing",
     "topic": "cliq",
     "title": "What to do about a missing CliQ transfer",
@@ -107,7 +133,7 @@
     "id": "cliq-wrong-recipient",
     "topic": "cliq",
     "title": "Sending a CliQ transfer to the wrong person",
-    "text": "The sender’s bank may ask the recipient’s financial institution to help arrange a voluntary return. Recovery of a misdirected CliQ payment is not guaranteed.",
+    "text": "If you sent a CliQ payment to the wrong person, contact your bank. It may ask the recipient’s financial institution to help arrange a voluntary return. Recovery of a misdirected CliQ payment is not guaranteed.",
     "queries": [
       "What if I send money to the wrong person?",
       "Can my bank recover a mistaken CliQ payment?",
@@ -121,7 +147,7 @@
     "id": "cliq-return",
     "topic": "cliq",
     "title": "Returning a CliQ payment you received",
-    "text": "CliQ lets the recipient send back all or part of a payment to the original sender. The recipient initiates the return.",
+    "text": "If you received the money, you can use the return option on the original CliQ payment to send all or part of it back to the sender. The recipient starts the return.",
     "queries": [
       "How do I return a CliQ payment I received?",
       "Can I send back just part of a transfer?",
@@ -191,7 +217,7 @@
     "id": "cliq-mobile-transfer",
     "topic": "cliq",
     "title": "Sending a CliQ transfer to a mobile number",
-    "text": "The sender can use the mobile number linked to the recipient’s account in place of an IBAN. In the banking app, the sender selects CliQ, enters the number and amount, then reviews the payment details before confirming.",
+    "text": "You can use a mobile number linked to the recipient’s account instead of an IBAN. In your banking app, select CliQ, enter the number and amount, then review the payment details before confirming.",
     "queries": [
       "How do I send CliQ money to a phone number?",
       "Can I transfer using just a mobile number?",
@@ -261,7 +287,7 @@
     "id": "wallet-overview",
     "topic": "wallet",
     "title": "How JoMoPay connects mobile wallets",
-    "text": "JoMoPay is the system that connects mobile wallets in Jordan. It supports instant transfers between wallets and between wallets and bank accounts.",
+    "text": "A mobile wallet lets you send and receive money on your phone. JoMoPay connects wallets in Jordan so you can transfer money instantly between wallets or between a wallet and a participating bank account.",
     "queries": [
       "What is JoMoPay?",
       "What does the mobile payments switch do?",
@@ -388,7 +414,7 @@
     "id": "wallet-transfer-help",
     "topic": "wallet",
     "title": "A missing or misdirected wallet transfer",
-    "text": "If a transfer to or from your mobile wallet hasn’t arrived, contact your wallet provider directly. Your provider also handles transfers to the wrong account.",
+    "text": "Contact your wallet provider directly if a transfer to or from your wallet hasn’t arrived or went to the wrong account.",
     "queries": [
       "What if my mobile wallet transfer hasn’t arrived?",
       "Who handles a delayed JoMoPay transfer?",
@@ -528,21 +554,21 @@
     "id": "bills-categories",
     "topic": "bills",
     "title": "Bills you can pay",
-    "text": "eFAWATEERcom covers participating billers in categories such as water, electricity, telecom, education and government services. The specific biller must be available in the service.",
+    "text": "You can pay water, electricity, phone and internet bills, school and university fees, and government charges through eFAWATEERcom if the biller is listed. Check for the biller in the app before paying.",
     "queries": [
       "Can I pay my electricity bill online?",
       "What kind of bills can I pay with eFAWATEERcom?",
       "Can I use eFAWATEERcom for water and telecom bills?",
       "Does eFAWATEERcom include education and government payments?"
     ],
-    "source": "JoPACC — Bill payment",
-    "url": "https://www.jopacc.com/what-we-do/services-products/bill-payment"
+    "source": "JoPACC — eFAWATEERcom FAQs",
+    "url": "https://www.jopacc.com/faqs/efawateercom-faqs"
   },
   {
     "id": "bills-app",
     "topic": "bills",
     "title": "Paying through a bank or wallet app",
-    "text": "Participating bank and wallet apps integrate eFAWATEERcom. An in-app bill payment is processed immediately and deducted from the selected bank account or wallet balance.",
+    "text": "Open eFAWATEERcom in a participating bank or mobile wallet app to pay a bill. The payment is processed immediately and the money comes from the account or wallet you use.",
     "queries": [
       "Can I pay bills from a mobile wallet?",
       "How fast is a bill payment in my banking app?",
@@ -556,7 +582,7 @@
     "id": "bills-channels",
     "topic": "bills",
     "title": "Bill payment options beyond a mobile app",
-    "text": "Other eFAWATEERcom channels include online banking, ATMs, bank branches, Jordan Post offices and participating agents or kiosks.",
+    "text": "You can pay bills without a mobile app through online banking or the eFAWATEERcom website. Other options include ATMs, bank branches, Jordan Post offices and participating agents or kiosks.",
     "queries": [
       "Where can I pay bills without an app?",
       "Can I pay a bill at the post office?",

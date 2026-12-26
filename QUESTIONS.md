@@ -10,6 +10,8 @@ Choose a question to open its answer and sources in the [live guide](https://sah
 - [Can I link one CliQ alias to two accounts?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-linked-accounts)
 - [Can I send money to someone without CliQ?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-unregistered)
 - [Can I send money abroad with CliQ?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-currency)
+- [Are there fees for sending money with CliQ?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-fees)
+- [What is the maximum amount per CliQ transfer?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-limit)
 - [My CliQ transfer hasn’t arrived. What should I do?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-missing)
 - [What if I sent CliQ to the wrong person?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-wrong-recipient)
 - [How do I return a CliQ payment I received?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-return)

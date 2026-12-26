@@ -11,6 +11,7 @@
     "start": "npm run build && python3 -m http.server 8080 --bind 127.0.0.1 --directory dist",
     "test": "node --test tests/*.test.mjs",
     "eval": "node eval/run.mjs",
+    "eval:everyday": "node --test tests/everyday.test.mjs",
     "eval:places": "node eval/places.mjs",
     "eval:holdback": "node eval/leave-one-out.mjs",
     "ask": "node scripts/ask.mjs",

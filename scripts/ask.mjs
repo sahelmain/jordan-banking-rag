@@ -15,5 +15,7 @@ if (!question) {
   console.log(result.answer);
   for (const source of result.sources) console.log('\n' + source.source + '\n' + source.url);
   if (result.matches?.length) console.table(result.matches);
-  if (args.includes('--prompt') && result.status === 'answer') console.log(promptFor(question, result));
+  if (args.includes('--prompt') && result.status === 'answer' && !result.omitQuestion) {
+    console.log(promptFor(question, result));
+  }
 }

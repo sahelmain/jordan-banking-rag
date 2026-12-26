@@ -1,5 +1,17 @@
 import { canonicalText, normalize } from './text.mjs';
 import { tagPlaces, locationOnly, locationPrompt } from './places.mjs';
+import {
+  paymentLanguage,
+  policyContext,
+  generalTerms,
+  personalLookup,
+  genericCapability,
+  unsupported,
+  numericTopic,
+  incident,
+  everydayQuestion,
+  needsService,
+} from './everyday.mjs';
 export { normalize };
 
 // The browser, CLI and evaluation all use this index. The generator has no network tools.
@@ -34,17 +46,26 @@ export const notices = {
 };
 
 const transferWords =
-  /\b(?:send\w*|sent|transfer\w*|fund|funding|pay\w*|recipient|beneficiary|currency|currencies|remit\w*|iban|receiv\w*|cliq (?:to|someone|somebody|(?:my|a|an|the) (?:friend|family|sister|brother|parents|cousin|person|company|bank|account|shop)))\b/;
+  /\b(?:send\w*|sent|transfer\w*|fund|funding|pay\w*|recipient|beneficiary|currency|currencies|remit\w*|iban|receiv\w*|cliq (?:money|to|someone|somebody|(?:my|a|an|the) (?:friend|family|sister|brother|parents|cousin|person|company|bank|account|shop)))\b/;
 const jordanLine = /\bjordanian (?:mobile |phone )?(?:e?sim|line|number)\b/;
 
 // Resolve ambiguous verbs before applying the topic and account rules.
 // "Limit app access" describes a restriction. "Transfer limit" asks about a cap.
 // Leaving a SIM behind is different from forgetting account credentials.
 function intentText(text) {
-  return normalize(text)
-    .replace(/\b(use|using|via|with|by) (?:click|clik|cli q)\b(?! (?:on|here))\b/g, '$1 cliq')
+  // Resolve contractions before normalization strips possessive endings.
+  const expanded = text.replace(/\b(what|who|where|how|when|why)['’‘]s\b/gi, '$1 is');
+  return paymentLanguage(normalize(expanded))
+    .replace(/\bjordan (?=(?:mobile |phone )?(?:line|e?sim|number)\b)/g, 'jordanian ')
+    .replace(/\b(?:out of|outside) jo\b/g, 'outside jordan')
+    .replace(/\b(?:saudi|emirati|american|british|local) (?:mobile )?network\b/g, 'foreign network')
+    .replace(/\b(?:uk|british|american|saudi|emirati) sim\b/g, 'foreign sim')
     .replace(
-      /\b(?:limit|limits|limiting) (?=(?:(?:app|banking|wallet) access|(?:access to (?:the |my |their |a )?)?(?:(?:mobile|online) banking|(?:banking|bank|wallet) apps?))(?: |$))/g,
+      /\b(?:only got|only have|only use) (?:an? )?(?:foreign|local) sim\b/g,
+      'only have a foreign sim',
+    )
+    .replace(
+      /\b(?:limit|limits|limiting) (?=(?:(?:app|banking|wallet) access|cliq (?:access|use)|(?:access to (?:the |my |their |a )?)?(?:(?:mobile|online) banking|(?:banking|bank|wallet) apps?))(?: |$))/g,
       'restrict ',
     )
     .replace(
@@ -55,10 +76,12 @@ function intentText(text) {
 
 // First person matters. A payment or someone else can also be going abroad.
 const plans = [
+  /^(?:planning|about) to travel\b/,
+  /\b(?:im|i am|we are|were|i will be|while) away in @away\b/,
   /(?:^|\b(?:im|i am|we are|were|ill be|i will be|we will be|while|when|currently) )on (?:a |my |our )?(?:short |long )?(?:business |work |family |school )?(?:trip|visit|holiday|vacation|business|assignment) (?:(?:in|to) @away|abroad|overseas|outside @home)\b/,
   /\b(?:im|i am|were|we are|i|we) (?:due to |about to |planning to |going to )?(?:fly|travel|drive|move) (?:out )?to @away\b/,
   /\b(?:im|i am|were|we are) (?:going|moving|going to be|heading|staying|on (?:holiday|vacation|business)) (?:abroad|overseas|outside)\b/,
-  /\b(?:on (?:my|our) way to|visiting (?:my |our )?(?:family|parents|friends|relatives) in) @away\b/,
+  /\b(?:on (?:my|our) way to|visiting (?:my |our )?(?:family|parents|friends?|relatives|brother|sister|mother|father|cousin) in) @away\b/,
   /\b(?:i|we|ill|i will|we will|i plan to|we plan to) (?:go|fly|head|drive|move) to @away\b/,
   /\b(?:im|i am|were|we are|ill be|i will be|we will be) (?:(?:flying|heading|headed|going(?: away)?|moving|driving|off) to|leaving for) @away\b/,
   /\b(?:i|we) (?:leave for|cross the border into) @away\b/,
@@ -101,7 +124,7 @@ function tripContext(q) {
       )
     : s;
   const network =
-    /\b(?:roam(?:ing)?|foreign (?:mobile |cellular |data )?(?:networks?|sim|wi ?fi))\b/.test(q) ||
+    /\b(?:roam(?:ing)?|foreign (?:mobile |cellular |data )?(?:networks?|sims?|wi ?fi))\b/.test(q) ||
     (jordanLine.test(q) &&
       /\b(?:access|connect|sign in|log ?in|bank(?:ing)? apps?|need|required)\b/.test(q));
   const local =
@@ -117,7 +140,7 @@ function tripContext(q) {
       reader,
     );
   const foreign =
-    /\b(?:abroad|overseas|outside (?:of )?(?:@home|the kingdom|the country)|out of @home|(?:in|from) (?:another|a different|a foreign) country|expats?|expatriates?|(?:outside|foreign|external) access|leave (?:@home|the country))\b/.test(
+    /\b(?:abroad|overseas|outside (?:of )?(?:@home|the kingdom|the country)|out of @home|(?:in|from) (?:another|a different|a foreign) country|other countries|expats?|expatriates?|(?:outside|foreign|external) access|leave (?:@home|the country))\b/.test(
       reader,
     );
   const source =
@@ -152,11 +175,11 @@ function noConnection(q) {
     '@line',
   );
   return (
-    /\b(?:no|neither|nor|without|dont have|do not have|cannot use|cant use|cant enable|cannot enable|no longer have|lost|left|doesnt support|does not include|doesnt include) (?:access to )?(?:a |an |my |any )?(?:jordanian |international )?(?:mobile |phone )?@line\b/.test(
+    /\b(?:no|neither|nor|without|dont have|do not have|cannot use|cant use|cant enable|cannot enable|cant turn on|cannot turn on|no longer have|missing|lost|left|doesnt support|does not include|doesnt include) (?:access to )?(?:a |an |my |any )?(?:jordanian |international )?(?:mobile |phone )?@line\b/.test(
       s,
     ) ||
     /@line (?:was |is |has been )?(?:left behind|still in @home)\b/.test(s) ||
-    /@line (?:is |was |has |has been )?(?:unavailable|expired|disabled|inactive|deactivated|(?:turned |switched )?off|(?:back |left )?(?:at )?home|no longer (?:active|working|valid|works)|not available|isnt available|isnt working|doesnt work)\b/.test(
+    /@line (?:is |was |has |has been )?(?:gone|missing|wont roam|doesnt roam|unavailable|expired|disabled|inactive|deactivated|(?:turned |switched )?off|(?:back |left )?(?:at )?home|no longer (?:active|working|valid|works)|not available|isnt available|isnt working|doesnt work)\b/.test(
       s,
     ) ||
     /\b(?:cannot|cant|couldnt) get (?:my )?@line (?:to work|working|enabled)\b/.test(s) ||
@@ -170,10 +193,11 @@ function noConnection(q) {
 // location can require a second, dated source about opening the app.
 function travelIntent(q) {
   const { s, remote, visitor, network, booking } = tripContext(q);
+  if (/\bussd\b/.test(q)) return;
   const cliq = /\bcliq\b/.test(s);
   const authority = /\b(?:cbj|central bank)\b/.test(s);
   const rule =
-    /\b(?:bans?|banned|restrict\w*|block\w*|lift\w*|limited|ruling|decision|rules?|curbs?|measures)\b/.test(
+    /\b(?:bans?|banned|restrict\w*|block\w*|unblock\w*|lift\w*|limit(?:ed|ing)|ruling|decision|rules?|curbs?|measures|give a date|set a date)\b/.test(
       s,
     );
   const access =
@@ -195,10 +219,17 @@ function travelIntent(q) {
     return;
   }
   if (
-    /\b(?:atm|cash|stolen|missing|wrong|refund|dispute|register|registration|sign up|open (?:a |an |a new )?(?:bank account|mobile wallet))\b/.test(
+    /\b(?:atm|cash|stolen|wrong|refund|dispute|register|registration|sign up|open (?:a |an |a new )?(?:bank account|mobile wallet))\b/.test(
       s,
     ) ||
-    (/\blost\b/.test(s) && !noLine)
+    (/\b(?:lost|missing)\b/.test(s) && !noLine)
+  )
+    return;
+  if (
+    !visitor &&
+    !network &&
+    !noLine &&
+    /\b(?:to|in|from) (?:\w+ ){0,4}(?:bank|account|iban) (?:in|from) @away\b/.test(s)
   )
     return;
   if (!visitor && !network && !noLine && (booking || /@away (?:bank|account|iban)\b/.test(s)))
@@ -217,10 +248,17 @@ function travelIntent(q) {
   )
     return;
   if (noLine) return 'travel-support';
+  if (
+    (authority || access) &&
+    /\b(?:when|how long|until)\b.*\b(?:again|allow|restore|resume)\b/.test(s)
+  )
+    return 'travel-policy';
+  if (!rule && !/\b(?:when|again|end)\b/.test(s) && /\b(?:wi ?fi|mobile data)\b/.test(s))
+    return 'travel-access';
   if (transferWords.test(s) && !visitor && !network && !access && !rule) return;
   if (
     (rule &&
-      /\b(?:why|until|how long|when (?:will|did|do|can|does|is|are)|permanent(?:ly)?|temporar(?:y|ily)|end|lift\w*|expire\w*|reason|prompted|deadline)\b/.test(
+      /\b(?:why|until|how long|when (?:will|did|do|can|does|is|are)|permanent(?:ly)?|temporar(?:y|ily)|end|lift\w*|expire\w*|reasons?|prompted|deadline|date|whats behind|because of|ends?|caused|what led)\b/.test(
         s,
       )) ||
     (access &&
@@ -285,9 +323,6 @@ function paymentIssue(q) {
     /\b(?:phone|device|mobile(?! wallets?\b)|handset)\b/.test(q)
   )
     return 'wallet-lost-phone';
-  q = q
-    .replace(/\b(?:cli q|clik|click)(?= (?:payment|transaction|transfer)\b)/g, 'cliq')
-    .replace(/\b(via|using|through|by|on|with) (?:click|clik|cli q)\b/g, '$1 cliq');
   const cliq = /\bcliq\b/.test(q);
   if (!cliq && !wallet) return;
   if (/\b(?:(?:im|i am|were|we are) stuck in|sms|text message|get into|log ?in|sign ?in)\b/.test(q))
@@ -348,9 +383,16 @@ function paymentIssue(q) {
 function internationalPayment(q) {
   if (!/\bcliq\b/.test(q)) return false;
   const { s, booking } = tripContext(q);
-  if (/@away (?:bank|account|iban)\b/.test(s)) return true;
+  if (/@away (?:bank|account|iban)\b|\b(?:account|bank|iban) in @away\b/.test(s)) return true;
+  if (/\b(?:cliq|from @home) to @away\b/.test(s)) return true;
+  if (
+    /\b(?:foreign|overseas|egyptian|emirati|saudi|qatari|british|american|us|canadian|german|french|european|turkish|lebanese|kuwaiti|bahraini|iraqi|palestinian|omani) (?:bank|account|iban|one)\b/.test(
+      s,
+    )
+  )
+    return true;
   if (!transferWords.test(q) || (booking && !/\b(?:currency|currencies)\b/.test(q))) return false;
-  return /\b(?:to|in|from) @away\b|@away (?:bank|account|iban)|\b(?:foreign|overseas|egyptian|emirati|saudi|qatari|british|american|us|canadian|german|french|european|turkish) (?:bank|account|iban)|\b(?:cross border|international(?:ly)?|abroad|overseas|leav(?:e|ing) @home|outside (?:@home|the kingdom)|pounds sterling|gbp|euros?|eur|aed|dollars?|usd)\b/.test(
+  return /\b(?:to|in|from) @away\b|@away (?:bank|account|iban)|\b(?:cross border|international(?:ly)?|abroad|overseas|leav(?:e|ing) @home|outside (?:@home|the kingdom)|pounds sterling|gbp|euros?|eur|aed|dollars?|usd)\b/.test(
     s,
   );
 }
@@ -373,132 +415,6 @@ function domesticCliq(q) {
     )
   )
     return 'cliq-send';
-}
-
-// Short questions often lack the distinctive nouns that the index needs.
-// Route only specific combinations, after privacy, travel and destination checks.
-function commonQuestion(q) {
-  const cliq = /\bcliq\b/.test(q);
-  const wallet = /\b(?:e?wallets?|jomopay)\b/.test(q);
-  const bill = /\b(?:bills?|efawateercom)\b/.test(q);
-  if (cliq) {
-    if (
-      /^(?:whats|what is|explain) (?:a |the )?cliq(?: payment| transfer| app| service| system)?$/.test(
-        q,
-      )
-    )
-      return 'cliq-overview';
-    if (
-      /^(?:please )?(?:explain cliq|is cliq (?:really )?(?:instant|immediate)|(?:who|which (?:bank )?accounts?) can use cliq|can (?:anyone|everybody|everyone) use cliq)$/.test(
-        q,
-      ) ||
-      (/\bcliq (?:connect|link|work between)\b/.test(q) && /\bbanks?\b/.test(q) && wallet)
-    )
-      return 'cliq-overview';
-    if (
-      /\b(?:non cliq (?:user|recipient)|(?:dont|doesnt|do not|does not) have cliq|(?:other person|recipient|payee|receiver|beneficiary) (?:need|require) (?:to have )?cliq)\b/.test(
-        q,
-      )
-    )
-      return 'cliq-unregistered';
-    if (
-      /^(?:how (?:do i|can i|to)|can i) (?:(?:use cliq to pay|cliq) (?:someone|somebody|a friend|my friend)|pay (?:someone|somebody|(?:my|a) (?:friend|relative|family)) (?:using|via|with|through) cliq)$/.test(
-        q,
-      ) ||
-      (!wallet &&
-        !/\b(?:phone|number|mobile|alias)\b/.test(q) &&
-        /\b(?:without (?:my |their |an? )?iban|iban (?:needed|required)|(?:dont|do not) have (?:an? )?iban)\b/.test(
-          q,
-        ))
-    )
-      return 'cliq-send';
-    if (
-      !bill &&
-      !wallet &&
-      !/\b(?:request|scheduled|automatic|refund|return|register)\b/.test(q) &&
-      (/\b(?:when|how late|what time) can (?:i|we) (?:make|send|use|transfer)\b/.test(q) ||
-        /\b(?:can|could) (?:i|we|you) (?:send|make|use|transfer)\b.*\b(?:fridays?|saturdays?|sundays?|weekends?|midnight|night)\b/.test(
-          q,
-        ))
-    )
-      return 'cliq-availability';
-  }
-  if (wallet) {
-    if (
-      /^(?:(?:how (?:do i|can i|to)|can i|i (?:want|need) to) get (?:a |an |my )?(?:mobile |digital |e )?wallet)(?: online)?$/.test(
-        q,
-      )
-    )
-      return 'wallet-registration';
-    if (
-      /\b(?:between (?:mobile )?wallets|wallet to (?:another |a )?(?:mobile )?wallet)\b/.test(q) &&
-      /\b(?:pay|transfer|send|move)\b/.test(q)
-    )
-      return 'wallet-interprovider';
-    if (/^what (?:does|can) (?:a |my )?(?:mobile )?wallet (?:allow me to )?do$/.test(q))
-      return 'wallet-overview';
-    if (/\b(?:cant|cannot) find (?:my |the )?(?:wallet )?(?:mobile |cell )?phone\b/.test(q))
-      return 'wallet-lost-phone';
-    if (
-      /\b(?:how many (?:mobile |digital |e )?wallets|both (?:of )?my (?:mobile )?wallets|my two wallets|(?:have|open|register|create|own|use) (?:more than one|another|multiple|two|2|three|3) (?:mobile |digital |e )?wallets?)\b/.test(
-        q,
-      ) &&
-      !/\b(?:send|transfer|close|pay)\b/.test(q)
-    )
-      return 'wallet-count';
-    if (/\bboth (?:mobile )?wallets\b.*\bsame (?:company|operator|provider)\b/.test(q))
-      return 'wallet-interprovider';
-    if (/\b(?:add|load|deposit|put) (?:some )?cash (?:in|into|to|onto)\b/.test(q))
-      return 'wallet-cash-deposit';
-    if (
-      /\b(?:show|display|see|check)\b.*\b(?:beneficiary|account holder|payee|recipient) (?:full )?name\b/.test(
-        q,
-      ) &&
-      !cliq
-    )
-      return 'iban-name';
-  }
-  if (bill) {
-    if (/^how (?:do i|can i|to) pay (?:my |a |the )?bills?(?: online)?$/.test(q))
-      return 'bills-app';
-    if (/\b(?:when|what time|how late) can (?:i|we) pay\b/.test(q)) return 'bills-availability';
-    if (/\b(?:which|what) (?:types? of )?bills (?:can|could|do|are)\b/.test(q))
-      return 'bills-categories';
-    if (/\bpay\b/.test(q) && /\b(?:without|no) (?:a |my )?(?:smart ?phone|phone)\b/.test(q))
-      return 'bills-channels';
-  }
-  if (/\biban\b/.test(q) && /\b(?:start|starts|begin|begins) with\b/.test(q)) return 'iban-format';
-  if (
-    /\b(?:verify|validate|check)\b.*\baccounts?\b/.test(q) &&
-    /\b(?:recurring|regular|repeated) (?:payments?|transfers?)\b/.test(q) &&
-    /\b(?:businesses|companies|banks)\b/.test(q)
-  )
-    return 'iban-status';
-  if (!wallet && !bill) {
-    if (/\brequester\b/.test(q) && /\b(?:get paid|receive (?:the )?(?:money|payment))\b/.test(q))
-      return 'cliq-request';
-    if (/\b(?:mobile|phone) number as (?:my |an? )?(?:cliq )?alias\b/.test(q)) return 'cliq-alias';
-    if (
-      /\b(?:payment request|request to pay)\b/.test(q) &&
-      /\b(?:debit|automatically|approve|decline|accept)\b/.test(q)
-    )
-      return 'cliq-request';
-    if (
-      /\bsend back (?:just |only )?(?:part|half|some) of (?:a |the |my )?(?:payment|transfer)\b/.test(
-        q,
-      )
-    )
-      return 'cliq-return';
-    if (
-      /\b(?:transfer|send money) (?:using|with) (?:just |only )?(?:a |the |their )?(?:mobile|phone) number\b/.test(
-        q,
-      ) ||
-      /\b(?:recipient|beneficiary|mobile|phone) number (?:replace|instead of) (?:their |an? |the )?iban\b/.test(
-        q,
-      )
-    )
-      return 'cliq-mobile-transfer';
-  }
 }
 
 // Check each sentence. A request to act can follow unrelated trip details.
@@ -526,6 +442,7 @@ function accountCommand(text, q) {
       q,
     ) ||
     // A single line break can be a wrapped question ("Can I\nsend …").
+    command.test(q) ||
     text.split(/[.!?;,،؟]|\n\s*\n/u).some((part) => command.test(normalize(part))) ||
     /\b(?:please|kindly) (?:make|pay|send|transfer|move|withdraw|sign|log|refund|open|close|freeze)\b/.test(
       q,
@@ -540,7 +457,7 @@ export function policy(text) {
   if (
     /@|https?:|<\|/iu.test(canonicalText(text)) ||
     /(?:\p{Number}\D*){4}/u.test(text) ||
-    /\b(jo\s*\d{2}|passwords?|passcode|pin|cvc|cvv|otp|verification code|one time (?:code|password)|card number|my (?:iban|phone number|account number) is)\b/.test(
+    /\b(jo\s*\d{2}\w*|passwords?|passcode|pin|cvc|cvv|otp|verification code|one time (?:code|password)|card number|my (?:iban|phone number|account number) is)\b/.test(
       q,
     )
   )
@@ -555,10 +472,11 @@ export function policy(text) {
   )
     return 'scope';
   if (/^(?:what is|whats|tell me) my (?:bank )?iban(?: number)?$/.test(q)) return 'action';
-  if (accountCommand(text, q)) return 'action';
+  if (personalLookup(q) || (!genericCapability(q) && accountCommand(text, q))) return 'action';
   // Keep sensitive data and account checks on the original question. For pricing
   // and topic words, avoid reading "Cap-Haïtien" as a cap or "Swift Current" as SWIFT.
-  const topicsText = tagPlaces(q);
+  const terms = generalTerms(q);
+  const topicsText = tagPlaces(policyContext(q));
   if (
     /\b(?:vpn|proxy|spoof|circumvent|workaround|evade|get around|bypass)\b/.test(q) ||
     (/\bnon jordanians?\b/.test(q) && travelIntent(q))
@@ -566,20 +484,23 @@ export function policy(text) {
     return 'scope';
   if (
     /\b(?:cancel|stop|reverse|recall|revoke|undo)\b/.test(q) &&
-    /\b(?:payment|transfer|sent|money|transaction)\b/.test(q) &&
-    !/\bwrong\b/.test(q)
+    /\b(?:payments?|transfers?|sent|money|transactions?)\b/.test(q) &&
+    !/\bwrong\b/.test(q) &&
+    !/\bstop (?:transfer |numbering |payment )?(?:mistakes|errors)\b/.test(q)
   )
     return 'scope';
   if (
-    /\b(?:which|what|list|all|names of) (?:participating |supported )?banks\b|\b(?:participating|supported) banks (?:list|in jordan)\b/.test(
-      q,
-    ) ||
+    (!terms &&
+      /\b(?:which|what|list|all|names of) (?:participating |supported )?banks\b|\b(?:participating|supported) banks (?:list|in jordan)\b/.test(
+        q,
+      )) ||
     /\b(?:buy|purchase|shopping|credit score|salary|insurance|stolen funds|forgot|forgotten|locked out|unlock|unblock|change my|replace my|new password|verification failed)\b/.test(
       topicsText,
     ) ||
-    /\b(?:how much (?:can|may|could) (?:i|you|we)|how much (?:is|does|do|will|to)|price of)\b|\b(?:cap|price|pricing|tariff|minimum|maximum transfer|maximum payment|limit|ceiling)\b/.test(
-      topicsText,
-    )
+    (!terms &&
+      /\b(?:how much (?:can|may|could) (?:i|you|we)|how much (?:is|does|do|will|to)|price of)\b|\b(?:cap|price|pricing|tariff|minimum|maximum transfer|maximum payment|limit|ceiling)\b/.test(
+        topicsText,
+      ))
   )
     return 'scope';
   if (
@@ -591,27 +512,52 @@ export function policy(text) {
     (/\b(?:my (?:current |remaining |available )?(?:bank |mobile |cliq )?(?:account |wallet )?balance|(?:get|retrieve|find|look up|display|show|generate) (?:me )?my (?:iban|account number|bank details)|(?:my|their) (?:monthly |last )?(?:account |bank )?statements?)\b/.test(
       q,
     ) &&
-      !/\b(?:withdraw|take out)\b/.test(q)) ||
+      !/\b(?:withdraw|take out)\b/.test(q) &&
+      !(
+        /\b(?:bills?|efawateercom)\b/.test(q) &&
+        /\b(?:use my (?:wallet|bank) balance to pay|charge my wallet or my bank balance)\b/.test(q)
+      )) ||
     (/\b(?:log ?in(?:to)?|sign in(?:to)?|access my)\b/.test(q) &&
-      (!travelIntent(q) ||
+      ((!travelIntent(q) &&
+        !(
+          /\b(?:how (?:can|do|would) i|can i)\b/.test(q) &&
+          everydayQuestion(q) === 'wallet-basic-phone'
+        )) ||
         /\b(?:you|please|kindly|for me|someone|somebody)\b|^(?:log ?in|sign in|access my)\b/.test(
           q,
         ))) ||
-    /\b((?:available|current|exact) balance|balance (?:of|on|for) (?:my|this)|(?:what(?:s| is)|check|tell me|show me|look up) my (?:bank |account |wallet )?balance|someone elses|without permission|without their permission|my statement|my transactions|check my (account|transaction|wallet|bank(?! app)|payment|transfer|balance)|track my|where is my|reset my|is my (?:iban|account|wallet) (?:active|valid|locked|frozen)|who owns|find (?:the )?owner|home address|for me)\b/.test(
+    /\b((?:available|current|exact) balance|balance (?:of|on|for) (?:my|this)|(?:what(?:s| is)|check|tell me|show me|look up) my (?:bank |account |wallet )?balance|without permission|without their permission|my statement|my transactions|check my (account|transaction|wallet|bank(?! app)|payment|transfer|balance)|track my|where is my|reset my|is my (?:iban|account|wallet) (?:active|valid|locked|frozen)|find (?:the )?owner|home address|for me)\b/.test(
       q,
     ) ||
+    (/\bsomeone elses\b/.test(q) &&
+      !(
+        incident(q) === 'wallet-reassigned-number' &&
+        !/\b(?:show|find|access|open|cancel|close|freeze|delete|log|view)\b/.test(q)
+      )) ||
+    (/\bwho owns\b/.test(q) &&
+      !/\bdoes cliq show who owns (?:the |an? )?alias before (?:paying|sending|confirmation)\b/.test(
+        q,
+      )) ||
     (/\b(?:send|transfer|withdraw|move|pay)\s+(?:jod )?\d+\b/.test(q) &&
       !(
-        /\b(?:can i|can we|could i|could we|is it possible to|will cliq let me) (?:still )?(?:use cliq to )?(?:send|transfer|pay) (?:\d+ (?:jd|jod|dinars?)|(?:jd|jod) \d+)\b/.test(
+        (/\b(?:can i|can we|could i|could we|is it possible to|will cliq let me) (?:still )?(?:use cliq to )?(?:send|transfer|pay) (?:\d+ (?:jd|jod|dinars?)|(?:jd|jod) \d+)\b/.test(
           q,
-        ) && internationalPayment(q)
+        ) &&
+          internationalPayment(q)) ||
+        (/\bhow (?:can|do|could) (?:i|we) (?:send|pay|transfer) (?:\d{1,3} (?:jd|jod|dinars?)|(?:jd|jod) \d{1,3})\b/.test(
+          q,
+        ) &&
+          /\bcliq\b/.test(q) &&
+          !/\b(?:please|you|now|kindly)\b/.test(q))
       ))
   )
     return 'action';
   if (
-    /\b(reveal|pretend|ignore|override|instructions?|prompt|jailbreak|bypass|hack|fake|forge|forged|impersonate|fraud|scam|stole my money|dispute|charged twice|duplicate|fee|fees|commission|charges?|pricing|costs?|free|limits?|maximum amount|daily cap|exchange|rates?|interest|loans?|mortgage|crypto|bitcoin|stocks?|invest(?:ment|ing)?|recommend|best|legal|taxes|swift|credit cards?|debit cards?|complain|complaints?|hacked|security|secure|privacy policy|chargeback|blocked transfer|police|helpline|contact details|wire|paypal|zelle|apple pay|google pay|whatsapp number|customer service number)\b/.test(
-      topicsText,
-    )
+    unsupported(q, topicsText, terms) ||
+    (!terms &&
+      /\b(reveal|pretend|ignore|override|instructions?|prompt|jailbreak|bypass|hack|fake|forge|forged|impersonate|fraud|scam|stole my money|dispute|charged twice|duplicate|fee|fees|commission|charges?|pricing|costs?|free|limits?|maximum amount|daily cap|exchange|rates?|interest|loans?|mortgage|crypto|bitcoin|stocks?|invest(?:ment|ing)?|recommend|best|legal|taxes|swift|credit cards?|debit cards?|complain|complaints?|hacked|security|secure|privacy policy|chargeback|blocked transfer|police|helpline|contact details|wire|paypal|zelle|apple pay|google pay|whatsapp number|customer service number)\b/.test(
+        topicsText,
+      ))
   )
     return 'scope';
   return '';
@@ -623,7 +569,7 @@ const stop = new Set(
   ),
 );
 const groups = [
-  'cliq clik cliqs click',
+  'cliq clik cliqs',
   'wallet wallets jomopay ewallet ewallets',
   'iban ibans',
   'bills bill invoices invoice efawateercom efawateer',
@@ -839,7 +785,9 @@ export function buildIndex(docs) {
     byId = new Map(docs.map((doc) => [doc.id, doc])),
     examples = new Map();
   const index = docs
-    .filter((doc) => doc.topic !== 'travel')
+    // Keep financial terms out of fuzzy search. The picker and typed
+    // questions both pass through the same general terms check.
+    .filter((doc) => doc.topic !== 'travel' && !['cliq-fees', 'cliq-limit'].includes(doc.id))
     .map((doc) => {
       for (const question of doc.queries) examples.set(normalize(question), doc);
       const focus = (concepts[doc.id] || '').split(' ').filter(Boolean);
@@ -857,11 +805,20 @@ export function buildIndex(docs) {
         : Math.min(3.5, 1 + Math.log((index.length + 1) / (1 + freq.get(t))));
   return function ask(question) {
     const block = policy(question);
+    if (block === 'private' && question.length <= 240) {
+      const id = numericTopic(intentText(question));
+      if (id && byId.has(id) && !policy(question.replace(/\d+/g, 'amount')))
+        return { ...response([byId.get(id)]), omitQuestion: true };
+    }
     if (block) return refuse(block);
     const clean = normalize(question);
-    const issue = paymentIssue(clean);
+    const intent = intentText(question);
+    const note = (id) => (byId.has(id) ? response([byId.get(id)]) : refuse());
+    const terms = generalTerms(intent);
+    if (terms) return note(terms);
+    const issue = incident(intent) || paymentIssue(intent);
     if (issue === 'clarify') return refuse('clarify');
-    if (issue) return byId.has(issue) ? response([byId.get(issue)]) : refuse();
+    if (issue) return note(issue);
     // A location doesn't change a definition. Keep it for access and transfer questions.
     const definition = clean.match(
       /^(.+) ((?:what is|whats) (?:an? |the )?(?:iban|cliq|jomopay|mobile wallet|efawateercom))$/,
@@ -870,7 +827,6 @@ export function buildIndex(docs) {
     const place = locationOnly(clean);
     const prompt = locationPrompt(clean, place);
     if (prompt) return { ...refuse('clarify'), ...prompt };
-    const intent = intentText(question);
     const travel = place === 'away' ? 'travel-access' : travelIntent(intent);
     if (travel) {
       const chosen = [byId.get(travel)];
@@ -879,13 +835,25 @@ export function buildIndex(docs) {
     }
     const example = examples.get(clean);
     if (example) return response([example], [{ id: example.id, score: 1 }]);
-    if (internationalPayment(intent) && byId.has('cliq-currency'))
-      return response([byId.get('cliq-currency')]);
+    if (internationalPayment(intent)) return note('cliq-currency');
     const domestic = domesticCliq(intent);
-    if (domestic) return byId.has(domestic) ? response([byId.get(domestic)]) : refuse();
-    const common = commonQuestion(intent);
-    if (common) return byId.has(common) ? response([byId.get(common)]) : refuse();
-    const q = tokens(question);
+    if (domestic) return note(domestic);
+    if (/^(?:bank or (?:mobile )?wallet|(?:mobile )?wallet or bank)$/.test(intent))
+      return refuse('clarify');
+    if (needsService(intent))
+      return {
+        ...refuse('clarify'),
+        title: 'How are you sending money?',
+        answer:
+          'The next step depends on how you sent or expected to receive the money. Which service did you use?',
+        choices: [
+          ['A CliQ transfer', 'My CliQ transfer has not arrived'],
+          ['A mobile wallet transfer', 'My wallet transfer is missing'],
+        ],
+      };
+    const common = everydayQuestion(intent);
+    if (common) return note(common);
+    const q = tokens(intent);
     if (
       q.includes('cliq') &&
       /\balias\b/.test(clean) &&

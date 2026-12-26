@@ -274,7 +274,7 @@ function showAnswer() {
   const result = ask(question);
   const ok = result.status === 'answer';
   const travel = result.sources[0]?.topic === 'travel';
-  if (result.status === 'private') {
+  if (result.status === 'private' || result.omitQuestion) {
     input.value = '';
     fitInput();
   }
@@ -303,7 +303,7 @@ function showAnswer() {
   box.append(heading);
   if (ok) {
     // The date, exception and provider check must stay together even in AI mode.
-    if (model && !travel) {
+    if (model && !travel && !result.omitQuestion) {
       const gen = text('div', '', 'gen');
       gen.append(text('small', 'Generating an answer on your device…'));
       box.append(gen);

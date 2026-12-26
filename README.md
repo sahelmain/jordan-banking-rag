@@ -2,7 +2,7 @@
 
 [Open the live assistant](https://sahelmain.github.io/jordan-banking-rag/) · [Inspect the source notes](docs/knowledge.json) · [Run the evaluation](eval/run.mjs)
 
-Jordan Pay Guide answers questions in English about payments in Jordan. Choose a question, describe a problem in your own words or [browse all 45 questions](https://sahelmain.github.io/jordan-banking-rag/#all-questions). Each answer links to its source.
+Jordan Pay Guide answers questions in English about payments in Jordan. Choose a question, describe a problem in your own words or [browse all 47 questions](https://sahelmain.github.io/jordan-banking-rag/#all-questions). Each answer links to its source.
 
 ![Jordan Pay Guide with six quick questions below the search box](assets/preview.png)
 
@@ -14,8 +14,10 @@ Jordan Pay Guide answers questions in English about payments in Jordan. Choose a
 - [How do I open a mobile wallet online?](https://sahelmain.github.io/jordan-banking-rag/#ask-wallet-registration)
 - [Can I pay my electricity bill online?](https://sahelmain.github.io/jordan-banking-rag/#ask-bills-categories)
 - [What is an IBAN?](https://sahelmain.github.io/jordan-banking-rag/#ask-iban-purpose)
+- [Are there fees for sending money with CliQ?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-fees)
+- [What is the maximum amount per CliQ transfer?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-limit)
 
-[All 45 direct links](QUESTIONS.md) · [Can I send money abroad with CliQ?](https://sahelmain.github.io/jordan-banking-rag/#send-abroad)
+[All 47 direct links](QUESTIONS.md) · [Can I send money abroad with CliQ?](https://sahelmain.github.io/jordan-banking-rag/#send-abroad)
 
 Typing a few words such as **waiting**, **lost phone** or **electricity** brings up suggestions. Selecting a question runs the same checks as typing it. The guide can explain who to contact about a payment. It cannot see your account or trace a transfer.
 
@@ -33,9 +35,9 @@ The guide starts in retrieval mode, with no model download. To try retrieval-aug
 
 1. [Input handling](docs/retrieval.mjs) screens for account actions, common private data patterns and unsupported financial questions. Avoid sharing any real identifiers. Pattern checks cannot recognize everything.
 2. The [question picker](docs/questions.mjs) ranks existing questions by topic, keywords and partial words. Only predefined links can open a question. The guide keeps typed questions out of the URL.
-3. The browser searches 42 payment notes on CliQ, JoMoPay, eFAWATEERcom and IBANs. An exact FAQ lookup handles the examples. For other questions the guide uses rules for common payment problems, normalized phrases, domain synonyms, document-frequency weighting and character trigrams. Low scores or near ties can trigger abstention. Three additional dated notes cover access from abroad. A separate rule distinguishes the traveler’s location from a payment destination and retrieves both sources when appropriate.
+3. The browser uses 44 payment notes on CliQ, JoMoPay, eFAWATEERcom and IBANs. The [language rules](docs/everyday.mjs) handle everyday phrasing, such as “I cliqed the wrong guy” and “money gone on my end only.” If a delay could involve either CliQ or a wallet, the guide asks which one. Only general pricing and per-transfer questions can retrieve the fee and limit notes. The guide declines requests for a personal limit or a quote from a specific bank. For other questions the guide uses rules for common payment problems, normalized phrases, domain synonyms, document-frequency weighting and character trigrams. Low scores or near ties can trigger abstention. Three additional dated notes cover access from abroad. A separate rule distinguishes the traveler’s location from a payment destination and retrieves both sources when appropriate.
 4. In AI mode the [generator](bankrag/generator.mjs) checks the downloaded model against a pinned SHA-256 digest and runs [Qwen3 0.6B Q8](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF) with [wllama](https://github.com/ngxson/wllama) in a WebAssembly worker. The [prompt](docs/grounding.mjs) includes the question and only the retrieved evidence.
-5. Generation is **extractive**. Qwen3 selects the shortest relevant sentences and the app checks them against the retrieved notes. The app accepts complete sentences in source order, checks for missing conditions and requires evidence from each source in a comparison. It uses the original wording and adds links directly from the index. If the check fails, the reader sees the full notes. A matching sentence can still be irrelevant or incomplete. For questions about access abroad, the interface always displays the full dated guidance without asking the model to shorten it.
+5. Generation is **extractive**. Qwen3 selects the shortest relevant sentences and the app checks them against the retrieved notes. The app accepts complete sentences in source order, checks for missing conditions and requires evidence from each source in a comparison. It uses the original wording and adds links directly from the index. If the check fails, the reader sees the full notes. A matching sentence can still be irrelevant or incomplete. The guide keeps the full date and qualifications for access abroad, fees and transfer limits. It skips generation for travel advice and clears the input for sensitive data. Two narrow numeric examples, a comparison of IBAN lengths and a partial return of a small amount, can show a general note after clearing the input. Neither example is passed to the model.
 
 ## Run locally
 
@@ -53,6 +55,7 @@ Open [localhost on port 8080](http://127.0.0.1:8080). No API key is needed. To i
 ```sh
 npm run ask -- "Can I use CliQ abroad?" --prompt
 npm test
+npm run eval:everyday
 npm run eval -- --check
 npm run eval:places
 npm run eval:holdback -- --check --verbose
@@ -62,11 +65,32 @@ Use only fictional examples in the CLI. Shells may retain typed commands.
 
 ## Evaluation and limits
 
+### Everyday English
+
+The [1,000 questions](eval/everyday.json) were written for this evaluation. They include short messages, statements, typos and questions without punctuation. They contain no customer logs. The expected source IDs were set before running the [previous version](https://github.com/sahelmain/jordan-banking-rag/tree/0bf9573f8470f1dd413f2da453b1259ede1e59ef). Every source must match in order, including both notes for a traveler asking about CliQ. A partial match counts as a miss.
+
+| Topic | Questions | Previous match | Different sources | No sourced answer | Updated match |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CliQ | 400 | 239 | 67 | 94 | 400 |
+| Mobile wallets | 300 | 200 | 56 | 44 | 300 |
+| Bills | 110 | 63 | 15 | 32 | 110 |
+| IBAN | 80 | 50 | 3 | 27 | 80 |
+| Banking abroad | 110 | 82 | 12 | 16 | 110 |
+| **Total** | **1,000** | **634** | **153** | **213** | **1,000** |
+
+The 366 misses include 30 questions on two topics that gained new source notes. The guide now explains [general CliQ fees](https://www.jopacc.com/faqs/cliq-faqs) and the [per-transfer ceiling](https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-features). Your bank may set different fees and lower limits.
+
+A [separate set of 150 phrasings](eval/followup.json) scored 92 on the previous version and 139 on the first revised version. The 11 remaining misses were used for further fixes. All 150 now pass. Another [130 controls](eval/boundaries.json) check private data, requests to act on an account, unsupported topics and ambiguous wording. These controls are scored separately from answerable questions.
+
+Run \`npm run eval:everyday\` to repeat the [checks](tests/everyday.test.mjs). They also exercise spelling and formatting variants. Only reviewed notes and language rules ship to the browser. The evaluation files stay outside the production build. These sets were used for tuning. Their results measure retrieval on known cases and cannot establish accuracy on new questions or validate every financial claim.
+
+### Other checks
+
 The [regression set](eval/regression.json) contains 62 cases, including 10 covering the new access rules and their boundaries. The guide retrieved the expected first source on **47 of 47** answerable questions and declined or clarified **15 of 15** unsupported requests. These examples informed development. They cannot establish accuracy on new questions or the factual quality of generated answers.
 
-The [leave-one-out diagnostic](eval/leave-one-out.mjs) removes each example before rebuilding the index. Of 181 questions, **179** retrieved the intended note first (98.9%) and **2** asked for clarification. All 10 travel examples retrieved the intended note. The rules were tuned using these examples and remain active during the diagnostic. Run with `--verbose` to see every miss.
+The [leave-one-out diagnostic](eval/leave-one-out.mjs) removes each example before rebuilding the index. Of 187 questions, **185** retrieved the intended note first (98.9%) and **2** asked for clarification. All 10 travel examples retrieved the intended note. The rules were tuned using these examples and remain active during the diagnostic. Run with `--verbose` to see every miss.
 
-The [question picker tests](tests/questions.test.mjs) check all 45 choices, the six starter buttons and keyword searches. The [everyday questions](tests/quick-scenarios.json) add 257 regression cases covering informal wording, missing transfers, similar problems and account safety.
+The [question picker tests](tests/questions.test.mjs) check all 47 choices, the six starter buttons and keyword searches. The [short questions](tests/quick-scenarios.json) add 257 regression cases covering informal wording, missing transfers, similar problems and account safety.
 
 The [payment scenarios](tests/payment-scenarios.json) add 150 questions to `npm test`. They cover travelers, overseas recipients, missing SIM cards, basic phones, personal balances and transaction requests. The [tests](tests/intent.test.mjs) check the source IDs in order or the expected refusal. Two local-trip controls only check that the guide avoids foreign-access advice. These questions helped tune the rules. They never enter the search index.
 
