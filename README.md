@@ -17,6 +17,8 @@
 - **Compare services** — What is the difference between CliQ and JoMoPay?
 - **Access abroad** — What if I’m abroad without a Jordanian SIM or roaming?
 
+Try [“I’m outside Jordan.”](https://sahelmain.github.io/jordan-banking-rag/#outside-jordan) The guide shows when the Central Bank explained its access rules and offers three follow-up questions about roaming and CliQ. It recognizes a limited set of place names in your text. Each button asks a complete question, so the guide doesn’t need to remember your location.
+
 The guide starts in retrieval mode, with no model download. To try retrieval-augmented generation (RAG), select **On-device AI** and **Download and run Qwen3**. Use a recent desktop version of Chrome with enough memory and bandwidth for approximately 640 MB per session. Questions and model inference stay in the tab. The hosting services see normal page and model download requests.
 
 ## How an answer is produced
@@ -58,7 +60,7 @@ The [payment scenarios](tests/payment-scenarios.json) add 150 questions to `npm 
 
 The guide uses English phrasing patterns and a limited set of place names. Unfamiliar wording can still produce an incomplete answer. For example, a question about a trip can require two notes, one on banking access and one on supported payments. A source link alone cannot establish that the guide interpreted the trip correctly.
 
-In a Chrome check with on-device AI enabled, 12 questions reached Qwen3. Two returned shorter excerpts, six kept the full source text and four fell back to the original guidance because the draft failed validation. Nine travel questions kept the complete dated notes. Five questions involving private details, account actions or unsupported topics received no sourced answer. The final search changes preserved the responses and model inputs for all 26 questions.
+In a Chrome check with on-device AI enabled before the location update, 12 questions reached Qwen3. Two returned shorter excerpts, six kept the full source text and four fell back to the original guidance because the draft failed validation. Nine travel questions kept the complete dated notes. Five questions involving private details, account actions or unsupported topics received no sourced answer.
 
 The [core checks](tests/guide.test.mjs) also cover source URLs, privacy handling, comparisons, model prompts and draft rejection. The [Pages workflow](.github/workflows/pages.yml) runs the tests, checks both evaluations and publishes the static build. Browser and model checks run separately.
 

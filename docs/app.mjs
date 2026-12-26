@@ -100,8 +100,12 @@ function fitInput() {
 }
 // Only named examples can be opened from a link. Never copy user input to a URL.
 const travelExamples = [...document.querySelectorAll('#travel button')];
+const linkedExamples = new Map([
+  ['#outside-jordan', 'I’m outside Jordan.'],
+  ...travelExamples.map((button) => ['#' + button.dataset.example, button.textContent.trim()]),
+]);
 function clearExample() {
-  if (travelExamples.some((button) => location.hash === '#' + button.dataset.example))
+  if (linkedExamples.has(location.hash))
     history.replaceState(null, '', location.pathname + location.search);
 }
 function runExample(question, fromLink = false) {
@@ -110,9 +114,26 @@ function runExample(question, fromLink = false) {
   fitInput();
   showAnswer();
 }
+function accessQuestions() {
+  const group = text('div', '', 'followups');
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'More questions about banking abroad');
+  for (const question of [
+    'What if I don’t have roaming?',
+    'Can I use CliQ from abroad to pay in Jordan?',
+    'Can I pay a foreign account with CliQ?',
+  ]) {
+    const button = text('button', question);
+    button.type = 'button';
+    button.append(icon('arrow'));
+    button.onclick = () => runExample(question);
+    group.append(button);
+  }
+  return group;
+}
 function openLinkedExample() {
-  const example = travelExamples.find((button) => location.hash === '#' + button.dataset.example);
-  if (example && ask) runExample(example.textContent.trim(), true);
+  const question = linkedExamples.get(location.hash);
+  if (question && ask) runExample(question, true);
 }
 function reset() {
   clearExample();
@@ -211,6 +232,8 @@ function showAnswer() {
       a.prepend(document.createTextNode('[' + (i + 1) + '] '));
       box.append(a);
     });
+    if (result.sources.length === 1 && result.sources[0].id === 'travel-access')
+      box.append(accessQuestions());
     const trace = document.createElement('details');
     trace.append(text('summary', 'How was this answer found?'));
     trace.append(
@@ -237,8 +260,12 @@ function showAnswer() {
     box.append(trace);
   } else box.append(text('p', result.answer));
   box.focus({ preventScroll: true });
-  if (box.getBoundingClientRect().top < 0 || box.getBoundingClientRect().bottom > innerHeight - 15)
-    $('#ask').scrollIntoView({ block: 'start' });
+  const { top, bottom } = box.getBoundingClientRect();
+  if (top < 0 || bottom > innerHeight - 15) {
+    const form = $('#ask');
+    const fits = bottom - form.getBoundingClientRect().top <= innerHeight - 15;
+    (fits ? form : box).scrollIntoView({ block: 'start' });
+  }
 }
 
 $('#ask').onsubmit = (e) => {

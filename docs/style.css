@@ -459,6 +459,7 @@ h2 {
   background: var(--mist);
 }
 #answer {
+  scroll-margin-top: 16px;
   padding: 25px 31px;
   background: #f5f8fc;
   border-left: 5px solid var(--gold);
@@ -516,8 +517,35 @@ footer a:hover {
 #answer .gen small {
   color: #774914;
 }
-#answer button {
+#answer .row button {
   white-space: nowrap;
+}
+.followups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.followups button {
+  justify-content: space-between;
+  text-align: left;
+  text-wrap: balance;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #b6c9db;
+  border-radius: 5px;
+  background: white;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.followups button:hover {
+  border-color: var(--blue);
+  background: #edf4fa;
+}
+.followups svg {
+  width: 18px;
 }
 #answer summary {
   color: var(--blue);
@@ -685,6 +713,9 @@ progress {
   }
 }
 @media (max-width: 780px) {
+  .followups {
+    grid-template-columns: 1fr;
+  }
   .bar {
     height: 72px;
   }

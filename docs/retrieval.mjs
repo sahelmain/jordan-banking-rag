@@ -73,16 +73,85 @@ const places = [
   'turkey',
   'istanbul',
   'uk',
+  'u k',
   'united kingdom',
   'london',
   'manchester',
   'edinburgh',
   'britain',
   'usa',
+  'u s a',
+  'u s',
+  'united states of america',
   'united states',
   'america',
+  'new york city',
+  'washington dc',
+  'san francisco',
+  'los angeles',
+  'chicago',
+  'seattle',
+  'las vegas',
+  'boston',
+  'miami',
+  'atlanta',
+  'dallas',
+  'austin',
+  'houston',
+  'san antonio',
+  'fort worth',
+  'lubbock',
+  // Full state names avoid confusing postal codes such as IN and ME with ordinary words.
+  'alabama',
+  'alaska',
+  'arizona',
+  'arkansas',
+  'california',
+  'colorado',
+  'connecticut',
+  'delaware',
+  'florida',
+  'georgia',
+  'hawaii',
+  'idaho',
+  'illinois',
+  'indiana',
+  'iowa',
+  'kansas',
+  'kentucky',
+  'louisiana',
+  'maine',
+  'maryland',
+  'massachusetts',
+  'michigan',
+  'minnesota',
+  'mississippi',
+  'missouri',
+  'montana',
+  'nebraska',
+  'nevada',
+  'new hampshire',
+  'new jersey',
+  'new mexico',
   'new york',
+  'north carolina',
+  'north dakota',
+  'ohio',
+  'oklahoma',
+  'oregon',
+  'pennsylvania',
+  'rhode island',
+  'south carolina',
+  'south dakota',
+  'tennessee',
   'texas',
+  'utah',
+  'vermont',
+  'virginia',
+  'washington',
+  'west virginia',
+  'wisconsin',
+  'wyoming',
   'canada',
   'toronto',
   'europe',
@@ -209,6 +278,32 @@ function noConnection(q) {
     )
   );
 }
+// A short location update can be the whole question. Match the entire statement
+// so an origin, a recipient or a different task cannot trigger access advice.
+function locationOnly(q) {
+  const place = q
+    .replace(/^(?:hi|hello|hey|what if|but|and) /, '')
+    // Only read a trailing "atm" as "at the moment" after a first-person location.
+    .replace(/^(?:im|i m|i am|we are|were) (in .+) atm$/, '$1')
+    .replace(
+      /^(?:im|i m|i am|we are|were) (?:currently |now |already |still )?(?:based |living |working |staying )?/,
+      '',
+    )
+    .replace(/^(?:(?:i|we) (?:live|work|stay|(?:just )?(?:landed|arrived))|currently) /, '')
+    .replace(/ (?:right now|now|rn|today|currently|at the moment)$/, '')
+    .replace(/^in the state of /, 'in ')
+    .replace(outside, '@away');
+  return (
+    /^in (?:@away(?: (?:@away|tx))?|us|tx|dc|the states)$/.test(place) ||
+    /^in (?:another|a different|a foreign|(?:jordans?|a) neighbou?ring) country(?: @away)?$/.test(
+      place,
+    ) ||
+    /^(?:abroad|overseas|outside (?:of )?(?:jordan|the kingdom|the country)|out of jordan)$/.test(
+      place,
+    )
+  );
+}
+
 // A payment to another country needs the transfer rule. The customer's own
 // location can require a second, dated source about opening the app.
 function travelIntent(q) {
@@ -224,7 +319,8 @@ function travelIntent(q) {
     );
   const banking = /\b(?:banks?|banking|e ?wallets?|wallets?|jomopay)\b/.test(q);
   const noLine = noConnection(q);
-  if (!cliq && !banking && !authority && !noLine) return;
+  if (!cliq && !banking && !authority && !noLine)
+    return locationOnly(q) ? 'travel-access' : undefined;
   if (
     /\b(?:atm|cash|stolen|missing|wrong|refund|dispute|register|registration|sign up|open (?:a |an |a new )?(?:bank account|mobile wallet))\b/.test(
       q,
@@ -648,6 +744,11 @@ export function buildIndex(docs) {
     const clean = normalize(question);
     const issue = paymentIssue(clean);
     if (issue && byId.has(issue)) return response([byId.get(issue)]);
+    // A location doesn't change a definition. Keep it for access and transfer questions.
+    const definition = clean.match(
+      /^(.+) ((?:what is|whats) (?:an? |the )?(?:iban|cliq|jomopay|mobile wallet|efawateercom))$/,
+    );
+    if (definition && locationOnly(definition[1])) return ask(definition[2]);
     const travel = travelIntent(intentText(question));
     if (travel) {
       const chosen = [byId.get(travel)];

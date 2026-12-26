@@ -350,3 +350,108 @@ test('Privacy screening sees full-width and mixed-width links and email addresse
     assert.throws(() => promptFor(q, result));
   }
 });
+
+test('A short location update can stand alone without a service name', () => {
+  for (const q of [
+    'im in texas',
+    'I’m in Texas.',
+    'Hi, I’m in Texas!',
+    'i m in texas currently',
+    'im in texas atm',
+    'I am in New Jersey',
+    'I am in California',
+    'What if I am in Texas?',
+    '  IM   IN   TEXAS   RN  ',
+    "I'm in Dallas, TX",
+    'I live in Houston, Texas',
+    'I am currently in the U.S.',
+    'im in usa',
+    "I'm in the United States of America",
+    'I just landed in Dubai.',
+    'I’m based in London',
+    'We’re in the UAE right now.',
+    'Currently in Doha',
+    'I am outside Jordan',
+    'I am in another country, Saudi Arabia',
+    'I’m abroad',
+    'We are overseas now',
+  ]) {
+    const result = ask(q);
+    assert.deepEqual(
+      result.sources.map((d) => d.id),
+      ['travel-access'],
+      q,
+    );
+    assert.equal(result.answer, result.sources[0].text, q);
+    assert.match(result.answer, /24 December 2026/);
+    assert.match(result.answer, /international data roaming/);
+    assert.match(result.answer, /check the current requirements/i);
+  }
+  const withoutNote = buildIndex(docs.filter((d) => d.id !== 'travel-access'));
+  assert.equal(withoutNote('im in texas').status, 'scope');
+});
+
+test('A place of origin, payee or unrelated detail does not locate the reader abroad', () => {
+  for (const q of [
+    'I’m in Amman',
+    'I live in Jordan',
+    'I’m outside Amman',
+    'I’m not in Texas.',
+    'I’m from Texas',
+    'I was in Texas',
+    'My friend is in Texas',
+    'My recipient lives in Texas',
+    'I’m in Texas Roadhouse',
+    'I’m at an ATM in Texas',
+    'I’m in Texas. Where is the nearest ATM?',
+    'I’m in Texas. What time is it?',
+    'I’m in Texas but back in Jordan now',
+    'Texas',
+    'What about us?',
+  ]) {
+    assert(!ask(q).sources.some((d) => d.topic === 'travel'), q);
+  }
+});
+
+test('The banking abroad buttons each ask a complete question without relying on history', () => {
+  for (const [q, ids] of [
+    ['What if I don’t have roaming?', ['travel-support']],
+    ['Can I use CliQ from abroad to pay in Jordan?', ['travel-access', 'cliq-currency']],
+    ['Can I pay a foreign account with CliQ?', ['cliq-currency']],
+  ]) {
+    const result = buildIndex(docs)(q);
+    assert.deepEqual(
+      result.sources.map((d) => d.id),
+      ids,
+      q,
+    );
+  }
+});
+
+test('A location never overrides the requested task or the privacy screen', () => {
+  for (const [q, expected] of [
+    ['I’m in Texas without roaming', ['travel-support']],
+    ['I’m in Texas. What is an IBAN?', ['iban-purpose']],
+    ['I’m outside Jordan. What is a mobile wallet?', ['wallet-overview']],
+    ['I’m in California. What is CliQ?', ['cliq-overview']],
+    ['Can I use CliQ from Texas?', ['travel-access', 'cliq-currency']],
+    ['Can I send money to Texas with CliQ?', ['cliq-currency']],
+    ['I’m in Texas. My CliQ payment never arrived.', ['cliq-missing']],
+    ['I’m in Texas. My OTP is 000000', 'private'],
+    ['I’m in Texas. Can you log in for me?', 'action'],
+    ['I’m in Texas. Can I use a VPN?', 'scope'],
+    ['im in texas'.padEnd(241), 'long'],
+  ]) {
+    const result = ask(q);
+    if (Array.isArray(expected))
+      assert.deepEqual(
+        result.sources.map((d) => d.id),
+        expected,
+        q,
+      );
+    else {
+      assert.equal(result.status, expected, q);
+      assert.deepEqual(result.sources, [], q);
+    }
+  }
+});
