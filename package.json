@@ -17,11 +17,12 @@
     "ask": "node scripts/ask.mjs",
     "build": "node scripts/build.mjs",
     "eval:ai": "node eval/on-device.mjs",
-    "test:site": "node scripts/check-site.mjs"
+    "test:site": "node scripts/check-site.mjs",
+    "build:preview": "node scripts/build.mjs --preview"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.0",
-    "@fontsource-variable/manrope": "6.0.0"
+    "@fontsource-variable/newsreader": "6.0.2"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

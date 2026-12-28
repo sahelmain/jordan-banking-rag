@@ -1,8 +1,8 @@
 import { normalize } from './text.mjs';
 
-// The build and the UI share the public buttons and links. Any new
-// example here is checked and made available in the first response.
-export const serviceCards = [
+// Retain the previous service card prompts for instant lookup when typed.
+// The topic filters show each question exactly once, using the catalog below.
+export const previousServiceCards = [
   ['cliq-send', 'wallet-lost-phone', 'bills-channels', 'iban-format'],
   ['cliq-return', 'wallet-bank', 'bills-categories', 'iban-name'],
   ['cliq-wrong-recipient', 'wallet-close', 'bills-app', 'iban-purpose'],

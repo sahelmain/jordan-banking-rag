@@ -1,5 +1,13 @@
 # Jordan Pay Guide
 
+## Airmail design preview
+
+This edition uses original drawings of a Petra stamp, an Amman postmark and a folded paper plane. Newsreader and DM Sans are bundled locally. On a phone the stamp sits beside the headline. Selecting a question puts the answer and source links directly below the search field.
+
+To see this edition, open the project folder, run `npm ci --ignore-scripts` and `npm run build:preview`, then open `dist/Jordan-Pay-Guide.html` in a browser. The file includes the notes, place names, fonts, artwork and model. It runs locally without a server. External source links need a connection. The normal site build uses a separate worker and supports updates on future visits.
+
+The public links below point to the deployed site, which may differ from this preview.
+
 [Open the live assistant](https://sahelmain.github.io/jordan-banking-rag/) · [Inspect the source notes](docs/knowledge.json) · [Run the evaluation](eval/run.mjs)
 
 Jordan Pay Guide answers questions in English about payments in Jordan. Choose a question, describe a problem in your own words or [browse all 47 questions](https://sahelmain.github.io/jordan-banking-rag/#all-questions). Each answer links to its source.
@@ -35,7 +43,7 @@ The first visit fetches about 615 KB of model data from this site. The browser c
 
 ### Return visits
 
-After startup, the [service worker](scripts/return-worker.js) can save nine public files for quick reopening, including the guide, the search code and the city index. The model has a separate cache. On a supported browser, once both stores are ready, you can open this page again and ask questions offline. Following a source link still requires an internet connection. Clearing site data, private browsing and browser storage limits can remove saved files.
+After startup, the [service worker](scripts/return-worker.js) can save eleven public files for quick reopening, including the guide, the search code and the city index. The model has a separate cache. On a supported browser, once both stores are ready, you can open this page again and ask questions offline. Following a source link still requires an internet connection. Clearing site data, private browsing and browser storage limits can remove saved files.
 
 The [update notice](docs/return-visits.mjs) warns when offline or unable to check for changes. A newer release offers a reload so an update never interrupts the question you are reading. The browser verifies the replacement files before making them active. The cache is scoped to this guide. The guide never saves a visitor’s queries or conversation history.
 
@@ -49,11 +57,9 @@ The [update notice](docs/return-visits.mjs) warns when offline or unable to chec
 
 ## Run locally
 
-Use Node.js 20 or newer, npm and Python 3 for the local static file server.
+In the project folder, use Node.js 20 or newer, npm and Python 3 for the local static file server.
 
 ```sh
-git clone https://github.com/sahelmain/jordan-banking-rag.git
-cd jordan-banking-rag
 npm ci --ignore-scripts
 npm start
 ```

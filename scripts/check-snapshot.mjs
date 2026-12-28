@@ -89,8 +89,10 @@ export async function checkSnapshot(version) {
       'cities.mjs',
       'worker.mjs',
       'icon.svg',
-      'amman.svg',
-      'vendor/manrope.woff2',
+      'petra.svg',
+      'plane.svg',
+      'vendor/newsreader.woff2',
+      'vendor/newsreader-italic.woff2',
       'vendor/dm-sans.woff2',
     ].sort(),
   );

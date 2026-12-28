@@ -6,7 +6,6 @@ import docs from './knowledge.json' with { type: 'json' };
 import {
   makeQuestions,
   findQuestions,
-  serviceCards,
   exampleLinks,
   abroadPrompts,
   abroadRelated,
@@ -55,66 +54,44 @@ function appendSources(parent, note, number) {
 }
 const box = $('#answer'),
   input = $('#question');
-let questions,
-  ask,
-  turn,
-  round = 0;
-function suggest() {
-  $('#cards').replaceChildren();
-  for (const id of serviceCards[round % serviceCards.length]) {
-    const d = docs.find((doc) => doc.id === id);
-    const btn = document.createElement('button');
-    btn.className = 'card';
-    btn.dataset.topic = d.topic;
-    const label = text('strong', topics[d.topic]);
-    const glyph = document.createElement('i');
-    glyph.append(icon(d.topic));
-    const q = d.queries[0];
-    btn.append(glyph, label, text('span', q), icon('arrow'));
-    btn.onclick = () => runExample(q);
-    $('#cards').append(btn);
-  }
-  $('#suggestions').hidden = false;
-}
-function populateFAQs() {
-  const tabs = $('#tabs');
-  const list = $('#questions');
-  function select(topic) {
-    tabs
-      .querySelectorAll('button')
-      .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
-    list.replaceChildren();
-    for (const d of docs.filter((d) => d.topic === topic)) {
-      const detail = document.createElement('details');
-      detail.name = 'faq';
-      const question = d.queries.find((q) => q.endsWith('?')) || d.title;
-      detail.append(text('summary', question), text('p', d.text));
-      appendSources(detail, d);
-      list.append(detail);
-    }
-  }
-  for (const [id, title] of Object.entries(topics)) {
-    const b = text('button', title);
-    b.dataset.topic = id;
-    b.onclick = () => select(id);
-    tabs.append(b);
-  }
-  select('cliq');
-}
+let questions, ask, turn;
+let activeTopic = '';
+const categories = { '': 'All', ...topics, travel: 'Banking abroad' };
+const compactNames = { wallet: 'Wallets', travel: 'Abroad', bills: 'Bills' };
+const glyph = (topic) => icon(topic === 'travel' ? 'globe' : topic || 'all');
+
 const menu = $('#menu');
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   $('#nav').classList.toggle('open', open);
 }
 menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
-$('#nav').onclick = () => toggleMenu(false);
+const nav = $('#nav');
+function openDialog(dialog) {
+  // A hidden mobile link cannot receive focus when the dialog closes.
+  if (menu.getAttribute('aria-expanded') === 'true') {
+    menu.focus({ preventScroll: true });
+    toggleMenu(false);
+  }
+  dialog.showModal();
+}
+$('.repo').onclick = () => toggleMenu(false);
+for (const event of ['pointerdown', 'focusin']) {
+  document.addEventListener(event, (e) => {
+    if (!nav.contains(e.target) && !menu.contains(e.target)) toggleMenu(false);
+  });
+}
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     toggleMenu(false);
     menu.focus();
   }
 });
+const fullHint = input.placeholder;
 function fitInput() {
+  const hint =
+    innerWidth < 365 ? 'Ask a question…' : innerWidth < 620 ? 'Ask about payments…' : fullHint;
+  if (input.placeholder !== hint) input.placeholder = hint;
   input.style.height = 'auto';
   input.style.height = Math.min(input.scrollHeight, 144) + 'px';
 }
@@ -136,7 +113,10 @@ let selectedTopic = '';
 function promptButton({ topic, question }) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.append(icon(topic === 'travel' ? 'globe' : topic), text('span', question), icon('arrow'));
+  button.dataset.topic = topic;
+  const badge = text('span', '', 'badge');
+  badge.append(glyph(topic));
+  button.append(badge, text('span', question), icon('up-right'));
   button.onclick = () => {
     if (chooser.open) chooser.close();
     runExample(question);
@@ -145,13 +125,15 @@ function promptButton({ topic, question }) {
 }
 function renderQuick() {
   if (!questions) return;
+  for (const btn of $('#tabs').children)
+    btn.setAttribute('aria-pressed', String(btn.dataset.topic === activeTopic));
   const value = input.value.trim();
-  const matches = value.length >= 3 ? findQuestions(questions.all, value) : [];
-  const suggest = matches.length && matches.length < questions.all.length;
-  $('#quick-title').textContent = suggest ? 'Suggested questions' : 'Quick questions';
-  $('#quick-list').replaceChildren(
-    ...(suggest ? matches.slice(0, 6) : questions.quick).map(promptButton),
-  );
+  const pool = questions.all.filter((item) => !activeTopic || item.topic === activeTopic);
+  const matches = value.length >= 3 ? findQuestions(pool, value) : [];
+  const suggest = matches.length && matches.length < pool.length;
+  $('#quick-title').textContent = suggest ? 'Suggested questions' : 'Common questions';
+  const items = suggest ? matches.slice(0, 6) : activeTopic ? pool : questions.quick;
+  $('#quick-list').replaceChildren(...items.map(promptButton));
   $('#quick').hidden = false;
 }
 function renderCatalog() {
@@ -175,17 +157,31 @@ function clearFilters() {
 }
 function browse() {
   clearFilters();
-  chooser.showModal();
+  openDialog(chooser);
+  // On touch screens keep the keyboard closed until the search field is tapped.
+  if (matchMedia('(pointer: fine)').matches) filter.focus({ preventScroll: true });
 }
 function setupQuestions() {
   questions = makeQuestions(docs, topics);
   for (const { id, question } of questions.all) linkedExamples.set('#ask-' + id, question);
   $('#browse').append('Browse all ' + questions.all.length, icon('arrow'));
   $('#browse').onclick = browse;
-  for (const [id, name] of Object.entries({ '': 'All', ...topics })) {
+  $('#allQuestions').onclick = browse;
+  // Keep the main list and the dialog independent so closing the dialog
+  // returns to the exact category the visitor was browsing.
+  for (const [id, name] of Object.entries(categories)) {
     const btn = text('button', name);
     btn.type = 'button';
     btn.dataset.topic = id;
+    if (compactNames[id])
+      btn.replaceChildren(text('span', name, 'long'), text('span', compactNames[id], 'short'));
+    const tab = btn.cloneNode(true);
+    tab.prepend(glyph(id));
+    tab.onclick = () => {
+      activeTopic = id;
+      renderQuick();
+    };
+    $('#tabs').append(tab);
     btn.onclick = () => {
       selectedTopic = id;
       renderCatalog();
@@ -226,7 +222,7 @@ function accessQuestions() {
   box.append(primary, related);
 }
 function openLinkedExample() {
-  if (location.hash === '#all-questions') {
+  if (['#all-questions', '#faq', '#suggestions'].includes(location.hash)) {
     history.replaceState(null, '', location.pathname + location.search);
     browse();
     return;
@@ -237,15 +233,17 @@ function openLinkedExample() {
     runExample(question, true);
   }
 }
-function reset() {
+function reset(focus = true) {
   clearExample();
   turn?.abort();
   box.replaceChildren();
   box.hidden = true;
   input.value = '';
+  document.body.classList.remove('reading');
   fitInput();
   renderQuick();
-  input.focus();
+  window.scrollTo(0, 0);
+  if (focus) input.focus({ preventScroll: true });
 }
 async function showAnswer() {
   const question = input.value.trim();
@@ -292,13 +290,15 @@ async function showAnswer() {
   }
   box.replaceChildren();
   delete box.dataset.processed;
+  document.body.classList.add('reading');
   box.hidden = false;
   $('#quick').hidden = true;
   box.dataset.response = ok ? 'match' : 'notice';
   const heading = document.createElement('div');
   heading.className = 'row';
   const clear = text('button', 'New question', 'link');
-  clear.onclick = reset;
+  clear.prepend(icon('arrow'));
+  clear.onclick = () => reset();
   const title = ok
     ? result.sources.length > 1
       ? travel
@@ -405,14 +405,9 @@ async function showAnswer() {
     }
   }
   box.focus({ preventScroll: true });
-  const { top, bottom } = box.getBoundingClientRect();
-  if (top < 0 || bottom > innerHeight - 15) {
-    const form = $('#ask');
-    const fits = bottom - form.getBoundingClientRect().top <= innerHeight - 15;
-    const edition = $('#edition');
-    const start = fits ? form : edition.hidden ? box : edition;
-    start.scrollIntoView({ block: 'start' });
-  }
+  // The compact view keeps the exact question above its answer.
+  // Reset a scrolled catalog or a long answer when following a new link.
+  window.scrollTo(0, 0);
 }
 
 $('#ask').onsubmit = (e) => {
@@ -427,6 +422,7 @@ input.onkeydown = (e) => {
 };
 input.oninput = () => {
   clearExample();
+  if (!input.value) document.body.classList.remove('reading');
   fitInput();
   turn?.abort();
   box.hidden = true;
@@ -434,15 +430,31 @@ input.oninput = () => {
   renderQuick();
 };
 window.addEventListener('resize', fitInput);
-$('#swap').onclick = () => {
-  round++;
-  suggest();
+document.fonts?.ready.then(fitInput);
+$('.brand').onclick = () => {
+  activeTopic = '';
+  toggleMenu(false);
+  reset(false);
 };
-$('#showSources').onclick = () => $('#library').showModal();
+$('#about').onclick = () => openDialog($('#guide-details'));
+document.querySelectorAll('dialog').forEach((dialog) => {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+      dialog.close();
+  });
+});
+$('#showSources').onclick = () => openDialog($('#library'));
 document.querySelectorAll('.close').forEach((b) => {
   b.onclick = () => b.closest('dialog').close();
 });
-$('#ai').onclick = () => $('#about-ai').showModal();
+$('#ai').onclick = () => openDialog($('#about-ai'));
 let enableReturnVisits = prepareReturnVisits();
 function displayStatus(state) {
   const mode = $('#mode');
@@ -455,6 +467,7 @@ function displayStatus(state) {
     ],
   };
   const [label, description] = labels[state];
+  $('#mode-label').hidden = state === 'fallback';
   mode.textContent = label;
   mode.toggleAttribute('data-active', state === 'ready');
   $('#ai-state').textContent = description;
@@ -470,9 +483,7 @@ try {
   ask = firstAnswer(docs, GUIDE_EXAMPLES, () => import('./search.mjs'));
   const links = new Map(sources.map((d) => [d.url, d]));
   $('#references').append(...Array.from(links.values(), sourceLink));
-  populateFAQs();
   fitInput();
-  suggest();
   $('#status').hidden = true;
   $('#submit').disabled = false;
   setupQuestions();

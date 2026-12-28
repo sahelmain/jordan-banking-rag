@@ -1,7 +1,7 @@
 import { buildIndex, topics, trustedSource } from '../docs/retrieval.mjs';
 import {
   makeQuestions,
-  serviceCards,
+  previousServiceCards,
   exampleLinks,
   abroadPrompts,
   abroadRelated,
@@ -15,7 +15,7 @@ export function publishedExamples(notes) {
   const ask = buildIndex(notes);
   const prompts = new Set([
     ...[...all, ...quick].map(({ question }) => question),
-    ...serviceCards.flat().map((id) => notes.find((note) => note.id === id).queries[0]),
+    ...previousServiceCards.flat().map((id) => notes.find((note) => note.id === id).queries[0]),
     ...exampleLinks.map(([, question]) => question),
     ...abroadPrompts,
     ...abroadRelated,

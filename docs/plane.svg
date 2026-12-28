@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 264" fill="none">
+  <defs>
+    <pattern id="ink" width="3.25" height="3.25" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M0 0v4" stroke="#6a2414" stroke-width=".9"/>
+    </pattern>
+    <pattern id="fleck" width="3" height="3" patternUnits="userSpaceOnUse">
+      <circle cx=".8" cy=".8" r=".65" fill="#ffdc8c"/><circle cx="2.2" cy="2.2" r=".55" fill="#812914"/>
+    </pattern>
+    <path id="spark" d="M0-15Q.9-2.1 12 0 1.6.9 0 15-1-1-12 0-1.7-1.4 0-15Z"/>
+  </defs>
+  <path d="M111 172c-43 20-43 57 35 56 94-1 139-69 92-72-47-3-37 69 42 57 30-5 50-24 55-45" stroke="#335f51" stroke-width="2.05" stroke-dasharray="6 7.25" stroke-linecap="round"/>
+  <use href="#spark" fill="#d76934" transform="translate(57 79) scale(.98)"/>
+  <use href="#spark" fill="#e19a3f" transform="translate(78 60) scale(.5)"/>
+  <use href="#spark" fill="#284e42" transform="translate(295 90) scale(.76)"/>
+  <use href="#spark" fill="#d3942c" transform="translate(60 167) scale(.65)"/>
+  <g transform="translate(3 3) rotate(-7 173 100)">
+    <path d="m68 92 201-49-77 118-38-35-42 27 14-36Z" fill="#813523"/>
+    <path d="m112 153 14-36 143-74-115 83Z" fill="#993922"/>
+    <path d="m112 153 14-36 143-74-115 83Z" fill="url(#ink)" opacity=".85"/>
+    <path d="m112 153 29-38 128-72-115 83Z" fill="#f28a5f"/>
+    <path d="m68 92 201-49-143 74Z" fill="#f77b50"/>
+    <path d="m141 115 128-72-77 118Z" fill="#dc4e2f"/>
+    <path d="m141 115 128-72-77 118Z" fill="url(#fleck)" opacity=".5"/>
+    <path d="m68 92 201-49-143 74Z" fill="url(#fleck)" opacity=".55"/>
+    <path d="m72 91 192-47-138 72" stroke="#ffa576" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="m191 159-48-44 125-71" stroke="#ffb37e" stroke-width="1.85"/>
+    <path d="m83 122 21-7m-43 26 37-15m-13 17 13-6" stroke="#c45733" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+</svg>

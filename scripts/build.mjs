@@ -8,7 +8,7 @@ import { splitLocations } from './split-locations.mjs';
 await rm('dist', { recursive: true, force: true });
 await cp('docs', 'dist', { recursive: true });
 await mkdir('dist/vendor', { recursive: true });
-for (const family of ['dm-sans', 'manrope']) {
+for (const family of ['dm-sans', 'newsreader']) {
   const root = 'node_modules/@fontsource-variable/' + family;
   await copyFile(
     root + '/files/' + family + '-latin-wght-normal.woff2',
@@ -16,6 +16,10 @@ for (const family of ['dm-sans', 'manrope']) {
   );
   await copyFile(root + '/LICENSE', 'dist/vendor/' + family + '-license.txt');
 }
+await copyFile(
+  'node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2',
+  'dist/vendor/newsreader-italic.woff2',
+);
 await cp('model/guide.bin', 'dist/guide.bin');
 for (const name of ['LICENSE.txt', 'NOTICE.txt'])
   await copyFile('model/' + name, 'dist/vendor/model-' + name);
@@ -77,10 +81,12 @@ const files = [
   'index.html',
   'style.css',
   'icon.svg',
-  'amman.svg',
+  'petra.svg',
+  'plane.svg',
   'share.png',
   'vendor/dm-sans.woff2',
-  'vendor/manrope.woff2',
+  'vendor/newsreader.woff2',
+  'vendor/newsreader-italic.woff2',
 ];
 const hash = createHash('sha256');
 for (const name of files) hash.update(await readFile('dist/' + name));
@@ -135,3 +141,8 @@ await build({
   },
 });
 console.log('Guide %s · model %d bytes · SHA-256 %s', version, bytes.length, digest);
+
+if (process.argv.includes('--preview')) {
+  const { writePreview } = await import('./preview.mjs');
+  await writePreview({ examples, kernel });
+}
