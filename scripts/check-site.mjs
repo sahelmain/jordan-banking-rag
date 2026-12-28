@@ -23,6 +23,9 @@ assert(
 const model = Uint8Array.from(await readFile('dist/guide.bin')).buffer;
 const hash = createHash('sha256').update(new Uint8Array(model)).digest('hex');
 assert(start.includes(hash) && start.includes(String(model.byteLength)));
+const card = await readFile('model/README.md', 'utf8');
+assert(card.includes(hash), 'The model documentation must describe the deployed weights');
+assert(card.includes(model.byteLength.toLocaleString('en-US') + ' bytes'));
 const engine = await init(model);
 const ask = createSearch(JSON.parse(await text('knowledge.json')));
 for (const [q, key] of [

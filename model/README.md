@@ -30,7 +30,7 @@ The browser [checks the model digest](../docs/local-ai.mjs) and can keep a singl
 
 Run `npm run eval:ai` from the repository root to compare source retrieval, independent topic matches and displayed sentence selections. The development sets informed the retrieval rules and model choices. Similar wording can appear across sets. Use the [reported results](../README.md#on-device-model) as regression checks. They do not predict accuracy on new questions. A highlight can be wrong, so the guide retains the full answer and citations.
 
-## Reproduce the weights
+## Train and compare a new checkpoint
 
 The website and its normal build use the committed binary. Retraining requires Python and downloads the pinned upstream files once. [The fetch script](fetch.py) verifies their hashes. These commands run from the repository root.
 
@@ -41,7 +41,11 @@ python3.12 -m venv .venv
 .venv/bin/python model/prepare.py
 .venv/bin/python model/train.py .venv/t5 .venv/out
 .venv/bin/python model/pack.py .venv/out/step6900.pt .venv/candidate.bin
-cmp model/guide.bin .venv/candidate.bin
+npm ci --ignore-scripts
+npm run eval:ai
+npm run eval:ai -- .venv/candidate.bin
 ~~~
 
-Two runs using Python 3.12.7, PyTorch 2.7.1, three CPU threads and the default seeds on the same Apple Silicon computer produced identical bytes. Libraries and hardware can change the result. Check the candidate before replacing `model/guide.bin`. Re-run the tests, the model evaluation and the site build for any update. The build computes the size and versioned URL from the binary.
+The released weights came from a CPU run with Python 3.12.7, PyTorch 2.7.1 and Transformers 4.57.1 on Apple Silicon. Two runs with three threads and the default seeds produced identical bytes on that machine. The training requirements now use newer libraries. The exporter still produces the release hash from the original checkpoint, but retraining can produce different weights.
+
+Compare the two evaluation reports before choosing a candidate. Review any change in topic agreement, sentence relevance and file size. If you replace `model/guide.bin`, update the digest and results in the documentation. Run `npm test`, `npm run eval:ai`, `npm run build` and `npm run test:site`. The build computes the size and versioned URL from the binary.

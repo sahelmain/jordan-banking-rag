@@ -15,7 +15,10 @@ const wat = (await wabt()).parseWat('matrix.wat', read('../bankrag/matrix.wat').
 wat.validate();
 const kernel = wat.toBinary({}).buffer;
 wat.destroy();
-const weights = Uint8Array.from(read('../model/guide.bin')).buffer;
+// A developer can review a new checkpoint without replacing the one served by Pages.
+const weights = Uint8Array.from(
+  process.argv[2] ? readFileSync(process.argv[2]) : read('../model/guide.bin'),
+).buffer;
 const model = await createGenerator(weights, kernel);
 console.log('Model', weights.byteLength, 'bytes ·', model.backend);
 
@@ -83,3 +86,4 @@ for (const row of read('sentences.txt').toString().split(/\r?\n/)) {
 }
 console.log('Sentence checks', { reviewed, target, shown, relevant });
 assert(shown > 0);
+assert.equal(relevant, shown, 'Review highlighted sentences before publishing');
