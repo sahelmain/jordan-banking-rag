@@ -3,6 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { checkSnapshot } from './check-snapshot.mjs';
 import { init } from '../dist/worker.mjs';
 import { createSearch } from '../dist/search.mjs';
 import { modelRequest, focusRange } from '../docs/grounding.mjs';
@@ -12,6 +13,7 @@ const start = await text('start.mjs');
 const search = await text('search.mjs');
 const version = html.match(/name="guide-version" content="([a-f0-9]{12})"/)?.[1];
 assert(version);
+await checkSnapshot(version);
 assert(html.includes('<script type="module" async src="start.mjs?v=' + version + '"'));
 assert(html.includes(await text('app.mjs')));
 assert(html.includes('search.mjs?v=' + version));
@@ -42,4 +44,4 @@ for (const [q, key] of [
     assert.equal(result.sources[0].text.slice(...offset), 'A Jordanian IBAN has 30 characters.');
   if (key === 'travel-access') assert.equal(offset, null);
 }
-console.log('Compiled guide and model passed', version);
+console.log('Compiled guide, model and offline cache passed', version);

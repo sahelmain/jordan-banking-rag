@@ -84,6 +84,7 @@ const files = [
 ];
 const hash = createHash('sha256');
 for (const name of files) hash.update(await readFile('dist/' + name));
+hash.update(await readFile('scripts/return-worker.js'));
 const version = hash.digest('hex').slice(0, 12);
 for (const entry of ['index.html', 'app.mjs', 'search.mjs', 'start.mjs', 'style.css']) {
   const path = 'dist/' + entry;
@@ -111,4 +112,26 @@ const html = (await readFile('dist/index.html', 'utf8'))
   .replace('/share.png"', '/share.png?v=' + version + '"')
   .replace('</body>', () => '<script type="module">' + app + '</script></body>');
 await writeFile('dist/index.html', html);
+// Only the public release is eligible for the return-visit cache. The
+// model has its own verified store and independent update schedule.
+const manifest = [];
+for (const file of files) {
+  if (['app.mjs', 'style.css', 'share.png'].includes(file)) continue;
+  const name = file === 'index.html' ? './' : file + '?v=' + version;
+  const digest = createHash('sha256')
+    .update(await readFile('dist/' + file))
+    .digest('base64');
+  manifest.push([name, digest]);
+}
+await build({
+  entryPoints: ['scripts/return-worker.js'],
+  outfile: 'dist/guide-sw.js',
+  target: ['es2020', 'safari16.4'],
+  bundle: true,
+  minify: true,
+  define: {
+    GUIDE_REVISION: JSON.stringify(version),
+    GUIDE_MANIFEST: JSON.stringify(manifest),
+  },
+});
 console.log('Guide %s · model %d bytes · SHA-256 %s', version, bytes.length, digest);

@@ -33,6 +33,12 @@ Each button asks a complete question. The guide uses only the location you type 
 
 The first visit fetches about 615 KB of model data from this site. The browser can save the verified model for later visits. Free-text search loads in parallel and can answer while the model starts. If the device blocks the model, the full answers and source links still work. Select **On-device AI** for details.
 
+### Return visits
+
+After startup, the [service worker](scripts/return-worker.js) can save nine public files for quick reopening, including the guide, the search code and the city index. The model has a separate cache. On a supported browser, once both stores are ready, you can open this page again and ask questions offline. Following a source link still requires an internet connection. Clearing site data, private browsing and browser storage limits can remove saved files.
+
+The [update notice](docs/return-visits.mjs) warns when offline or unable to check for changes. A newer release offers a reload so an update never interrupts the question you are reading. The browser verifies the replacement files before making them active. The cache is scoped to this guide. The guide never saves a visitor’s queries or conversation history.
+
 ## How an answer is produced
 
 1. [Input handling](docs/retrieval.mjs) screens for account actions, common private data patterns and unsupported financial questions. Avoid sharing any real identifiers. Pattern checks cannot recognize everything.
@@ -111,7 +117,7 @@ The [model evaluation](eval/on-device.mjs) reports retrieval, model agreement an
 
 On [92 additional sentence checks](eval/sentences.txt), retrieval matched the exact target note on 91. When given the intended note directly, the model and wording checks highlighted 20 sentences. All 20 were among the labeled choices. These are development examples. [Model details and reproduction steps](model/README.md) describe how to interpret the results.
 
-The [Pages workflow](.github/workflows/pages.yml) runs the test suite, retrieval evaluations and model checks. It builds the static site and [checks the production assets](scripts/check-site.mjs) before publishing. Browser timing and network tests run separately.
+The [Pages workflow](.github/workflows/pages.yml) runs the test suite, retrieval evaluations and model checks. Before publishing, it builds the static site, [checks the production assets](scripts/check-site.mjs) and [tests the return-visit cache](scripts/check-snapshot.mjs). Browser timing and network tests run separately.
 
 ## Place names and updates
 

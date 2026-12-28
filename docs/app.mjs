@@ -1,3 +1,4 @@
+import { prepareReturnVisits } from './return-visits.mjs';
 import { topics, trustedSource } from './sources.mjs';
 import { firstAnswer } from './first-answer.mjs';
 import { modelRequest, focusRange } from './grounding.mjs';
@@ -408,7 +409,9 @@ async function showAnswer() {
   if (top < 0 || bottom > innerHeight - 15) {
     const form = $('#ask');
     const fits = bottom - form.getBoundingClientRect().top <= innerHeight - 15;
-    (fits ? form : box).scrollIntoView({ block: 'start' });
+    const edition = $('#edition');
+    const start = fits ? form : edition.hidden ? box : edition;
+    start.scrollIntoView({ block: 'start' });
   }
 }
 
@@ -440,6 +443,7 @@ document.querySelectorAll('.close').forEach((b) => {
   b.onclick = () => b.closest('dialog').close();
 });
 $('#ai').onclick = () => $('#about-ai').showModal();
+let enableReturnVisits = prepareReturnVisits();
 function displayStatus(state) {
   const mode = $('#mode');
   const labels = {
@@ -454,6 +458,10 @@ function displayStatus(state) {
   mode.textContent = label;
   mode.toggleAttribute('data-active', state === 'ready');
   $('#ai-state').textContent = description;
+  if (enableReturnVisits && state !== 'starting') {
+    enableReturnVisits();
+    enableReturnVisits = null;
+  }
 }
 automatic.then((ai) => (ai ? ai.watch(displayStatus) : displayStatus('fallback')));
 try {
