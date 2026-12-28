@@ -4,10 +4,16 @@
 export function firstAnswer(notes, examples, load) {
   const ids = new Map(notes.map((note) => [note.id, note]));
   const known = new Map(
-    examples.map(([q, keys]) => {
+    examples.map(([q, keys, location]) => {
       if (keys.status === 'clarify') return [q, keys];
       const sources = keys.map((key) => ids.get(key));
-      return [q, { status: 'answer', sources, answer: sources.map((note) => note.text).join(' ') }];
+      const result = {
+        status: 'answer',
+        sources,
+        answer: sources.map((note) => note.text).join(' '),
+      };
+      if (location) result.location = location;
+      return [q, result];
     }),
   );
   let search;

@@ -11,6 +11,7 @@ export const previousServiceCards = [
 ];
 export const exampleLinks = [
   ['#outside-jordan', 'I’m outside Jordan.'],
+  ['#lubbock-example', 'I’m in Lubbock.'],
   ['#city-example', 'I’m in São Paulo, Brazil.'],
   ['#country-example', 'I’m in Japan. Can I use CliQ to pay someone in Amman?'],
   ['#which-place', 'I’m in Safi.'],

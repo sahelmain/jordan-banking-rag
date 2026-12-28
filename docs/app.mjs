@@ -1,5 +1,5 @@
 import { prepareReturnVisits } from './return-visits.mjs';
-import { topics, trustedSource } from './sources.mjs';
+import { references, topics, trustedSource } from './sources.mjs';
 import { firstAnswer } from './first-answer.mjs';
 import { modelRequest, focusRange } from './grounding.mjs';
 import docs from './knowledge.json' with { type: 'json' };
@@ -45,12 +45,32 @@ function sourceLink(d) {
 function appendSources(parent, note, number) {
   const main = sourceLink(note);
   if (number) main.prepend(document.createTextNode('[' + number + '] '));
-  parent.append(main);
-  if (note.handbook) {
-    const extra = text('span', '', 'handbook');
-    extra.append(sourceLink(note.handbook));
-    parent.append(extra);
+  if (note.background) {
+    const reports = text('div', '', 'reports');
+    reports.append(main, sourceLink(note.background));
+    parent.append(reports);
+  } else {
+    parent.append(main);
+    if (note.handbook) {
+      const extra = text('span', '', 'handbook');
+      extra.append(sourceLink(note.handbook));
+      parent.append(extra);
+    }
   }
+}
+
+// Keep every word of the cited note in order. Separate the action from
+// the schedule without asking the model to abbreviate a dated condition.
+function answerParagraph(note) {
+  if (note.topic !== 'travel') return text('p', note.text);
+  const para = text('p', '');
+  const lead = note.text.indexOf('. ') + 1;
+  const dates = note.text.search(/ From \d+ /);
+  para.append(text('strong', note.text.slice(0, lead)));
+  if (dates > lead) {
+    para.append(note.text.slice(lead, dates), text('span', note.text.slice(dates), 'schedule'));
+  } else para.append(note.text.slice(lead));
+  return para;
 }
 const box = $('#answer'),
   input = $('#question');
@@ -101,11 +121,11 @@ function clearExample() {
   if (linkedExamples.has(location.hash))
     history.replaceState(null, '', location.pathname + location.search);
 }
-function runExample(question, fromLink = false) {
+function runExample(question, fromLink = false, place) {
   if (!fromLink) clearExample();
   input.value = question;
   fitInput();
-  showAnswer();
+  showAnswer(place);
 }
 const chooser = $('#chooser');
 const filter = $('#filter');
@@ -198,7 +218,7 @@ function setupQuestions() {
   };
   renderQuick();
 }
-function choices(label, items, cls = 'followups') {
+function choices(label, items, cls = 'followups', place) {
   const group = text('div', '', cls);
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', label);
@@ -207,17 +227,17 @@ function choices(label, items, cls = 'followups') {
     const button = text('button', caption);
     button.type = 'button';
     button.append(icon('arrow'));
-    button.onclick = () => runExample(question);
+    button.onclick = () => runExample(question, false, place);
     group.append(button);
   }
   return group;
 }
-function accessQuestions() {
-  const primary = choices('More questions about banking abroad', abroadPrompts);
+function accessQuestions(place) {
+  const primary = choices('More questions about banking abroad', abroadPrompts, 'followups', place);
   const related = document.createElement('details');
   related.append(
     text('summary', 'More about app access and payments'),
-    choices('Related questions', abroadRelated, 'related'),
+    choices('Related questions', abroadRelated, 'related', place),
   );
   box.append(primary, related);
 }
@@ -245,7 +265,7 @@ function reset(focus = true) {
   window.scrollTo(0, 0);
   if (focus) input.focus({ preventScroll: true });
 }
-async function showAnswer() {
+async function showAnswer(previousPlace) {
   const question = input.value.trim();
   if (!ask || !question) {
     input.focus();
@@ -296,8 +316,11 @@ async function showAnswer() {
   box.dataset.response = ok ? 'match' : 'notice';
   const heading = document.createElement('div');
   heading.className = 'row';
-  const clear = text('button', 'New question', 'link');
-  clear.prepend(icon('arrow'));
+  const clear = text('button', '', 'link');
+  // Keep the full accessible name when a long place shares this row.
+  const caption = text('span', 'New');
+  caption.append(text('span', ' question', 'question-word'));
+  clear.append(icon('arrow'), caption);
   clear.onclick = () => reset();
   const title = ok
     ? result.sources.length > 1
@@ -312,19 +335,31 @@ async function showAnswer() {
         scope: 'I couldn’t verify that',
         long: 'Please shorten your question',
       }[result.status];
-  heading.append(text('h2', title), clear);
-  box.append(heading);
+  // Only a related travel button can carry a place into the next answer.
+  // Typed questions, other topics and private entries always start fresh.
+  const place = result.location || (travel && previousPlace);
+  if (place) {
+    const label = text('span', place, 'place-name');
+    label.prepend(icon('pin'));
+    heading.classList.add('located');
+    heading.append(label, clear);
+    box.append(heading, text('h2', title));
+  } else {
+    heading.append(text('h2', title), clear);
+    box.append(heading);
+  }
   if (ok) {
     const notes = [];
     result.sources.forEach((d, i) => {
       if (travel && result.sources.length > 1)
         box.append(text('h3', i === 0 ? d.title : 'Where the money can go'));
-      const para = text('p', d.text);
+      const para = answerParagraph(d);
       notes.push(para);
       box.append(para);
-      appendSources(box, d, i + 1);
+      appendSources(box, d, travel && result.sources.length === 1 ? null : i + 1);
     });
-    if (result.sources.length === 1 && result.sources[0].id === 'travel-access') accessQuestions();
+    if (result.sources.length === 1 && result.sources[0].id === 'travel-access')
+      accessQuestions(place);
     if (result.sources[0].id === 'cliq-missing') {
       box.append(choices('Related CliQ questions', cliqRelated, 'related'));
     }
@@ -335,7 +370,7 @@ async function showAnswer() {
       text(
         'p',
         travel
-          ? 'The guide distinguishes the network you use to open your app from the destination of a transfer. It includes the date and explains when to check with your provider. It cannot check your account or your provider’s current policy.'
+          ? 'The guide matches place names in your question on this device. It does not use GPS. It checks where you’re opening the app separately from where a payment is going. Your provider can confirm whether a particular network works.'
           : 'Search compares your words with English questions and notes, giving more weight to distinctive terms. The cited text summarizes the source. The full note stays visible so you can check any conditions.',
         'excerpt',
       ),
@@ -372,7 +407,7 @@ async function showAnswer() {
           });
           explanation.textContent = highlighted
             ? 'The on-device model and a separate wording check agreed on the highlighted sentence.'
-            : 'The model checked the topic on this device. The guide shows the full note without emphasis.';
+            : 'The model checked the topic on this device. The guide shows the full note.';
           trace.append(explanation);
           box.dataset.processed = 'local';
         });
@@ -380,7 +415,7 @@ async function showAnswer() {
   } else {
     const needsTopic = result.status === 'clarify' && !result.choices;
     if (!needsTopic) box.append(text('p', result.answer));
-    if (result.choices) box.append(choices(title, result.choices));
+    if (result.choices) box.append(choices(title, result.choices, 'followups', place));
     else if (['scope', 'clarify', 'action'].includes(result.status)) {
       const matches = findQuestions(questions.all, question);
       const items =
@@ -478,7 +513,7 @@ function displayStatus(state) {
 }
 automatic.then((ai) => (ai ? ai.watch(displayStatus) : displayStatus('fallback')));
 try {
-  const sources = docs.flatMap((note) => (note.handbook ? [note, note.handbook] : [note]));
+  const sources = docs.flatMap(references);
   if (!sources.every(trustedSource)) throw Error('Unexpected source');
   ask = firstAnswer(docs, GUIDE_EXAMPLES, () => import('./search.mjs'));
   const links = new Map(sources.map((d) => [d.url, d]));

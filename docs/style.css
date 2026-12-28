@@ -614,6 +614,29 @@ h2 {
   align-items: baseline;
   margin-bottom: 16px;
 }
+#answer .row.located {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+.place-name {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.place-name svg {
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+  flex: none;
+  color: var(--warm);
+  stroke-width: 2;
+}
 #answer .row button {
   font-size: 14px;
   flex: none;
@@ -639,6 +662,25 @@ dialog p,
   line-height: 1.65;
   color: var(--body);
   margin: 10px 0;
+}
+#answer strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+#answer .schedule {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.94em;
+  line-height: 1.55;
+}
+#answer .reports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+#answer .reports a.link {
+  font-size: 13px;
 }
 #answer mark {
   color: var(--ink);
@@ -1167,7 +1209,6 @@ footer a {
   }
   #browse {
     font-size: 13px;
-    gap: 4px;
   }
   #browse svg {
     width: 15px;
@@ -1208,6 +1249,17 @@ footer a {
   }
   #answer h2 {
     font-size: 27px;
+  }
+  .place-name {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .place-name svg {
+    width: 17px;
+    height: 17px;
+  }
+  #answer .located button.link {
+    font-size: 13px;
   }
   #answer p,
   dialog p {
@@ -1334,5 +1386,21 @@ footer a {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+@media (max-width: 435px) {
+  #answer .located button {
+    min-height: 32px;
+    margin-block: -6px;
+  }
+  #answer .located .question-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #answer .place-name {
+    text-wrap: balance;
   }
 }

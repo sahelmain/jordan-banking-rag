@@ -1,6 +1,15 @@
 // Only the distinction between Jordan and elsewhere changes the guidance.
+// Matched names are carried separately for a visible, local confirmation.
 // No coordinates, remote geocoder, location permission or question history.
 import { cityGroups, countries, deferred } from './city-index.mjs';
+import {
+  recordCity,
+  recordCountry,
+  locationLabel,
+  stateNames,
+  stateCodes,
+  isUSState,
+} from './location-label.mjs';
 import { bucket } from './prefix.mjs';
 import { normalize } from './text.mjs';
 
@@ -16,8 +25,15 @@ function add(key, side, region = false) {
   const words = key.split(' ');
   widths.set(words[0], Math.max(words.length, widths.get(words[0]) || 0));
 }
-for (const [code, keys] of cityGroups)
-  for (const key of keys.split('|')) add(key, code === 'JO' ? HOME : AWAY);
+function registerCities(groups) {
+  for (const [code, names, states] of groups)
+    for (const name of names.split('|')) {
+      const key = normalize(name);
+      if (!regions.has(key)) add(key, code === 'JO' ? HOME : AWAY);
+      recordCity(key, code, name, states);
+    }
+}
+registerCities(cityGroups);
 
 // The stored English names work even on browsers without localized region data.
 const languages = new Map();
@@ -37,14 +53,19 @@ function regionName(language, code) {
 for (const [code, name, capital, local, variants] of countries) {
   const side = code === 'JO' ? HOME : AWAY;
   add(normalize(capital), side);
-  for (const key of variants.split('|')) add(key, side, true);
+  recordCity(normalize(capital), code, capital);
+  const register = (key) => {
+    add(key, side, true);
+    recordCountry(code, name, key);
+  };
+  for (const key of variants.split('|')) register(key);
   for (const label of [
     name,
     ...['en', 'ar', local].map((language) => regionName(language, code)),
   ]) {
     const key = normalize(label);
-    add(key, side, true);
-    if (key.startsWith('the ')) add(key.slice(4), side, true);
+    register(key);
+    if (key.startsWith('the ')) register(key.slice(4));
   }
 }
 
@@ -84,19 +105,7 @@ aliases(
   ],
   true,
 );
-aliases(
-  AWAY,
-  [
-    'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida',
-    'Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland',
-    'Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada',
-    'New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma',
-    'Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah',
-    'Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia',
-    'British Columbia|Ontario|Quebec|Alberta|Scotland|Bali',
-  ],
-  true,
-);
+aliases(AWAY, [...stateNames, 'British Columbia|Ontario|Quebec|Alberta|Scotland|Bali'], true);
 // Other common forms and formal country names missing from the snapshot.
 aliases(
   AWAY,
@@ -158,11 +167,6 @@ const ordinary = new Set(
 const shortRegions = new Set(['us', 'tx', 'dc']);
 // Two-letter codes are safe as trailing qualifiers in "San Diego, CA".
 // Don't treat words like "or", "in", "me" or "hi" as locations by themselves.
-const stateCodes = new Set(
-  'al ak az ar ca co ct de fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy dc'.split(
-    ' ',
-  ),
-);
 const label = ['', '@home', '@away', '@either'];
 // Fetch the same public asset on every visit, independently of user input.
 // If a question might contain a name in it, complete the lookup before
@@ -172,8 +176,7 @@ const pending = new Error('Place index pending');
 const citiesReady = deferred
   ?.load()
   .then(({ default: groups }) => {
-    for (const keys of groups)
-      for (const name of keys.split('|')) if (!regions.has(name)) add(name, AWAY);
+    registerCities(groups);
     missing = null;
     return true;
   })
@@ -213,11 +216,35 @@ function at(words, i) {
   }
 }
 
+// Allow the full city, state, country form as well as a two-letter state.
+function usSuffix(words, i) {
+  if (/^(?:us|usa)$/.test(words[i])) return 1;
+  if (words[i] === 'united' && words[i + 1] === 'states')
+    return words[i + 2] === 'of' && words[i + 3] === 'america' ? 4 : 2;
+  if (words[i] === 'u' && words[i + 1] === 's') return words[i + 2] === 'a' ? 3 : 2;
+  return 0;
+}
+
 // Longest contiguous names win, so "South Jordan" and "Salt Lake City" aren't
 // evaluated as Jordan or Salt. Only look as far ahead as a known first word.
-export function tagPlaces(q) {
+export function tagPlaces(q, evidence) {
   const words = q.split(' ');
   const marked = [];
+  // Keep a reference to the matched dictionary name only. The temporary
+  // token offset lets us distinguish the sender from the destination.
+  function mark(key, side, qualifier) {
+    if (evidence)
+      evidence.push({
+        key,
+        side,
+        home: side === HOME,
+        ambiguous: side === (HOME | AWAY),
+        region: regions.has(key),
+        qualifier,
+        offset: marked.length,
+      });
+    marked.push(label[side]);
+  }
   for (let i = 0; i < words.length; ) {
     const start = i;
     const article = words[i] === 'the';
@@ -234,7 +261,8 @@ export function tagPlaces(q) {
         shortRegions.has(words[i]) &&
         /^(?:in|from|to|visiting|near)$/.test(words[i - 1]) &&
         !/^dollars?$/.test(words[i + 1]);
-      marked.push(abbrev ? '@away' : words[i]);
+      if (abbrev) mark(words[i], AWAY);
+      else marked.push(words[i]);
       i++;
       continue;
     }
@@ -242,7 +270,12 @@ export function tagPlaces(q) {
     const next = at(words, end);
     const trailingCode =
       (stateCodes.has(words[end]) || words[end] === 'us') &&
-      (end === words.length - 1 || /^(?:usa|us)$/.test(words[end + 1]));
+      (end === words.length - 1 ||
+        usSuffix(words, end + 1) ||
+        (!/^(?:in|hi|me|id|or|ok|us)$/.test(words[end]) &&
+          /^(?:can|could|will|with|without|why|how|my|right|now|and|no|do|is)$/.test(
+            words[end + 1],
+          )));
     const qualifier = next?.region || (trailingCode ? AWAY : 0);
     const weak =
       ordinary.has(place.key) ||
@@ -251,9 +284,11 @@ export function tagPlaces(q) {
         !place.region &&
         !['la', 'sf'].includes(place.key));
     if (qualifier && (!weak || /^(in|from|to|near)$/.test(words[start - 1]))) {
-      marked.push(label[qualifier]);
+      const qualifierKey = next?.region ? next.key : words[end];
+      mark(place.key, qualifier, qualifierKey);
       i = end + (next?.region ? next.size : 1);
-      if (qualifier === AWAY && words[i] === 'us' && i === words.length - 1) i++;
+      if (isUSState(qualifierKey)) i += usSuffix(words, i);
+      else if (qualifier === AWAY && words[i] === 'us' && i === words.length - 1) i++;
       continue;
     }
     if (weak) {
@@ -263,10 +298,10 @@ export function tagPlaces(q) {
         words[start - 1] === 'in' &&
         (start === 1 || /^(?:i am|im|we are|were|i live|currently) in /.test(q))
       )
-        marked.push('@either');
+        mark(place.key, HOME | AWAY);
       else marked.push(...words.slice(start, end));
     } else {
-      marked.push(label[place.side]);
+      mark(place.key, place.side);
     }
     i = end;
   }
@@ -275,7 +310,7 @@ export function tagPlaces(q) {
 
 // A location can be the whole question. Account actions, unsupported questions
 // and sensitive details have already been screened by the caller.
-export function locationOnly(q) {
+export function locationOnly(q, evidence) {
   const where = q
     .replace(/^(?:(?:hi+|hello|hey|what if|but|and) )+/, '')
     .replace(/ (?:pls|plz|thanks|thank you)$/, '')
@@ -290,6 +325,7 @@ export function locationOnly(q) {
     .replace(/^(?:(?:im|i m|i am|we are|were|living|staying|working) )?(in .+) atm$/, '$1')
     .replace(/^(?:just (?:got|moved)|(?:i|we|ive|weve) (?:just )?moved) to /, 'in ')
     .replace(/^(.+) here$/, 'in $1')
+    .replace(/^(?:just )?(?:landed|arrived) (?:in|at) /, 'in ')
     .replace(
       /^(?:im|i m|i am|we are|were|ill be|i will be|we will be) (?:currently |here |now |already |still )?(?:based |living |working |staying |located |going to be )?/,
       '',
@@ -323,7 +359,7 @@ export function locationOnly(q) {
     )
   )
     return 'away';
-  const place = tagPlaces(where);
+  const place = tagPlaces(where, evidence);
   if (
     /^in (?:another|a different|a foreign|(?:@home|a) neighbou?ring) country(?: @away)?$/.test(
       place,
@@ -334,6 +370,56 @@ export function locationOnly(q) {
   if (/^(?:in |near |at )?@home(?: @home)*$/.test(place)) return 'home';
   if (/^(?:in |near |at )?@either$/.test(place)) return 'either';
   if (/^@away(?: @away)*$/.test(place)) return 'role';
+}
+
+// Choose a label only after the caller has classified the request. When
+// several places are mentioned, require a clear traveler rather than
+// presenting the recipient, origin or an example as the user's location.
+export function matchedLocation(q, place, evidence) {
+  if (place) {
+    if (evidence.length !== 1) return;
+    return locationLabel(evidence[0]);
+  }
+  const mentions = [];
+  const words = tagPlaces(q, mentions).split(' ');
+  const own = mentions.filter(({ offset, side }) => {
+    if (side !== AWAY) return false;
+    const prefix = words.slice(0, offset).join(' ');
+    if (/^(?:in|near|at|visiting|from|going to|traveling to|travelling to)$/.test(prefix))
+      return true;
+    if (
+      /\b(?:im|i m|i am|we are|were|i|we|ill be|i will be|we will be|currently|while) (?:(?:now|here|currently|just|still|already|based|living|staying|working|located|landed|arrived|live|stay|work|stuck|going to be) )*(?:in|near|at|visiting|(?:flying|heading|moving|travell?ing|going|travel|fly|move|go) to)$/.test(
+        prefix,
+      )
+    )
+      return true;
+    // A person asking to use an app in a city is distinct from a person
+    // paying an account in that city. Only take direct operating contexts.
+    if (/\b(?:friend|recipient|payee|sister|brother|someone|they|he|she)\b/.test(prefix))
+      return false;
+    if (
+      /\b(?:use|open|access|log (?:in ?to|in)|sign (?:in ?to|in)) (?:my |the |a )?(?:jordanian )?(?:cliq|mobile banking|online banking|(?:(?:bank|banking|wallet) )?app) (?:while )?in$/.test(
+        prefix,
+      )
+    )
+      return true;
+    if (
+      /\b(?:cliq|(?:my |the )?(?:(?:bank|banking|wallet) )?app) (?:(?:wont|will not|doesnt|does not|still) )?(?:work|open|load) in$/.test(
+        prefix,
+      )
+    )
+      return true;
+    return (
+      /\b(?:use|access|open|log into|log in to|check|send|pay|transfer)\b.{0,45}\bfrom$/.test(
+        prefix,
+      ) &&
+      !/@away|\b(?:not|was|back|originally|returned|sister|friend|recipient|account|iban) from$/.test(
+        prefix,
+      ) &&
+      !/^(?:bank|account|iban)$/.test(words[offset + 1])
+    );
+  });
+  return own.length === 1 ? locationLabel(own[0]) : undefined;
 }
 
 // Clarifications are regular, complete follow-up questions. Only the static

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { cityGroups, countries } from '../docs/place-data.mjs';
+import { cityGroups, countries } from '../docs/city-index.mjs';
 import { normalize } from '../docs/text.mjs';
 import { bucket } from '../docs/prefix.mjs';
 
@@ -33,19 +33,19 @@ export function splitLocations(knowledge) {
   const mask = new Uint8Array(8192);
   const initial = [],
     rest = [];
-  for (const [code, names] of cityGroups) {
+  for (const [code, names, ...metadata] of cityGroups) {
     const here = [],
       later = [];
     for (const key of names.split('|')) {
-      const slot = bucket(key.split(' ', 1)[0]);
+      const slot = bucket(normalize(key).split(' ', 1)[0]);
       if (code === 'JO' || familiar.has(slot)) here.push(key);
       else {
         mask[slot >>> 3] |= 1 << (slot & 7);
         later.push(key);
       }
     }
-    if (here.length) initial.push([code, here.join('|')]);
-    if (later.length) rest.push(later.join('|'));
+    if (here.length) initial.push([code, here.join('|'), ...metadata]);
+    if (later.length) rest.push([code, later.join('|'), ...metadata]);
   }
   const source = [
     'export const countries=' + JSON.stringify(countries) + ';',

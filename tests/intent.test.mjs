@@ -184,10 +184,7 @@ test('A reader asking why the app cannot open sees the reported reason and a dat
   assert.match(out.answer, /data roaming/);
   assert.match(out.answer, /check the current requirements/i);
   assert.equal(
-    extractAnswer(
-      out.answer.replace('The bank cited the risk of AI-assisted cyberattacks. ', ''),
-      out,
-    ),
+    extractAnswer(out.answer.replace(/^[^.]+AI-assisted cyberattacks\. /, ''), out),
     null,
   );
 });
@@ -386,9 +383,13 @@ test('A short location update can stand alone without a service name', () => {
       q,
     );
     assert.equal(result.answer, result.sources[0].text, q);
-    assert.match(result.answer, /24 December 2026/);
-    assert.match(result.answer, /international data roaming/);
-    assert.match(result.answer, /check the current requirements/i);
+    assert.match(result.answer, /^Use a Jordanian mobile line with international data roaming/);
+    assert.match(result.answer, /call your bank or wallet provider/i);
+    assert.match(
+      result.answer,
+      /from 1 to 9 January 2027, banking and wallet apps require that connection/i,
+    );
+    assert.match(result.answer, /planned from 10 January 2027, once your provider completes/i);
   }
   const withoutNote = buildIndex(docs.filter((d) => d.id !== 'travel-access'));
   assert.equal(withoutNote('im in texas').status, 'scope');

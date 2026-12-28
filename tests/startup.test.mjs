@@ -30,6 +30,7 @@ test('Every published button answers immediately, even before search loads', asy
     for (const [, followup] of result.choices || []) assert(!(ask(followup) instanceof Promise));
     assert.deepEqual(result.sources, search(q).sources);
     assert.equal(result.answer, search(q).answer);
+    assert.equal(result.location, search(q).location, q);
   }
   assert.equal(ask('I’m in Safi.').status, 'clarify');
   assert.equal(ask('What if I don’t have roaming?').sources[0].id, 'travel-support');

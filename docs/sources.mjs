@@ -7,14 +7,15 @@ export const products = {
 };
 export const topics = { ...products, travel: 'Access abroad' };
 
-// The dated CBJ guidance is a reported interview. Only that specific article is
-// allowed alongside the existing JoPACC references.
+// Only the specific reports used to write the dated travel notes are allowed.
+const travelReports = new Set([
+  'https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/',
+  'https://www.petra.gov.jo/about/index.php/en/news/central-bank-announces-expanded-overseas-access-to-banking-financial-apps-starting-jan-10',
+]);
+export const references = (note) => [note, note.handbook, note.background].filter(Boolean);
+
 export function trustedSource(doc) {
-  if (doc.topic === 'travel')
-    return (
-      doc.url ===
-      'https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/'
-    );
+  if (doc.topic === 'travel') return travelReports.has(doc.url);
   try {
     const url = new URL(doc.url);
     return url.origin === 'https://www.jopacc.com' && !url.username && !url.password;

@@ -1,5 +1,5 @@
 import { canonicalText, normalize } from './text.mjs';
-import { tagPlaces, locationOnly, locationPrompt } from './places.mjs';
+import { tagPlaces, locationOnly, locationPrompt, matchedLocation } from './places.mjs';
 import {
   paymentLanguage,
   policyContext,
@@ -39,6 +39,7 @@ function intentText(text) {
   // Resolve contractions before normalization strips possessive endings.
   const expanded = text.replace(/\b(what|who|where|how|when|why)['’‘]s\b/gi, '$1 is');
   return paymentLanguage(normalize(expanded))
+    .replace(/\bw o (?=(?:data )?roaming\b)/g, 'without ')
     .replace(/\bjordan (?=(?:mobile |phone )?(?:line|e?sim|number)\b)/g, 'jordanian ')
     .replace(/\b(?:out of|outside) jo\b/g, 'outside jordan')
     .replace(/\b(?:saudi|emirati|american|british|local) (?:mobile )?network\b/g, 'foreign network')
@@ -196,11 +197,17 @@ function travelIntent(q) {
   if (!cliq && !banking && !authority && !noLine) {
     // On a payments guide "I'm in Paris. Can I log in?" is a useful access
     // question. Keep this narrow so unrelated apps and tasks stay out of scope.
+    if (!remote) return;
+    const appProblem =
+      /^my app (?:(?:wont|will not|doesnt|does not) (?:open|work|load)|(?:isnt|is not|not) (?:opening|working|loading))$/;
+    const afterPlace = s.match(/(?:^| )(?:@away|abroad|overseas) (?:and )?(.+)$/)?.[1];
     if (
-      remote &&
-      /(?:^| )(?:@away|abroad|overseas) (?:and )?(?:(?:how )?can (?:i|we) (?:still )?(?:log ?in|sign ?in|get into my app|access my (?:account|app)|log into my (?:account|app))|will my app work|is my app blocked|i (?:cant|cannot) (?:log ?in|sign ?in))$/.test(
-        s,
-      )
+      appProblem.test(s.replace(/ in @away$/, '')) ||
+      (afterPlace &&
+        (appProblem.test(afterPlace) ||
+          /^(?:(?:how )?can (?:i|we) (?:still )?(?:log ?in|sign ?in|get into my app|(?:open|access|log into) my (?:account|app))|will my app work|is my app blocked|i (?:cant|cannot) (?:log ?in|sign ?in))$/.test(
+            afterPlace,
+          )))
     )
       return 'travel-access';
     return;
@@ -811,14 +818,19 @@ export function buildIndex(docs) {
       /^(.+) ((?:what is|whats) (?:an? |the )?(?:iban|cliq|jomopay|mobile wallet|efawateercom))$/,
     );
     if (definition && locationOnly(definition[1])) return ask(definition[2]);
-    const place = locationOnly(clean);
+    const evidence = [];
+    const place = locationOnly(clean, evidence);
+    const withPlace = (result) => {
+      const location = matchedLocation(clean, place, evidence);
+      return location ? { ...result, location } : result;
+    };
     const prompt = locationPrompt(clean, place);
-    if (prompt) return { ...refuse('clarify'), ...prompt };
+    if (prompt) return withPlace({ ...refuse('clarify'), ...prompt });
     const travel = place === 'away' ? 'travel-access' : travelIntent(intent);
     if (travel) {
       const chosen = [byId.get(travel)];
       if (/\bcliq\b/.test(intent)) chosen.push(byId.get('cliq-currency'));
-      return chosen.every(Boolean) ? response(chosen) : refuse();
+      return chosen.every(Boolean) ? withPlace(response(chosen)) : refuse();
     }
     const example = examples.get(clean);
     if (example) return response([example], [{ id: example.id, score: 1 }]);

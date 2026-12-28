@@ -30,14 +30,17 @@ assert(card.includes(hash), 'The model documentation must describe the deployed 
 assert(card.includes(model.byteLength.toLocaleString('en-US') + ' bytes'));
 const engine = await init(model);
 const ask = createSearch(JSON.parse(await text('knowledge.json')));
-for (const [q, key] of [
+for (const [q, key, place] of [
   ['I’m in Bandung', 'travel-access'],
   ['Still waiting for the cliq transaction to arrive', 'cliq-missing'],
-  ['im in texas', 'travel-access'],
+  ['im in texas', 'travel-access', 'Texas, United States'],
+  ['im in lubbock', 'travel-access', 'Lubbock, Texas, United States'],
+  ['I’m in São Paulo, Brazil.', 'travel-access', 'São Paulo, Brazil'],
   ['How long is an IBAN in Jordan?', 'iban-format'],
 ]) {
   const result = await ask(q);
   assert.equal(result.sources[0].id, key, q);
+  if (place) assert.equal(result.location, place, q);
   const prediction = engine.generate(modelRequest(q, result));
   const offset = focusRange(result.sources[0], prediction, 0, q);
   if (key === 'iban-format')

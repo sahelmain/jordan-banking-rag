@@ -1,3 +1,4 @@
+import { references } from '../docs/sources.mjs';
 import { buildIndex, topics, trustedSource } from '../docs/retrieval.mjs';
 import {
   makeQuestions,
@@ -35,10 +36,12 @@ export function publishedExamples(notes) {
       result.status !== 'answer' ||
       result.omitQuestion ||
       !result.sources.length ||
-      !result.sources.every(trustedSource)
+      !result.sources.flatMap(references).every(trustedSource)
     )
       throw Error('Invalid published question: ' + question);
-    examples.push([question, result.sources.map((note) => note.id)]);
+    const entry = [question, result.sources.map((note) => note.id)];
+    if (result.location) entry.push(result.location);
+    examples.push(entry);
   }
   return examples;
 }

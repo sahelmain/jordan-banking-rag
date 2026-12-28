@@ -27,11 +27,12 @@ Typing a few words such as **waiting**, **lost phone** or **electricity** brings
 
 Type a location or try one of these examples.
 
+- [“I’m in Lubbock.”](https://sahelmain.github.io/jordan-banking-rag/#lubbock-example) shows **Lubbock, Texas, United States** above the steps for opening a banking app abroad.
 - [“I’m in São Paulo, Brazil.”](https://sahelmain.github.io/jordan-banking-rag/#city-example) opens the dated guidance on app access abroad. Three follow-ups are visible immediately. Expand **More about app access and payments** for six more.
 - [“I’m in Japan. Can I use CliQ to pay someone in Amman?”](https://sahelmain.github.io/jordan-banking-rag/#country-example) shows separate sources for opening the app and where the money can go.
 - [“I’m in Safi.”](https://sahelmain.github.io/jordan-banking-rag/#which-place) asks whether you mean a place in Jordan. Add a country, as in “Safi, Morocco”, to skip that question.
 
-Each button asks a complete question. The guide uses only the location you type for the current question. It never requests GPS permission or sends the name to a geocoding service.
+Each button asks a complete question. The guide matches names on your device. It never requests GPS permission or sends a place to a geocoding service. Related travel buttons keep the place visible. Typing a new question clears it.
 
 The first visit fetches about 615 KB of model data from this site. The browser can save the verified model for later visits. Free-text search loads in parallel and can answer while the model starts. If the device blocks the model, the full answers and source links still work. Select **On-device AI** for details.
 
@@ -115,7 +116,7 @@ The [question picker tests](tests/questions.test.mjs) check all 47 choices, the 
 
 The [payment scenarios](tests/payment-scenarios.json) add 150 questions to `npm test`. They cover travelers, overseas recipients, missing SIM cards, basic phones, personal balances and transaction requests. The [tests](tests/intent.test.mjs) check the source IDs in order or the expected refusal. Two local-trip controls only check that the guide avoids foreign-access advice. These questions helped tune the rules. They never enter the search index.
 
-The [location tests](tests/places.test.mjs) cover all country names, listed capitals, alternative spellings, local trips, overseas recipients and the choices shown for ambiguous names. Run [the extended evaluation](eval/places.mjs) with `npm run eval:places` to exercise every stored locality spelling paired with its country. On the December 2026 snapshot, 177,042 of 177,042 checks passed. The test uses templated questions and the same place list as the guide. It checks which sources or prompts appear. It cannot establish accuracy on unfamiliar wording, verify the underlying geography or tell you whether your bank will let you sign in.
+The [location tests](tests/places.test.mjs) cover all country names, listed capitals, alternative spellings, local trips, overseas recipients and the choices shown for ambiguous names. Run [the extended evaluation](eval/places.mjs) with `npm run eval:places` to exercise every stored locality spelling paired with its country. On the December 2026 snapshot, 177,042 of 177,042 checks passed. The test uses templated questions and the same place list as the guide. It checks which sources or prompts appear, whether the label contains the expected city and country, and whether a payment destination stays out of the traveler label. The [location examples](tests/location-labels.test.mjs) also cover state abbreviations and names shared by several places. It cannot establish accuracy on unfamiliar wording, verify the underlying geography or tell you whether your bank will let you sign in.
 
 ### On-device model
 
@@ -131,10 +132,13 @@ The [offline index](docs/place-data.mjs) adapts the [GeoNames export](https://do
 
 The [matcher](docs/places.mjs) looks for the longest name in an English question and distinguishes Jordan from places abroad. It also supports common abbreviations, US states, selected local scripts and country labels from the browser’s language data. A city name alone can refer to the user or to a payment destination. When a place shares its name with a country, the country generally takes precedence. An explicit country qualifier helps resolve ambiguity. Some small places, aliases and misspellings will be missed.
 
+The [display names](docs/place-labels.mjs) preserve spellings and US state information from the same GeoNames snapshot. The guide shows a shared name like Paris without a country unless a qualifier such as France or Texas resolves it. A payment destination does not identify the traveler.
+
 To refresh the index, download `countryInfo.txt`, `cities15000.zip`, `JO.zip` and `alternateNamesV2.zip` from the export above. Extract the text files into one directory, then run the following from the repository root.
 
 ```sh
 node scripts/compile-places.mjs /path/to/extracted-files
+node scripts/compile-labels.mjs /path/to/extracted-files
 npm test
 npm run eval:places
 npm run build
@@ -144,7 +148,7 @@ The generated header records input hashes. New exports can change coverage or in
 
 ## Sources and scope
 
-The travel notes reflect the Central Bank of Jordan’s **24 December 2026** explanation of restrictions on app access over foreign networks, as [reported by Roya News](https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/). The explanation described a roaming option for Jordanians abroad and gave no fixed end date. This is a dated summary. Confirm current requirements with your bank or wallet provider.
+The Central Bank of Jordan explained the reason for the restrictions and how to get help on [24 December 2026, as reported by Roya News](https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/). Its [27 December update, reported by Petra](https://www.petra.gov.jo/about/index.php/en/news/central-bank-announces-expanded-overseas-access-to-banking-financial-apps-starting-jan-10), specifies the roaming requirement for 1–9 January 2027 and plans wider network access from 10 January, subject to providers completing security upgrades. The guide cannot verify whether a particular provider has completed those steps. Confirm current requirements with your bank or wallet provider.
 
 For missing payments, see [the CliQ handbook, page 23](https://www.jopacc.com/sites/default/files/2023-11/cliq_user_handbook.pdf#page=23) or [the JoMoPay handbook, page 29](https://www.jopacc.com/sites/default/files/2023-11/jomopay_user_handbook.pdf#page=29). Some JoPACC web pages may ask for browser verification.
 

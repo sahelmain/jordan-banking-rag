@@ -2,7 +2,7 @@
 // This detects routing regressions. It cannot verify the underlying geography.
 import { readFileSync } from 'node:fs';
 import { countries, cityGroups } from '../docs/place-data.mjs';
-import { buildIndex } from '../docs/retrieval.mjs';
+import { buildIndex, normalize } from '../docs/retrieval.mjs';
 
 const docs = JSON.parse(readFileSync(new URL('../docs/knowledge.json', import.meta.url)));
 const ask = buildIndex(docs);
@@ -10,20 +10,36 @@ const labels = new Map(countries.map(([code, name]) => [code, name]));
 let checks = 0;
 let failures = 0;
 let entries = 0;
-function check(question, expected) {
+// Compare the words independently of accents, state insertions and
+// abbreviation spacing (for example, "D.C." and "DC").
+const compact = (value) => normalize(value).replaceAll(' ', '');
+function check(question, expected, location) {
   checks++;
   const result = ask(question);
   const ids = result.sources.map((note) => note.id);
   const actual = ids.join('+') || result.title || result.status;
-  if (actual === expected && result.sources.every((note) => result.answer.includes(note.text)))
+  const label = compact(result.location || '');
+  const correctLabel = location
+    ? label.includes(compact(location.name)) && label.endsWith(compact(location.country))
+    : !label;
+  if (
+    actual === expected &&
+    correctLabel &&
+    result.sources.every((note) => result.answer.includes(note.text))
+  )
     return;
-  if (++failures <= 15) console.error({ question, expected, actual });
+  if (++failures <= 15) console.error({ question, expected, actual, location: result.location });
 }
-function probe(place, domestic) {
-  check('I’m in ' + place + '.', domestic ? 'Payments in Jordan' : 'travel-access');
+function probe(name, code, countryOnly = false) {
+  const domestic = code === 'JO';
+  const country = labels.get(code);
+  const place = countryOnly ? name : name + ', ' + country;
+  const label = { name, country };
+  check('I’m in ' + place + '.', domestic ? 'Payments in Jordan' : 'travel-access', label);
   check(
     'I’m in ' + place + '. Can I use CliQ to pay someone in Amman?',
     domestic ? 'cliq-send' : 'travel-access+cliq-currency',
+    domestic ? undefined : label,
   );
   check(
     'Can I send money to a bank in ' + place + ' with CliQ?',
@@ -32,13 +48,13 @@ function probe(place, domestic) {
 }
 
 for (const [code, name, capital] of countries) {
-  probe(name, code === 'JO');
-  if (capital) probe(capital + ', ' + name, code === 'JO');
+  probe(name, code, true);
+  if (capital) probe(capital, code);
 }
 for (const [code, group] of cityGroups) {
   for (const name of group.split('|')) {
     entries++;
-    probe(name + ', ' + labels.get(code), code === 'JO');
+    probe(name, code);
   }
 }
 console.log(

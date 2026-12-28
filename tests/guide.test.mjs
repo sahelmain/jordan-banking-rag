@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { buildIndex, normalize, topics, trustedSource } from '../docs/retrieval.mjs';
+import { references } from '../docs/sources.mjs';
 import { promptFor, extractAnswer, supported } from '../docs/grounding.mjs';
 
 const docs = JSON.parse(readFileSync(new URL('../docs/knowledge.json', import.meta.url)));
@@ -16,9 +17,20 @@ test('Every note has a stable ID, English text and the right source for its topi
     assert.doesNotMatch(JSON.stringify(d), /\p{Script=Arabic}/u);
     const u = new URL(d.url);
     if (d.topic === 'travel') {
-      assert.match(d.source, /^Roya News .*24 Dec 2026/);
-      assert.match(d.text, /24 December 2026/);
-      assert.equal(u.origin, 'https://en.royanews.com');
+      assert(references(d).every(trustedSource));
+      const report = d.id === 'travel-support' ? d : d.background;
+      assert.match(report.source, /^Roya News .*24 Dec 2026/);
+      assert.equal(new URL(report.url).origin, 'https://en.royanews.com');
+      if (d.id === 'travel-support') {
+        assert.match(d.text, /24 December 2026/);
+        assert.match(d.text, /24-hour support/);
+      } else {
+        assert.match(d.source, /^Petra .*27 Dec 2026/);
+        assert.equal(u.origin, 'https://www.petra.gov.jo');
+        assert.match(d.text, /1 to 9 January 2027/);
+        assert.match(d.text, /planned from 10 January 2027, once .*security upgrades/);
+        assert.doesNotMatch(d.text, /no fixed end date/i);
+      }
     } else {
       assert(d.source.startsWith('JoPACC'));
       assert.equal(u.origin, 'https://www.jopacc.com');
@@ -32,10 +44,15 @@ test('Every note has a stable ID, English text and the right source for its topi
     }
   }
 });
-test('Travel reporting is limited to the cited article and cannot replace a JoPACC link', () => {
+test('Travel reporting is limited to the two cited reports and cannot replace a JoPACC link', () => {
   const note = docs.find((d) => d.id === 'travel-access');
-  assert(!trustedSource({ ...note, topic: 'cliq' }));
+  for (const ref of references(note)) {
+    assert(!trustedSource({ ...ref, topic: 'cliq' }));
+    assert(!trustedSource({ ...ref, url: ref.url + '?other' }));
+    assert(!trustedSource({ ...ref, url: ref.url.replace('://', '://user@') }));
+  }
   for (const url of [
+    'https://www.petra.gov.jo/unrelated/',
     'https://en.royanews.com/unrelated/',
     'https://www.jopacc.com.attacker.invalid/',
     'https://user@www.jopacc.com/',
@@ -95,8 +112,11 @@ test('Access guidance never becomes a login service, workaround or transaction',
   const access = ask('Can I use CliQ abroad?');
   assert.match(access.answer, /Jordanian mobile line with international data roaming/);
   assert.equal(extractAnswer(access.answer, access), access.answer);
-  assert.equal(extractAnswer(access.answer.replace(/^.*?networks\. /, ''), access), null);
-  assert.equal(extractAnswer(access.answer.replace('could still', 'can always'), access), null);
+  assert.equal(
+    extractAnswer(access.answer.replace(/From 1 to 9 January 2027, [^.]+\. /, ''), access),
+    null,
+  );
+  assert.equal(extractAnswer(access.answer.replace('is planned', 'is guaranteed'), access), null);
 });
 test('Both uppercase and punctuation variants of transfer questions resolve', () => {
   for (const [q, id] of [
