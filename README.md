@@ -1,20 +1,14 @@
 # Jordan Pay Guide
 
-## Airmail design preview
-
-This edition uses original drawings of a Petra stamp, an Amman postmark and a folded paper plane. Newsreader and DM Sans are bundled locally. On a phone the stamp sits beside the headline. Selecting a question puts the answer and source links directly below the search field.
-
-To see this edition, open the project folder, run `npm ci --ignore-scripts` and `npm run build:preview`, then open `dist/Jordan-Pay-Guide.html` in a browser. The file includes the notes, place names, fonts, artwork and model. It runs locally without a server. External source links need a connection. The normal site build uses a separate worker and supports updates on future visits.
-
-The public links below point to the deployed site, which may differ from this preview.
-
 [Open the live assistant](https://sahelmain.github.io/jordan-banking-rag/) · [Inspect the source notes](docs/knowledge.json) · [Run the evaluation](eval/run.mjs)
 
 Jordan Pay Guide answers questions in English about payments in Jordan. Choose a question, describe a problem in your own words or [browse all 47 questions](https://sahelmain.github.io/jordan-banking-rag/#all-questions). Each answer links to its source.
 
 **Ask as soon as the page opens.** The page includes the question picker, the source notes and the answers to all 47 preset questions, plus the travel and CliQ follow-ups. A [compact T5 model](model/README.md) starts automatically in the browser. There is no setup, account or API key. Questions stay in the tab.
 
-![Jordan Pay Guide with six quick questions below the search box](assets/preview.png)
+[![Jordan Pay Guide with a Petra stamp, a paper plane and six common questions](assets/preview.png)](https://sahelmain.github.io/jordan-banking-rag/)
+
+The Airmail design features an original Petra stamp, an Amman postmark and a folded paper plane. Filter common questions by topic or select **Browse all 47** to search the full list. Selecting a question opens the answer and sources beneath the search field.
 
 ## Try it
 
@@ -57,9 +51,11 @@ The [update notice](docs/return-visits.mjs) warns when offline or unable to chec
 
 ## Run locally
 
-In the project folder, use Node.js 20 or newer, npm and Python 3 for the local static file server.
+Use Node.js 20 or newer, npm and Python 3 for the local static file server.
 
 ```sh
+git clone https://github.com/sahelmain/jordan-banking-rag.git
+cd jordan-banking-rag
 npm ci --ignore-scripts
 npm start
 ```
@@ -79,6 +75,10 @@ npm run test:site
 ```
 
 Use only fictional examples in the CLI. Shells may retain typed commands.
+
+### Build a single-file copy
+
+After installing dependencies, run `npm run build:preview` and open `dist/Jordan-Pay-Guide.html` in a browser. The file includes the notes, place names, fonts, artwork and model. It can answer questions offline. Opening external sources requires an internet connection. To refresh this copy, rebuild it with the latest source files.
 
 ## Evaluation and limits
 
