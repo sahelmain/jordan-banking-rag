@@ -13,7 +13,7 @@ const hours =
   /\b(?:weekends?|holidays?|sundays?|fridays?|saturdays?|tonight|morning|midnight|overnight|night|day off|day and night|(?:around|round) the clock|what days|after (?:work|office hours|business hours|hours)|(?:cut ?off|closing|working|opening) (?:times?|hours?)|always on|24 (?:7|hours)|\d{1,2} ?[ap]m|(?:at|after|past) \d{1,2}|how late|(?:bank|branch) (?:is )?(?:closed?|closes|shut)|shuts? down|when (?:is|are|can|does)|what time)\b/;
 const atm = /\b(?:atms?|(?:cash )?machines?|card ?(?:less|free))\b/;
 const cashOut =
-  /\b(?:withdraw\w*|cash ?out|take (?:money|cash|it) out|get (?:physical |actual )?(?:cash|money)(?: back)? (?:out|from)|collect cash|give me .*cash|(?:out|back out) (?:as cash|of)|into cash)\b/;
+  /\b(?:withdraw\w*|cash(?:ing|ed)? ?out|take (?:money|cash|it) out|get (?:physical |actual )?(?:cash|money)(?: back)? (?:out|from)|collect cash|give me .*cash|(?:out|back out) (?:as cash|of)|into cash)\b/;
 const peer =
   /\b(?:pay(?:ing)?|paid|send(?:ing)?|sent|make|making|move|transfer(?:ring)?|cliq (?:me|her|him|someone|somebody|my|your|a friend|people|them))\b/;
 
@@ -177,6 +177,10 @@ export function policyContext(q) {
   // A biller category is not the price to use the service. Remove only
   // the phrase itself so "fees for paying tuition" remains out of scope.
   return q
+    .replace(
+      /\bin charge of (?=(?:a |the )?(?:cliq |wallet )?(?:refund|return)\b)/g,
+      'responsible for ',
+    )
     .replace(/\bsalary (?=payments?\b)/g, 'payroll ')
     .replace(/\b(government|school|college|university|tuition|education) fees?\b/g, '$1 bills')
     .replace(/\b(?:card free)\b(?= .*wallet)/g, 'cardless')
@@ -233,7 +237,7 @@ export function personalLookup(q) {
 
 // Decide whose mistake it was before looking at return-related words.
 const inError =
-  /\b(?:mistak\w*|accident\w*|(?:by|in) error|wrong|incorrect|unintended|misdirect\w*|mixed up|messed up|typo|(?:paid|sent (?:it )?to) (?:someone else|a stranger)|similar name .*instead)\b/;
+  /\b(?:mistak\w*|accident\w*|(?:by|in) error|wrong|incorrect|unintended|misdirect\w*|mixed up|messed up|typo|(?:contact|recipient|person) (?:above|below|next to) (?:the )?(?:one|person|name|contact) (?:i |we )?(?:meant|wanted|intended)|(?:paid|sent (?:it )?to) (?:someone else|a stranger)|similar name .*instead)\b/;
 const incoming =
   /\b(?:(?:i|ive|we) (?:just |accidentally |been )?(?:received|got|was sent)|^(?:just |accidentally )?(?:got|received) (?:an? |the |some |extra )?(?:(?:cliq|wallet) )?(?:cliq|funds|money|payment|transfer|cash)\b|sent to me|(?:sent|paid|sends?|cliq) me|came to me|not mine|overpaid me)\b/;
 const giveBack =
@@ -255,7 +259,7 @@ export function incident(q) {
   if (!w && !c) return;
   if (
     w &&
-    /\b(?:lost|stolen|took|taken|takes|stole|left|missing|gone|disappeared|cant find|cannot find)\b/.test(
+    /\b(?:lost|stolen|took|taken|takes|stole|left|missing|gone|disappear(?:s|ed)?|cant find|cannot find)\b/.test(
       q,
     ) &&
     /\b(?:phone|cell|handset|device|mobile(?! wallet))\b/.test(q) &&
@@ -278,9 +282,10 @@ export function incident(q) {
   )
     return 'cliq-unregistered';
   if (
-    request.test(q) &&
+    (request.test(q) ||
+      /\bask(?:ing)? (?:someone|somebody|a friend|them|him|her) to pay\b/.test(q)) &&
     !/\b(?:hasnt|havent|never|not|didnt) (?:arriv\w*|receiv\w*|come|get|reach\w*)\b/.test(q) &&
-    !/\b(?:cancel|close|closed|deactivate|registration|freeze|wrong|refund|return|missing|bank support|assistance)\b/.test(
+    !/\b(?:cancel|clos\w*|deactivate|registration|freeze|wrong|refund|return|missing|bank support|assistance|paperwork|application|enroll\w*|online wallet request)\b/.test(
       q,
     ) &&
     !bill.test(q)
@@ -293,7 +298,9 @@ export function incident(q) {
     ) ||
       (/\b(?:bought|new|just got|from my carrier)\b/.test(q) &&
         /\b(?:sim|number|line)\b/.test(q) &&
-        /\b(?:already|in use|existing|another person|someone else|registered|linked to)\b/.test(q)))
+        /\b(?:already|in use|existing|another person|someone else|stranger|registered|linked to|connected to)\b/.test(
+          q,
+        )))
   )
     return 'wallet-reassigned-number';
   const fromWallet = w && (!c || /\bfrom (?:a |my |the )?(?:mobile )?wallet\b/.test(q));
@@ -352,7 +359,7 @@ const enrollment =
 const alias =
   /\b(?:alias(?:es)?|nickname|handle|user ?name|cliq (?:id|name)|name (?:is )?(?:taken|already)|(?:choose|pick) (?:a |my )?name|name do i (?:choose|pick))\b/;
 const many =
-  /\b(?:both|multiple|several|another|two|three|[23]|second|more than (?:one|1)|different|additional|shared|same)\b/;
+  /\b(?:both|multiple|several|a couple of|another|two|three|[23]|second|more than (?:one|1)|different|additional|shared|same)\b/;
 const viewName =
   /\b(?:display\w*|show\w*|see|name|who (?:owns|im paying|i am paying|the money)|belong\w*|consent|permission|agree|pop\w* up|beneficiary)\b/;
 const recipient =
@@ -368,7 +375,7 @@ function ibanQuestion(q) {
   )
     return 'iban-status';
   if (
-    /\b(?:country code|breakdown|starts?|begin\w*|prefix|format|digits?|check digits?|length|branch|chars?|characters?|letters?|look like|whats inside|what comes|what goes|bank (?:name|code|identifier)|which part|same size|how (?:many|long)|after jo|long is|jo count)\b/.test(
+    /\b(?:country code|breakdown|(?:first|last|middle|final) (?:section|part|segment|block)|starts?|begin\w*|prefix|format|digits?|check digits?|length|branch|chars?|characters?|letters?|look like|whats inside|what comes|what goes|bank (?:name|code|identifier)|which part|same size|how (?:many|long)|after jo|long is|jo count)\b/.test(
       q,
     )
   )
@@ -384,13 +391,21 @@ function ibanQuestion(q) {
 
 function billQuestion(q) {
   if (
+    utilities.test(q) &&
+    /\b(?:how|where|steps?|process)\b/.test(q) &&
+    /\b(?:bank(?:ing)?|wallet) app\b/.test(q) &&
+    /\bpayments?\b/.test(q) &&
+    !/\b(?:amount|due|check|cash|without|inquir\w*)\b/.test(q)
+  )
+    return 'bills-app';
+  if (
     /^(?:what (?:exactly )?(?:is |are )?|whats |explain )(?:that |this |the )?efawateercom(?: (?:thing|service|button|option|section|icon))?(?: (?:on|in) (?:my|the) (?:wallet|bank|banking)(?: app)?)?$/.test(
       q,
     )
   )
     return 'bills-availability';
   if (
-    /\b(?:inquir\w*|enquir\w*|amount|whats due|outstanding|how much|what i owe|what is due|unpaid|value|bills? (?:due|comes to)|total for|without paying|(?:check|view|look at) (?:a |my |the )?bill|before (?:i )?(?:pay\w*|confirm))\b/.test(
+    /\b(?:inquir\w*|enquir\w*|amount|whats due|outstanding|how much|what i owe|what is due|unpaid|value|bills? (?:due|comes to)|bill (?:i |we )?(?:just |already )?(?:looked up|checked|viewed)|total for|without paying|(?:check|view|look at) (?:a |my |the )?bill|before (?:i )?(?:pay\w*|confirm))\b/.test(
       q,
     ) &&
     !/\b(?:deduct\w*|debit\w*|takes? the amount|charge my|right away|immediately deduct)\b/.test(q)
@@ -433,6 +448,23 @@ function billQuestion(q) {
 }
 
 function walletQuestion(q) {
+  if (
+    /\b(?:look up|check|view|see) (?:the )?(?:amount|how much) (?:i |we )?owe\b/.test(q) &&
+    !/\b(?:credit|loan|card|debt)\b/.test(q)
+  )
+    return 'bills-inquiry';
+  if (
+    /\b(?:what (?:would|can|could|do) (?:i|we|people|you) (?:actually )?use (?:an? |the |my )?(?:mobile )?wallet for|where (?:does|do) jomopay fit|role of jomopay)\b/.test(
+      q,
+    )
+  )
+    return 'wallet-overview';
+  if (
+    /\bonline wallet request\b/.test(q) &&
+    /\b(?:apply|finish|complete|submit|sign up|open)\b/.test(q) &&
+    !/\b(?:money|transfer|payment|pay|send)\b/.test(q)
+  )
+    return 'wallet-registration';
   const bank = /\b(?:banks?|banking|iban|cliq)\b/.test(q);
   const other =
     /\b(?:others?|another|different|same|two|both|between|wallet to|their|friend)\b/.test(q);
@@ -481,7 +513,7 @@ function walletQuestion(q) {
   if (
     !peer.test(q) &&
     !/\b(?:transfers?|payments?|sending|from wallet to)\b/.test(q) &&
-    (/\b(?:how many|default|number of (?:mobile )?wallets|different numbers?|same (?:phone|number|sim)|per person|second one|also have|more than|wallets each|another (?:mobile )?wallet|wallet on each)\b/.test(
+    (/\b(?:how many|(?:the )?most (?:mobile )?wallets|default|number of (?:mobile )?wallets|different numbers?|same (?:phone|number|sim)|per person|second one|also have|more than|wallets each|another (?:mobile )?wallet|wallet on each)\b/.test(
       q,
     ) ||
       (many.test(q) &&
@@ -492,7 +524,7 @@ function walletQuestion(q) {
   )
     return 'wallet-count';
   if (
-    /\b(?:requirements?|papers?|passport|identification|identity|documents?|national id|bring|have ready|upload|proof|working (?:phone|mobile)|need internet)\b/.test(
+    /\b(?:requirements?|papers?|paperwork|passport|identification|identity|documents?|national id|bring|have ready|upload|proof|working (?:phone|mobile)|need internet)\b/.test(
       q,
     ) ||
     (/\bid\b/.test(q) && !peer.test(q))
@@ -544,6 +576,16 @@ function walletQuestion(q) {
 }
 
 function cliqQuestion(q) {
+  if (
+    /\b(?:downloads?|downloaded|install\w*)\b/.test(q) &&
+    /\b(?:separate\w*|own app|standalone)\b/.test(q)
+  )
+    return 'cliq-overview';
+  if (
+    /\b(?:check|review|double check)\b.*\b(?:before|prior to)\b.*\bconfirm\w*\b/.test(q) &&
+    !/\b(?:name|recipient|payee|person|delivered|received|arrived)\b/.test(q)
+  )
+    return 'cliq-send';
   if (
     /^(?:please )?(?:explain cliq|is cliq (?:really )?immediate|(?:who|which (?:bank )?accounts?) can use cliq|can (?:anyone|everybody|everyone) use cliq)$/.test(
       q,
@@ -661,7 +703,7 @@ export function everydayQuestion(q) {
   if (/\b(?:compare|vs|versus|difference between|differentiate|different from)\b/.test(q)) return;
   if (
     (bill.test(q) && !/\bdinar bills\b/.test(q)) ||
-    (utilities.test(q) && /\b(?:pay|paid|bills?|fees?|total)\b/.test(q))
+    (utilities.test(q) && /\b(?:pay|paid|payments?|bills?|fees?|total)\b/.test(q))
   )
     return billQuestion(q);
   if (

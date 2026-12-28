@@ -1,6 +1,7 @@
 // Only the distinction between Jordan and elsewhere changes the guidance.
 // No coordinates, remote geocoder, location permission or question history.
-import { cityGroups, countries } from './place-data.mjs';
+import { cityGroups, countries, deferred } from './city-index.mjs';
+import { bucket } from './prefix.mjs';
 import { normalize } from './text.mjs';
 
 const HOME = 1;
@@ -163,8 +164,48 @@ const stateCodes = new Set(
   ),
 );
 const label = ['', '@home', '@away', '@either'];
+// Fetch the same public asset on every visit, independently of user input.
+// If a question might contain a name in it, complete the lookup before
+// displaying anything. A failed city download must not block other questions.
+let missing = deferred?.mask;
+const pending = new Error('Place index pending');
+const citiesReady = deferred
+  ?.load()
+  .then(({ default: groups }) => {
+    for (const keys of groups)
+      for (const name of keys.split('|')) if (!regions.has(name)) add(name, AWAY);
+    missing = null;
+    return true;
+  })
+  .catch(() => false);
+
+export function withLocations(ask, question) {
+  try {
+    return ask(question);
+  } catch (error) {
+    if (error !== pending) throw error;
+    return citiesReady.then((ok) =>
+      ok
+        ? ask(question)
+        : {
+            status: 'clarify',
+            title: 'Which country do you mean?',
+            answer: 'The full city list could not load. Try the country name instead.',
+            choices: [
+              ['I’m outside Jordan', 'I’m outside Jordan.'],
+              ['I’m in Jordan', 'I’m in Jordan.'],
+            ],
+            sources: [],
+          },
+    );
+  }
+}
 function at(words, i) {
   const first = words[i];
+  if (missing && first) {
+    const slot = bucket(first);
+    if (missing.charCodeAt(slot >>> 3) & (1 << (slot & 7))) throw pending;
+  }
   const max = Math.min(widths.get(first) || 0, words.length - i);
   for (let n = max; n > 0; n--) {
     const key = n === 1 ? first : words.slice(i, i + n).join(' ');

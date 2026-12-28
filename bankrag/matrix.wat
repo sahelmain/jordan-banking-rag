@@ -1,0 +1,40 @@
+;; One operation for T5's dense layers. The model's widths are multiples
+;; of 16. Rows of x are projected onto rows of the (out, in) weight matrix.
+(module
+  (import "env" "memory" (memory 1))
+  (func (export "project") (param $x i32) (param $weights i32) (param $out i32)
+          (param $rows i32) (param $cols i32) (param $width i32)
+    (local $w i32) (local $n i32) (local $a i32) (local $b i32)
+    (local $end i32) (local $dst i32)
+    (local $s0 v128) (local $s1 v128) (local $s2 v128) (local $s3 v128)
+    (local.set $width (i32.shl (local.get $width) (i32.const 2)))
+    (local.set $w (local.get $weights))
+    (local.set $cols (i32.shl (local.get $cols) (i32.const 2)))
+    (local.set $end (i32.add (local.get $out) (local.get $cols)))
+    (loop $col
+      (local.set $dst (local.get $out))
+      (local.set $a (local.get $x))
+      (local.set $n (local.get $rows))
+      (loop $row
+        (local.set $s0 (v128.const i32x4 0 0 0 0))
+        (local.set $s1 (local.get $s0))
+        (local.set $s2 (local.get $s0))
+        (local.set $s3 (local.get $s0))
+        (local.set $b (local.get $w))
+        (loop $dot
+          (local.set $s0 (f32x4.add (local.get $s0) (f32x4.mul (v128.load (local.get $a)) (v128.load (local.get $b)))))
+          (local.set $s1 (f32x4.add (local.get $s1) (f32x4.mul (v128.load offset=16 (local.get $a)) (v128.load offset=16 (local.get $b)))))
+          (local.set $s2 (f32x4.add (local.get $s2) (f32x4.mul (v128.load offset=32 (local.get $a)) (v128.load offset=32 (local.get $b)))))
+          (local.set $s3 (f32x4.add (local.get $s3) (f32x4.mul (v128.load offset=48 (local.get $a)) (v128.load offset=48 (local.get $b)))))
+          (local.set $a (i32.add (local.get $a) (i32.const 64)))
+          (local.set $b (i32.add (local.get $b) (i32.const 64)))
+          (br_if $dot (i32.lt_u (i32.sub (local.get $b) (local.get $w)) (local.get $width))))
+        (local.set $s0 (f32x4.add (f32x4.add (local.get $s0) (local.get $s1)) (f32x4.add (local.get $s2) (local.get $s3))))
+        (f32.store (local.get $dst) (f32.add
+          (f32.add (f32x4.extract_lane 0 (local.get $s0)) (f32x4.extract_lane 1 (local.get $s0)))
+          (f32.add (f32x4.extract_lane 2 (local.get $s0)) (f32x4.extract_lane 3 (local.get $s0)))))
+        (local.set $dst (i32.add (local.get $dst) (local.get $cols)))
+        (br_if $row (local.tee $n (i32.sub (local.get $n) (i32.const 1)))))
+      (local.set $w (i32.add (local.get $w) (local.get $width)))
+      (local.set $out (i32.add (local.get $out) (i32.const 4)))
+      (br_if $col (i32.lt_u (local.get $out) (local.get $end))))))

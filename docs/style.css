@@ -367,8 +367,8 @@ small svg {
   border-radius: 4px;
 }
 #mode[data-active] {
-  background: #fff0bd;
-  color: #664809;
+  background: #e0f4ec;
+  color: #17644e;
 }
 #status {
   margin-top: 12px;
@@ -537,18 +537,12 @@ footer a:hover {
   font-size: 16px;
   color: var(--muted);
 }
-#answer .gen {
-  border-bottom: 1px solid var(--line);
-  margin: 15px 0;
-  padding: 12px 18px;
-  background: white;
-}
-#answer .gen p {
-  font-weight: 600;
-  margin: 7px 0;
-}
-#answer .gen small {
-  color: #774914;
+#answer mark {
+  background: #fff0bc;
+  color: inherit;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 #answer .row button {
   white-space: nowrap;
@@ -783,10 +777,6 @@ body:has(dialog[open]) {
 }
 #clear-filter {
   min-height: 44px;
-}
-progress {
-  width: 100%;
-  accent-color: var(--blue);
 }
 @media (max-width: 925px) {
   .prompts button {

@@ -1,60 +1,80 @@
-// This module is dynamically imported only after an explicit opt-in.
-import { Wllama } from '@wllama/wllama';
-import { sha256 } from '@noble/hashes/sha2';
-import { bytesToHex } from '@noble/hashes/utils';
-const URL_MODEL =
-  'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf';
-const digest = '9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031';
-const size = 639446688;
-// Keep weights in a temporary browser Blob. No persistent cache or account required.
-async function modelFile(progress, signal) {
-  const res = await fetch(URL_MODEL, { credentials: 'omit', referrerPolicy: 'no-referrer', signal });
-  if (!res.ok || !res.body) throw Error('Could not download model');
-  const hash = sha256.create();
-  let done = 0;
-  const stream = res.body.pipeThrough(
-    new TransformStream({
-      transform(chunk, controller) {
-        done += chunk.length;
-        if (done > size) throw Error('Unexpected model size');
-        hash.update(chunk);
-        progress('download', Math.floor((100 * done) / size));
-        controller.enqueue(chunk);
-      },
-    }),
-    { signal },
-  );
-  const file = await new Response(stream).blob();
-  if (file.size !== size || bytesToHex(hash.digest()) !== digest)
-    throw Error('Unexpected model digest');
-  return file;
+import { createEngine } from './t5.mjs';
+
+// Greedy text generation. Only a complete generated search phrase that maps
+// back to an indexed topic can be used. Reject novel text, never render it.
+function rewrite(model, dictionary, question) {
+  const next = model.decoder(model.encode('find ' + question));
+  let last = 0,
+    confidence = 1;
+  const sequence = [];
+  for (let i = 0; i < 16; i++) {
+    const logits = next(last);
+    let high = -Infinity;
+    for (let k = 0; k < logits.length; k++)
+      if (logits[k] > high) {
+        last = k;
+        high = logits[k];
+      }
+    let mass = 0;
+    for (const score of logits) mass += Math.exp(score - high);
+    confidence = Math.min(confidence, 1 / mass);
+    sequence.push(last);
+    if (last === 1) {
+      const id = dictionary.get(sequence.join(','));
+      return { id: id && id !== 'other' ? id : null, confidence };
+    }
+  }
+  return { id: null, confidence: 0 };
 }
 
-export async function loadGenerator(progress, signal) {
-  const file = await modelFile(progress, signal);
-  signal.throwIfAborted();
-  progress('init', 0);
-  const model = new Wllama(
-    { 'single-thread/wllama.wasm': new URL('./vendor/wllama.wasm', import.meta.url).href },
-    { suppressNativeLog: true },
+// A model may be confident on a word with multiple meanings. Require
+// separate support from terms distinctive to the proposed sentence.
+function agrees(words, evidence, index) {
+  const scores = evidence.map((terms) =>
+    words.reduce((score, w) => score + (Object.hasOwn(terms, w) ? terms[w] : 0), 0),
   );
-  try {
-    await model.loadModel([file], { n_ctx: 1024, n_threads: 1, n_batch: 128, seed: 42 });
-    signal.throwIfAborted();
-    return {
-      release: () => model.exit(),
-      async generate(prompt, abortSignal) {
-        const count = (await model.tokenize(prompt, true)).length;
-        if (count > 870) throw Error('Question exceeds context');
-        return await model.createCompletion(prompt, {
-          nPredict: 136,
-          sampling: { temp: 0, top_k: 1 },
-          abortSignal,
-        });
-      },
-    };
-  } catch (e) {
-    await model.exit().catch(() => {});
-    throw e;
-  }
+  return scores.every((score, i) => i === index || score < scores[index]);
+}
+
+// Generate a one-based position conditioned on the retrieved passage.
+// Decode only positions that exist in this note.
+function select(model, { id, prompt, sentences }, question) {
+  const evidence = model.support[id];
+  if (sentences.length < 2 || evidence?.length !== sentences.length) return null;
+  const input = model.encode(prompt);
+  if (input.length >= 192) return null;
+  const first = model.decoder(input)(0);
+  const scores = sentences.map((_, i) => first[model.encode(String(i + 1))[0]]);
+  const best = Math.max(...scores);
+  const index = scores.indexOf(best);
+  const mass = scores.reduce((s, t) => s + Math.exp(t - best), 0);
+  const words = [
+    ...new Set(
+      question
+        .normalize('NFKD')
+        .toLowerCase()
+        .replace(/['’‘ʼʻ]/g, '')
+        .match(/[a-z0-9]+/g) || [],
+    ),
+  ];
+  return { index, confidence: 1 / mass, supported: agrees(words, evidence, index) };
+}
+
+export async function createGenerator(bytes, wasm) {
+  const engine = await createEngine(bytes, wasm);
+  const dictionary = new Map(
+    Object.entries(engine.phrases).map(([id, phrase]) => [engine.encode(phrase).join(','), id]),
+  );
+  return {
+    backend: engine.backend,
+    generate({ question, passages }) {
+      const match = rewrite(engine, dictionary, question);
+      return {
+        match,
+        focus: passages.map((p) =>
+          p.id === match.id && match.confidence >= 0.6 ? select(engine, p, question) : null,
+        ),
+      };
+    },
+  };
 }

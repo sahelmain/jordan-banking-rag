@@ -1,0 +1,244 @@
+# More colloquial questions. Only the source ID is repeated here.
+@cliq-overview
+1 what [is|even is|on earth is|exactly is] [cliq|this thing called cliq|the cliq service|this cliq thing] in banking
+1 cliq [basics|definition|explanation|what does it do|how it works|what service is that]
+1 can you tell me what [click|clik|cliq] does in simple terms
+1 need a quick explanation of cliq from jopacc
+1 never heard of [cliq|click] before
+2 [install|download|need] a cliq app or use [my own bank|the app i have]
+3 can people with accounts at [separate|different] banks cliq each other
+3 can i move money instantly between banks through cliq
+4 are there features of cliq that [arent available at my bank|i might not have]
+@cliq-registration
+1 getting started with [cliq|click] on a new account
+1 where do i find [click|cliq] in [mobile banking|my phone app|bank settings]
+1 what do i need to begin using cliq
+2 do i need to create a name to set up cliq
+3 does everyone sign up for cliq through online banking
+@cliq-alias
+1 how does a cliq [alias|handle|user name] help me
+1 cliq has asked me for an alias whats that
+2 how should i choose [a username|my nickname|the name] on cliq
+2 what names are allowed when i make an alias on cliq
+2 is cliq ok with [letters and numbers|numbers only|a phone no|a nickname|using my cell]
+3 [name|id|alias] is [not available|being used|unavailable|in use] what now cliq
+@cliq-linked-accounts
+1 share a cliq between [two accounts|my banks|multiple accounts] can that work
+1 one [cliq account|bank account] [two|several|more than one] aliases
+1 are we allowed [2|more|multiple] [cliq names|usernames for cliq|accounts on cliq]
+2 if i use more than one account for cliq [who gets paid|which one does it go to|how do i choose the main account]
+2 where will it go when my cliq nickname is on both accounts
+@cliq-unregistered
+1 person im paying has [no account set up on cliq|never made a cliq profile|no cliq registration|no cliq set up yet]
+1 do they need an alias to get paid on cliq
+1 can i receive money if i [never activated|dont use|dont have] [cliq|click]
+1 he doesnt use cliq at all can i pay him
+2 do i have to use iban when somebody has no cliq
+@cliq-currency
+1 [can i|could i|will cliq let me] [cliq|send a cliq payment|make a cliq transfer] [to egypt|to iraq|to a bank overseas|out of jordan|to another country|across the border|to a foreign wallet]
+1 [send|sending|transfer with] cliq to [a bank|an account|an iban] in [syria|riyadh|america|the uk|dubai|palestine]
+1 can he pay [a non jordanian iban|a foreign bank account|someone in dubai] by cliq
+1 does cliq have an international option
+1 is [cliq|click] just for [local banks|jordan|domestic payments|payments inside jordan|local money]
+2 does cliq work in [usd|eur|british pounds|foreign currency|different currencies|dollars|other money]
+2 [can i pay|can we use|could i cliq him] [euros|in dollars|in something other than jd|in another currency] via cliq
+2 cliq [currency|jod only|which currency|currencies supported|usd in jordan]
+@cliq-fees
+1 what [does it cost|do they charge|is the fee|is the commission] [for cliq|to make a cliq transfer|for one cliq]
+1 does cliq take [any money|a cut|a commission|a fee|a percentage] from my transfer
+1 does it [cost anything|cost me extra|come with fees|cost money|have a charge] to cliq someone
+1 are cliq [payments|transactions|transfers] still free
+1 cliq [fees and charges|free|fees for each payment|cost of sending|free service]
+2 can banks introduce charges for cliq
+@cliq-limit
+1 cliq [cap|maximum amount|limit|how big a payment] per transaction
+1 is there a max size to cliq money
+1 how big a cliq payment is allowed
+2 does the bank have its own cap with cliq
+@cliq-missing
+1 cliq [not here|failed to arrive|hasnt landed|went missing|money vanished|didnt go through|no money yet|not showing|didnt reach|still processing|nothing came in]
+1 [late|slow|delayed|pending|missing|lost|stuck] cliq money whose bank handles this
+1 why is my cliq taking so [much time|long|long to come]
+1 it said [success|processed|done|payment sent] on cliq but [nothing arrived|not in account|nothing yet|the transfer is not there]
+2 [friend|sister|brother|some dude|he] cliqed me [yesterday|earlier|a while ago] and [still no cash|im still waiting|i dont see anything|no money came in]
+2 i [didnt receive|never got|havent received|didnt get|am waiting on] the [cliq|click|transfer via cliq] they sent
+2 i was sent money on cliq but [still nothing|no sign of it|where did it go|it never came through]
+2 his bank says the cliq went through but my bank is empty
+3 [i sent it|sent it|i paid|transferred some money|i tried to pay] by cliq but [she|he|my friend|my brother] [got nothing|never got it|says theres no money|has not received it yet]
+3 i cliqed [him|her|my friend] earlier [it didnt arrive|hes saying he hasnt got it|the money didnt reach]
+3 it left my account on cliq and [didnt get there|never came to hers|didnt land on their side]
+3 i sent a cliq which bank should look for a missing transfer
+@cliq-wrong-recipient
+1 [paid|sent it to|cliqed|accidentally paid] the wrong [guy|contact|number|alias|name|person|bank account] on cliq
+1 my [cliq|click] went to [somebody else|someone i dont know|a different number|another person|the wrong person]
+1 cliq [sent in error|wrong payment|to the wrong number|sent by mistake|paid the wrong alias]
+1 i [typed|picked|chose|selected|put in] [an incorrect number|the wrong contact|the wrong alias] and [paid|sent it|confirmed] on cliq
+1 money was meant for someone else i made a mistake with cliq
+2 can i [recover|get back|reclaim] a cliq i sent [by accident|to the wrong person|to a stranger]
+2 what can the banks do if cliq money went to the wrong place
+@cliq-return
+1 [received money|got a transfer|someone paid me|cliq received] by mistake [on cliq|via click] how can i return it
+1 [part|all|half|some] of the [cliq|click] sent to me can i refund it
+1 can i send it back on cliq if she sent me too much
+2 is the sender or the receiver the one who returns cliq funds
+@cliq-request
+1 how do i [ask to be paid|ask for money|get someone to pay me] through cliq
+1 someone [wants money|requested payment|sent me a request] on click whats going on
+2 do i have to accept a request for money in cliq
+2 can i refuse to pay a cliq request
+3 does it take money right away if i agree to a cliq request
+@cliq-qr
+1 who shows the [cliq qr|qr code for cliq|cliq barcode] at the [cashier|checkout|register]
+1 is there a cliq code on the [pos|card reader|payment screen|machine]
+2 can i pay [in store|at a shop|at a cafe|in a supermarket|a retailer|at the counter] using [click|cliq]
+2 [merchant|qr|shop|scanning a code|point of sale] payment [by cliq|using cliq]
+2 how is a qr payment through cliq done
+@cliq-confirmation
+1 does it show [their name|the receiver|the persons name|me who they are|the full name] on cliq
+1 before i confirm cliq can i see [whos getting it|who it belongs to|the beneficiary name]
+1 how can i tell im sending to the right person on cliq
+2 [does cliq|will cliq|does the banking app] [notify me|let me know|confirm|show me|send proof] [when a cliq is delivered|after a cliq payment|that it arrived|when they get it]
+2 how do you [know|make sure|check|tell] if the [other side|person|recipient] got the cliq
+2 [confirmation|proof|message|notification] after sending on cliq
+@cliq-availability
+2 can i cliq money [at 1 am|after midnight|in the early hours|after closing time|on a day off|during the weekend]
+1 cliq [opening hours|working hours|any time|all week|how late|when does it close]
+@cliq-mobile-transfer
+1 i only have a [phone|mobile|cell] number can i [send cliq|cliq them|cliq money with that]
+1 can i cliq [by mobile|through a number|to his number|using a phone number only|with only a mobile number]
+1 do i need iban for cliq if i have their number
+2 what are the steps to pay with a number on cliq
+@cliq-send
+1 [cliq|click] [how to send|how do i pay|transfer steps|instructions for paying|how to use for transfers]
+1 how do i [pay her|send it to somebody|pay my rent|move money|transfer money to a friend|send my first transfer] [by cliq|on cliq|with click]
+1 how does a [single|regular|basic|standard] cliq transaction work
+1 can someone show me how to cliq a friend
+2 [what do i need from the other person|which details should i give|what info do i ask for|what can identify the payee] for [cliq|a cliq transfer]
+2 [iban|email|alias|e mail address] instead of phone number for a cliq payment
+2 is it possible to cliq to an [email|iban|email address|alias]
+3 what are the last steps to confirm and send a cliq
+@bills-app
+1 [from my phone|with my bank|in an app|in my wallet] how can i [pay bills|make a bill payment|use efawateercom]
+1 can i [pay|settle] [bills|my bills|invoices|a bill] [through my bank|within a wallet|on a phone|by app|in the app|from an ewallet|through my bank app]
+1 is [efawateercom|e fawateer com|bill payment] available [inside the app|in a bank app|in a wallet|using my account|through banks]
+1 how does paying [a bill|bills] in a [bank app|wallet|mobile application] work
+2 are bills [paid instantly|processed right away|immediate|instant|deducted immediately] through efawateercom
+2 does it [charge my account|pull from my bank|take money from my wallet|deduct from my balance] when i pay bills
+2 which account does [efawateercom|bill payment] use [when paying|for bills]
+2 how long [to process|until they process|to settle] an online bill payment
+@bills-channels
+1 can i pay [my bills|an electric bill|my water bill] [on a website|through internet banking|from my computer|without using an app|in a browser]
+1 how do i pay bills if [i dont have a smartphone|i dont want an app|i cant use mobile banking]
+2 can [a branch|an agent|the post office|a kiosk|an atm] process bill payments
+2 [where else|what other places|where in person|where offline] can i pay [bills|with efawateercom|a water bill]
+2 any [cash|offline|physical] options to pay bills
+@bills-categories
+1 can i use [efawateer|efawateercom|the bill app] to pay [my internet|the electricity company|student fees|the government|school|my university|tax bills|water charges]
+1 what bills [does the service support|are accepted|can go through|are allowed|can i settle] in jordan
+1 i have a [utility bill|landline bill|power bill|uni bill] can i pay it electronically
+2 which companies can i pay online for bills
+@bills-availability
+1 what is [the e fawateer service|this efawateercom option|the bill payment service in jordan]
+2 can i [settle bills|pay bills|use efawateer] [when banks close|outside working hours|at midnight|any time|on a holiday|after business hours|while the branch is closed]
+2 bill payment [service hours|open all day|during the weekend|on friday night]
+@bills-inquiry
+1 how much do i owe [on electricity|on a bill|for a bill|on an internet bill] can i check before paying
+1 will [efawateercom|the biller|my wallet] show the [balance due|unpaid amount|bill value|amount i owe|bill total]
+1 can i [view|check|see] [a bill|my bills|an outstanding bill] without paying immediately
+1 how does bill [inquiry|lookup|enquiry] work on my mobile
+@wallet-interprovider
+1 [zain cash|orange money|uwallet|dinarak] to [dinarak|orange money|zain cash|uwallet] allowed
+1 can i move money across different [wallet companies|e wallet providers|mobile operators with a wallet]
+1 [my wallet|our wallets] [is with a different company|are from different providers|use different networks] can we pay each other
+1 how fast are payments between [two different wallets|different mobile wallet providers]
+2 if we have different wallet [apps|brands|companies|providers|operators] can i still send
+2 do people have to use the same wallet service for payments
+@wallet-bank
+1 [bank to wallet|wallet to bank|jomopay to cliq|cliq to a wallet] [possible|how|does that work|is it allowed|payment]
+1 can somebody [receive|get|accept] [a wallet transfer in their bank|money from a bank in a wallet|a cliq in their wallet]
+1 move money [between a bank and wallet|from a wallet into my bank|from my bank to my wallet|from cliq into a wallet]
+1 does a bank account work with wallets on cliq
+1 can i send money from jomopay to a cliq user with a bank
+@wallet-unbanked
+1 i [never had|do not have|havent got|dont own] a bank account can i [still open a wallet|use jomopay|get a phone wallet]
+1 is [having a bank account|a bank|a bank account] [needed|required|necessary] for a mobile wallet
+1 does jomopay work for people with no bank accounts
+1 wallet for somebody [unbanked|who never banked|with no bank|who doesnt have a bank]
+2 does a wallet require signing up with a bank separately
+@wallet-documents
+1 [opening a wallet|signing up with jomopay|register a wallet] what [id|documents|papers|do i need|phone] is needed
+1 do i have to [give an id|bring a passport|have a local number|have a smart phone|provide documents] for a new wallet
+1 wallet registration [documents|requirements|need id|what to bring|paperwork needed]
+1 can i show [id|a passport|national id card] when opening a wallet
+@wallet-count
+1 [two|three|2|multiple|several] mobile wallets allowed [for one person|in jordan|with the same provider]
+1 what is the [maximum|limit|number] of wallets one person can open
+1 does jomopay allow more than one wallet at once
+2 same phone number for [both wallets|two mobile wallets|two accounts with jomopay]
+3 why do i need a default wallet with two on one phone
+@wallet-overview
+1 what can you use [a wallet|a phone wallet|electronic wallets] for
+1 whats [an e wallet|this mobile wallet thing|the point of a wallet]
+2 what does [jomopay|jo mo pay] [do|connect|help with|offer|stand for] in jordan
+2 how do wallets transfer to each other instantly
+@wallet-alias
+1 can my [mobile|number|email address|name] identify the wallet for payment
+1 what can i register as my wallet id
+2 why would i need a wallet nickname or alias
+@wallet-request
+1 does [jomopay|my wallet] let me ask people for money
+1 who can get a [money request|payment request|request to pay] from a mobile wallet
+2 who decides whether or not to pay a request on jomopay
+@wallet-return
+1 will the wallet let me [refund a payment|give part back|return the transfer|send money back to who sent it]
+1 wallet money received [in error|by accident|how can i refund|how do i return it]
+1 somebody overpaid me on the wallet how to repay the extra
+@wallet-transfer-help
+1 i [paid|sent money] [by wallet|through jomopay|to a wallet] but [it disappeared|it is missing|nothing came|nothing arrived|they didnt get paid]
+1 still waiting for a wallet transfer what do i do
+1 who can fix [a wallet sent to the wrong person|a missing wallet payment|a late payment through a wallet]
+@wallet-close
+1 how can i [turn off|deactivate|cancel|shut down|delete] my [zain cash|jomopay|wallet|orange money] account
+1 dont want this wallet anymore who do i go to
+@wallet-registration
+1 what are the steps to get [a mobile wallet|a wallet online|started with jomopay]
+1 do i need an app to open a wallet
+@wallet-cash-deposit
+1 how do i get cash [into my wallet|loaded onto my wallet|added to jomopay]
+1 top up wallet [in person|using cash|at a shop|with notes]
+2 is there a way to locate a wallet agent to put cash in
+@wallet-cash-withdrawal
+1 can i [turn my wallet balance into cash|take cash out of a wallet|get physical money from a wallet] at an agent
+1 where can i go to get wallet money out
+@wallet-basic-phone
+1 how does a wallet work [on an older handset|with no data|without mobile internet|on a feature phone|via ussd]
+@wallet-reassigned-number
+1 got a [second hand|new] sim already linked to [a wallet|someone elses wallet]
+2 how to get rid of the previous owners wallet from my new sim
+@iban-purpose
+1 what does the abbreviation [iban|i ban] mean on a payment
+1 [iban|i ban] [full form|full name|explain it|what is it|definition|what is the use|purpose]
+2 why do i need an iban to send a payment
+2 what errors can iban prevent
+@iban-format
+1 [how long|how big|how many digits] should the iban [here be|in jordan have|be]
+2 why is [jo|the branch|a bank code] part of the iban
+2 how to read the parts of an iban
+@iban-name
+1 is the [name|full name|beneficiary|account owner] visible using iban
+1 when entering an iban what name will show
+2 can a bank choose to hide the payee name on an iban
+@iban-status
+1 is there any way banks can tell if [an account is active by iban|an iban is closed|an iban still works]
+2 can my company verify ibans before sending salary payments
+@travel-access
+1 [staying in|i am flying to|visiting|in] [canada|rome|dallas|riyadh|singapore|madrid] will my jordanian [banking app|wallet|cliq] work there
+1 going on holiday soon [can i still use cliq|do i need roaming|can i open my wallet]
+1 can i cliq a person in jordan when im [travelling|living overseas|in another country|on a trip|away]
+2 can i open my bank on a foreign network
+@travel-support
+1 i [lost my|dont have a|cant use my] jordanian [sim|number|line] here abroad help
+2 bank support when i have [no roaming|only a local sim|no jordan line]
+@travel-policy
+2 why did jordan [block|restrict|limit] outside access to banks
+3 any date the bank access rules [will change|will end|are lifted] for travelers

@@ -1,0 +1,6 @@
+# Training and export only. Neither the site nor its build requires Python ML packages.
+numpy==1.26.4
+torch==2.7.1
+transformers==4.57.1
+tokenizers==0.22.1
+huggingface-hub==0.36.0

@@ -1,6 +1,10 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { cp, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import wabt from 'wabt';
+import { publishedExamples } from './published.mjs';
+import { splitLocations } from './split-locations.mjs';
+
 await rm('dist', { recursive: true, force: true });
 await cp('docs', 'dist', { recursive: true });
 await mkdir('dist/vendor', { recursive: true });
@@ -12,52 +16,76 @@ for (const family of ['dm-sans', 'manrope']) {
   );
   await copyFile(root + '/LICENSE', 'dist/vendor/' + family + '-license.txt');
 }
-const root = 'node_modules/@wllama/wllama';
-await copyFile(root + '/esm/single-thread/wllama.wasm', 'dist/vendor/wllama.wasm');
-await copyFile(root + '/LICENCE', 'dist/vendor/wllama-license.txt');
-await copyFile('node_modules/@noble/hashes/LICENSE', 'dist/vendor/hashes-license.txt');
+await cp('model/guide.bin', 'dist/guide.bin');
+for (const name of ['LICENSE.txt', 'NOTICE.txt'])
+  await copyFile('model/' + name, 'dist/vendor/model-' + name);
+const bytes = await readFile('dist/guide.bin');
+const digest = createHash('sha256').update(bytes).digest('hex');
+const assembler = await wabt();
+const module = assembler.parseWat('matrix.wat', await readFile('bankrag/matrix.wat', 'utf8'));
+module.validate();
+const kernel = module.toBinary({}).buffer;
+module.destroy();
+
+const knowledge = await readFile('docs/knowledge.json', 'utf8');
+const notes = JSON.parse(knowledge);
+const examples = publishedExamples(notes);
+const { source, cities } = splitLocations(knowledge);
+await writeFile('dist/cities.mjs', cities);
+
+// Independent downloads. A slow model host or a failed worker must
+// never block the form, local retrieval, questions, or citations. Inline the
+// notes in the app and the tiny SIMD kernel in the worker to avoid waterfalls.
 await build({
-  entryPoints: ['bankrag/generator.mjs'],
-  outfile: 'dist/generator.mjs',
-  format: 'esm',
+  entryPoints: ['docs/app.mjs', 'docs/search.mjs', 'docs/start.mjs', 'bankrag/worker.mjs'],
   bundle: true,
-  target: 'es2022',
-  legalComments: 'inline',
+  external: ['./start.mjs', './worker.mjs', './cities.mjs', './search.mjs'],
+  outdir: 'dist',
+  entryNames: '[name]',
+  outExtension: { '.js': '.mjs' },
+  target: ['es2020', 'safari16.4'],
+  charset: 'utf8',
+  format: 'esm',
+  minify: true,
+  define: {
+    GUIDE_EXAMPLES: JSON.stringify(examples),
+    MODEL_HASH: JSON.stringify(digest),
+    MODEL_SIZE: String(bytes.length),
+  },
+  plugins: [
+    {
+      name: 'guide-assets',
+      setup(builder) {
+        builder.onLoad({ filter: /[\\/]city-index\.mjs$/ }, () => ({
+          contents: source,
+          loader: 'js',
+        }));
+        builder.onLoad({ filter: /\.wat$/ }, () => ({ contents: kernel, loader: 'binary' }));
+      },
+    },
+  ],
 });
 
-// Pages caches static assets for several minutes. Give the entry point and its
-// imports the same content stamp so an updated page never uses a cached index.
+// Page code and imports share a version. The weights use their own full
+// SHA-256 in the URL so CSS and content edits do not evict the cached model.
 const files = [
   'app.mjs',
-  'questions.mjs',
-  'retrieval.mjs',
-  'everyday.mjs',
-  'places.mjs',
-  'place-data.mjs',
-  'text.mjs',
-  'grounding.mjs',
-  'generator.mjs',
-  'knowledge.json',
+  'search.mjs',
+  'start.mjs',
+  'worker.mjs',
+  'cities.mjs',
+  'index.html',
   'style.css',
   'icon.svg',
   'amman.svg',
-  'vendor/wllama.wasm',
+  'share.png',
   'vendor/dm-sans.woff2',
   'vendor/manrope.woff2',
 ];
 const hash = createHash('sha256');
 for (const name of files) hash.update(await readFile('dist/' + name));
 const version = hash.digest('hex').slice(0, 12);
-for (const entry of [
-  'index.html',
-  'app.mjs',
-  'questions.mjs',
-  'retrieval.mjs',
-  'everyday.mjs',
-  'places.mjs',
-  'style.css',
-  'generator.mjs',
-]) {
+for (const entry of ['index.html', 'app.mjs', 'search.mjs', 'start.mjs', 'style.css']) {
   const path = 'dist/' + entry;
   const source = await readFile(path, 'utf8');
   const updated = source.replace(/(["'])(\.\/)?([\w./-]+)\1/g, (match, quote, prefix = '', name) =>
@@ -65,3 +93,22 @@ for (const entry of [
   );
   await writeFile(path, updated);
 }
+// Deliver the form, local notes, and immediately answerable questions in
+// the first response. Leave the full search code, city list, worker and
+// model independently cacheable. Esbuild escapes inline script endings.
+const app = await readFile('dist/app.mjs', 'utf8');
+const css = await readFile('dist/style.css', 'utf8');
+if (/<\/script/i.test(app) || /<\/style/i.test(css)) throw Error('Invalid inline content');
+const html = (await readFile('dist/index.html', 'utf8'))
+  .replace(
+    '<script type="module" src="app.mjs?v=' + version + '"></script>',
+    '<meta name="guide-version" content="' + version + '" />',
+  )
+  .replace(
+    '<link rel="stylesheet" href="style.css?v=' + version + '" />',
+    () => '<style>' + css + '</style>',
+  )
+  .replace('/share.png"', '/share.png?v=' + version + '"')
+  .replace('</body>', () => '<script type="module">' + app + '</script></body>');
+await writeFile('dist/index.html', html);
+console.log('Guide %s · model %d bytes · SHA-256 %s', version, bytes.length, digest);

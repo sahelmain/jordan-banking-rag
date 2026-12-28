@@ -14,25 +14,8 @@ import {
 } from './everyday.mjs';
 export { normalize };
 
-// The browser, CLI and evaluation all use this index. The generator has no network tools.
-const products = { cliq: 'CliQ', wallet: 'Mobile wallets', bills: 'Bill payments', iban: 'IBAN' };
-export const topics = { ...products, travel: 'Access abroad' };
-
-// The dated CBJ guidance is a reported interview. Only that specific article is
-// allowed alongside the existing JoPACC references.
-export function trustedSource(doc) {
-  if (doc.topic === 'travel')
-    return (
-      doc.url ===
-      'https://en.royanews.com/The-Central-Bank-of-Jordan-reveals-the-reasons-for-the-restrictions/'
-    );
-  try {
-    const url = new URL(doc.url);
-    return url.origin === 'https://www.jopacc.com' && !url.username && !url.password;
-  } catch {
-    return false;
-  }
-}
+import { products } from './sources.mjs';
+export { topics, trustedSource } from './sources.mjs';
 export const notices = {
   private:
     'Please leave out personal details, passwords and verification codes. The question was cleared. Ask again using only a general description.',
@@ -296,7 +279,7 @@ function delayedTransfer(q) {
   )
     return true;
   if (
-    /\b(?:pending|delays?|delayed|stuck|undelivered|taking (?:(?:too|so|a) long|forever|ages)|still processing|nothing yet|nothing (?:came|arrived|turned up)|no money (?:arrived|landed|came|received)|no one got|not showing up|not (?:here|there) yet|no cliq yet)\b/.test(
+    /\b(?:pending|delays?|delayed|stuck|undelivered|taking (?:(?:too|so|a) long|forever|ages)|still processing|nothing yet|(?:still (?:have|has|got)|(?:they|she|he|i|recipient|friend) (?:got|received)) nothing(?: (?:yet|so far))?(?! (?:to do|to pay|to send|left|to lose))|nothing (?:came|arrived|turned up|in (?:my|their|his|her|the) account)|no money (?:arrived|landed|came|received)|no one got|not showing up|not (?:here|there) yet|no cliq yet)\b/.test(
       q,
     )
   )

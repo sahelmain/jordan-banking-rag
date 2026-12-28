@@ -4,6 +4,8 @@
 
 Jordan Pay Guide answers questions in English about payments in Jordan. Choose a question, describe a problem in your own words or [browse all 47 questions](https://sahelmain.github.io/jordan-banking-rag/#all-questions). Each answer links to its source.
 
+**Ask as soon as the page opens.** The page includes the question picker, the source notes and the answers to all 47 preset questions, plus the travel and CliQ follow-ups. A [compact T5 model](model/README.md) starts automatically in the browser. There is no setup, account or API key. Questions stay in the tab.
+
 ![Jordan Pay Guide with six quick questions below the search box](assets/preview.png)
 
 ## Try it
@@ -29,15 +31,15 @@ Type a location or try one of these examples.
 
 Each button asks a complete question. The guide uses only the location you type for the current question. It never requests GPS permission or sends the name to a geocoding service.
 
-The guide starts in retrieval mode, with no model download. To try retrieval-augmented generation (RAG), select **On-device AI** and **Download and run Qwen3**. Use a recent desktop version of Chrome with enough memory and bandwidth for approximately 640 MB per session. Questions and model inference stay in the tab. The hosting services see normal page and model download requests.
+The first visit fetches about 615 KB of model data from this site. The browser can save the verified model for later visits. Free-text search loads in parallel and can answer while the model starts. If the device blocks the model, the full answers and source links still work. Select **On-device AI** for details.
 
 ## How an answer is produced
 
 1. [Input handling](docs/retrieval.mjs) screens for account actions, common private data patterns and unsupported financial questions. Avoid sharing any real identifiers. Pattern checks cannot recognize everything.
 2. The [question picker](docs/questions.mjs) ranks existing questions by topic, keywords and partial words. Only predefined links can open a question. The guide keeps typed questions out of the URL.
 3. The browser uses 44 payment notes on CliQ, JoMoPay, eFAWATEERcom and IBANs. The [language rules](docs/everyday.mjs) handle everyday phrasing, such as “I cliqed the wrong guy” and “money gone on my end only.” If a delay could involve either CliQ or a wallet, the guide asks which one. Only general pricing and per-transfer questions can retrieve the fee and limit notes. The guide declines requests for a personal limit or a quote from a specific bank. For other questions the guide uses rules for common payment problems, normalized phrases, domain synonyms, document-frequency weighting and character trigrams. Low scores or near ties can trigger abstention. Three additional dated notes cover access from abroad. A separate rule distinguishes the traveler’s location from a payment destination and retrieves both sources when appropriate.
-4. In AI mode the [generator](bankrag/generator.mjs) checks the downloaded model against a pinned SHA-256 digest and runs [Qwen3 0.6B Q8](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF) with [wllama](https://github.com/ngxson/wllama) in a WebAssembly worker. The [prompt](docs/grounding.mjs) includes the question and only the retrieved evidence.
-5. Generation is **extractive**. Qwen3 selects the shortest relevant sentences and the app checks them against the retrieved notes. The app accepts complete sentences in source order, checks for missing conditions and requires evidence from each source in a comparison. It uses the original wording and adds links directly from the index. If the check fails, the reader sees the full notes. A matching sentence can still be irrelevant or incomplete. The guide keeps the full date and qualifications for access abroad, fees and transfer limits. It skips generation for travel advice and clears the input for sensitive data. Two narrow numeric examples, a comparison of IBAN lengths and a partial return of a small amount, can show a general note after clearing the input. Neither example is passed to the model.
+4. The [startup module](docs/start.mjs) loads the model in a worker. It [checks the file size and SHA-256](docs/local-ai.mjs) before inference, including on cached reads. The [browser engine](bankrag/t5.mjs) uses WebAssembly SIMD where available and has a JavaScript implementation for other devices.
+5. For eligible questions the [model](bankrag/generator.mjs) generates a short search phrase. When its topic agrees with retrieval, it can select a sentence to highlight. A [separate check](docs/grounding.mjs) requires a confident selection and supporting words. The full note, qualifications and source links stay visible. Try [How long is an IBAN in Jordan?](https://sahelmain.github.io/jordan-banking-rag/#ask-iban-format).
 
 ## Run locally
 
@@ -50,15 +52,18 @@ npm ci --ignore-scripts
 npm start
 ```
 
-Open [localhost on port 8080](http://127.0.0.1:8080). No API key is needed. To inspect retrieval and see the exact model prompt without downloading the model, run the CLI.
+Open [localhost on port 8080](http://127.0.0.1:8080). The CLI shows the retrieved answer, links, scores and, with `--prompt`, the passage prompt. Run the model evaluation separately to exercise generation.
 
 ```sh
-npm run ask -- "Can I use CliQ abroad?" --prompt
+npm run ask -- "How long is an IBAN in Jordan?" --prompt
 npm test
 npm run eval:everyday
 npm run eval -- --check
 npm run eval:places
 npm run eval:holdback -- --check --verbose
+npm run eval:ai
+npm run build
+npm run test:site
 ```
 
 Use only fictional examples in the CLI. Shells may retain typed commands.
@@ -86,7 +91,7 @@ A further [59 distinct messages](eval/contrast.json) tested similar situations t
 
 The [130 controls](eval/boundaries.json) check private data, requests to act on an account, unsupported topics and ambiguous wording. These controls are scored separately from answerable questions.
 
-Run \`npm run eval:everyday\` to repeat the [checks](tests/everyday.test.mjs). They also exercise spelling and formatting variants. Only reviewed notes and language rules ship to the browser. The evaluation files stay outside the production build. These sets were used for tuning. Their results measure retrieval on known cases and cannot establish accuracy on new questions or validate every financial claim.
+Run \`npm run eval:everyday\` to repeat the [checks](tests/everyday.test.mjs). They also exercise spelling and formatting variants. The evaluation files stay outside the production build. These sets were used for tuning. Their results measure retrieval on known cases and cannot establish accuracy on new questions or validate every financial claim.
 
 ### Other checks
 
@@ -100,9 +105,13 @@ The [payment scenarios](tests/payment-scenarios.json) add 150 questions to `npm 
 
 The [location tests](tests/places.test.mjs) cover all country names, listed capitals, alternative spellings, local trips, overseas recipients and the choices shown for ambiguous names. Run [the extended evaluation](eval/places.mjs) with `npm run eval:places` to exercise every stored locality spelling paired with its country. On the December 2026 snapshot, 177,042 of 177,042 checks passed. The test uses templated questions and the same place list as the guide. It checks which sources or prompts appear. It cannot establish accuracy on unfamiliar wording, verify the underlying geography or tell you whether your bank will let you sign in.
 
-In a Chrome check with on-device AI enabled before the location update, 12 questions reached Qwen3. Two returned shorter excerpts, six kept the full source text and four fell back to the original guidance because the draft failed validation. Nine travel questions kept the complete dated notes. Five questions involving private details, account actions or unsupported topics received no sourced answer.
+### On-device model
 
-The [core checks](tests/guide.test.mjs) also cover source URLs, privacy handling, comparisons, model prompts and draft rejection. The [Pages workflow](.github/workflows/pages.yml) runs the tests, checks both evaluations and publishes the static build. Browser and model checks run separately.
+The [model evaluation](eval/on-device.mjs) reports retrieval, model agreement and highlighting separately. On the 1,000 everyday questions, retrieval selected the expected sources for all 1,000. The model ran on 998 eligible questions, independently matched the expected first topic on 678 and highlighted a sentence on 271. The two remaining questions stayed out of the model because of the input checks. None of the 130 boundary cases went to the model.
+
+On [92 additional sentence checks](eval/sentences.txt), retrieval matched the exact target note on 91. When given the intended note directly, the model and wording checks highlighted 20 sentences. All 20 were among the labeled choices. These are development examples. [Model details and reproduction steps](model/README.md) describe how to interpret the results.
+
+The [Pages workflow](.github/workflows/pages.yml) runs the test suite, retrieval evaluations and model checks. It builds the static site and [checks the production assets](scripts/check-site.mjs) before publishing. Browser timing and network tests run separately.
 
 ## Place names and updates
 

@@ -1,5 +1,40 @@
 import { normalize } from './text.mjs';
 
+// The build and the UI share the public buttons and links. Any new
+// example here is checked and made available in the first response.
+export const serviceCards = [
+  ['cliq-send', 'wallet-lost-phone', 'bills-channels', 'iban-format'],
+  ['cliq-return', 'wallet-bank', 'bills-categories', 'iban-name'],
+  ['cliq-wrong-recipient', 'wallet-close', 'bills-app', 'iban-purpose'],
+  ['cliq-alias', 'wallet-request', 'bills-availability', 'iban-status'],
+  ['cliq-unregistered', 'wallet-basic-phone', 'bills-channels', 'iban-format'],
+];
+export const exampleLinks = [
+  ['#outside-jordan', 'I’m outside Jordan.'],
+  ['#city-example', 'I’m in São Paulo, Brazil.'],
+  ['#country-example', 'I’m in Japan. Can I use CliQ to pay someone in Amman?'],
+  ['#which-place', 'I’m in Safi.'],
+  ['#banking-abroad', 'Can I use CliQ while abroad?'],
+  ['#send-abroad', 'Can I send money abroad with CliQ?'],
+];
+export const abroadPrompts = [
+  'What if I don’t have roaming?',
+  'Can I use CliQ from abroad to pay in Jordan?',
+  'Can I pay a foreign account with CliQ?',
+];
+export const abroadRelated = [
+  'Why did the CBJ restrict access to banking apps abroad?',
+  'When will Jordan lift the overseas banking restrictions?',
+  'Which currencies does CliQ accept?',
+  'What if a CliQ transfer never arrives?',
+  'What if I send money to the wrong person?',
+  'I lost my phone abroad. How can I freeze my wallet?',
+];
+export const cliqRelated = [
+  'How do I know they received my CliQ transfer?',
+  'What if I sent CliQ to the wrong person?',
+];
+
 // Each catalogue entry is a real question. Choosing one submits it to the
 // same retrieval and safety checks as typing it into the main form.
 const labels = {

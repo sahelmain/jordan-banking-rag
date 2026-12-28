@@ -5,3 +5,8 @@ dist/
 .env
 .env.*
 *.log
+__pycache__/
+*.pyc
+*.pt
+pytorch_model.bin
+.venv/

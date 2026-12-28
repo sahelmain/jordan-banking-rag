@@ -1,0 +1,9 @@
+Jordan Pay Guide language model
+Adapted from Google's T5-Efficient-Tiny, published under Apache License 2.0.
+https://huggingface.co/google/t5-efficient-tiny/tree/3441d7e8bf3f89841f366d39452b95200416e4a9
+
+Modifications by the Jordan Pay Guide project
+Reduced vocabulary, layers and channel dimensions, task-specific fine-tuning,
+weight compression and a custom browser format. The model has been changed
+from the upstream version.
+The software and model are provided without warranty. See LICENSE.txt.

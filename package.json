@@ -1,7 +1,7 @@
 {
   "name": "jordan-banking-rag",
   "version": "1.0.0",
-  "description": "Private in-browser question answering about payments in Jordan with cited retrieval and optional on-device generation",
+  "description": "Private in-browser payment guidance for Jordan with automatic on-device T5 and cited answers",
   "type": "module",
   "private": true,
   "engines": {
@@ -15,15 +15,16 @@
     "eval:places": "node eval/places.mjs",
     "eval:holdback": "node eval/leave-one-out.mjs",
     "ask": "node scripts/ask.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "eval:ai": "node eval/on-device.mjs",
+    "test:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.0",
-    "@fontsource-variable/manrope": "6.0.0",
-    "@noble/hashes": "1.8.0",
-    "@wllama/wllama": "2.4.0"
+    "@fontsource-variable/manrope": "6.0.0"
   },
   "devDependencies": {
-    "esbuild": "0.25.12"
+    "esbuild": "0.25.12",
+    "wabt": "1.0.39"
   }
 }

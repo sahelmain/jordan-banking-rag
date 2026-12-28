@@ -1,0 +1,93 @@
+# The note ID, one or more acceptable sentence numbers (1-based), and the question.
+cliq-overview 1 So what's the CliQ option I keep seeing?
+cliq-overview 2 Is CliQ downloaded separately from the bank app?
+cliq-overview 3 Can CliQ connect people at different banks?
+cliq-overview 4 Do all the banks include identical CliQ features?
+cliq-registration 1 I'm really new here where would i enroll in cliq
+cliq-registration 2 What do I link to the name when I first activate CliQ?
+cliq-registration 3 Could I be asked to visit the branch to sign up for CliQ?
+cliq-alias 1 What exactly does this alias on Click identify?
+cliq-alias 2 Can the CliQ nickname field be my number instead?
+cliq-alias 3 Somebody picked my CliQ name first what happens now
+cliq-linked-accounts 1 Can one bank account go by a couple of CliQ names?
+cliq-linked-accounts 2 where does money end up if the cliq alias is shared across accounts
+cliq-unregistered 1 My brother never activated CliQ, is there still a way to pay him?
+cliq-unregistered 2 What do I enter if I want to CliQ someone without an alias?
+cliq-currency 1 Can i move money to an account in France using CliQ
+cliq-currency 2 will click take pounds or is it just dinars
+cliq-missing 1 whose bank looks into a CliQ that's gone missing
+cliq-missing 12 I was supposed to get a CliQ but nothing is there
+cliq-missing 13 i sent him money via click and he says theres nothing in his account
+cliq-wrong-recipient 1 My CliQ went to the contact above the one I meant to choose
+cliq-wrong-recipient 2 What could my bank do about paying a stranger by accident with CliQ?
+cliq-wrong-recipient 3 is it certain I'll recover anything if I cliq the wrong guy
+cliq-return 1 Someone overpaid me through CliQ, can I just give back the difference?
+cliq-return 12 Is the person who got paid in charge of the CliQ return?
+cliq-request 1 Does CliQ have a way to ask somebody to pay?
+cliq-request 2 Is saying no an option on a CliQ payment request?
+cliq-request 3 how quickly does the payout happen when i approve a cliq request
+cliq-qr 1 Who displays that QR when paying for groceries with CliQ?
+cliq-qr 2 Do I open the CliQ scanner at the checkout?
+cliq-confirmation 1 Is there a way I can double check the payee name before I CliQ them?
+cliq-confirmation 2 how can I tell that my friend actually got my CliQ
+cliq-availability 1 What hours does CliQ operate during the week?
+cliq-availability 12 Can I send somebody a CliQ at three in the morning?
+cliq-mobile-transfer 1 Just got their cell number, can I use that to send CliQ?
+cliq-mobile-transfer 2 Where should I enter a friend's phone number to CliQ them?
+cliq-send 1 How would I go about making my first CliQ payment?
+cliq-send 2 what identifying information do i ask for to send money by cliq
+cliq-send 3 What am I supposed to review in CliQ before I confirm?
+iban-purpose 1 What is the full form of the initials IBAN?
+iban-purpose 2 Why is the receiving account's IBAN needed for transfers?
+iban-format 1 What's the total length for a Jordanian IBAN including letters?
+iban-format 2 Which letters does Jordan put at the beginning of an IBAN?
+iban-format 3 What's the final section of my IBAN for?
+iban-name 1 When I type in an IBAN does the person's name come up?
+iban-name 2 Does the holder need to agree to have their name displayed by IBAN confirmation?
+iban-status 1 Can a bank verify an IBAN is active before it pays?
+iban-status 2 How could payroll use the IBAN check?
+wallet-overview 1 What would I actually use a digital wallet for here?
+wallet-overview 2 Where does JoMoPay fit in between the wallet companies?
+wallet-bank 1 can my wallet receive funds from an ordinary bank account
+wallet-bank 2 What links the bank to the mobile wallet when I make a transfer?
+wallet-alias 1 can i give people my email to pay into a wallet
+wallet-alias 2 What is the point of the alias on my wallet?
+wallet-request 1 I have a wallet, can I request a payment from someone on CliQ?
+wallet-request 2 Is the other person required to accept what I request on my mobile wallet?
+wallet-return 1 got money by accident how do i return it from my wallet
+wallet-return 2 Will a wallet refund make me type in the sender's details again?
+wallet-basic-phone 1 what if my phone wont run apps can i access a wallet
+wallet-basic-phone 2 Who can confirm the features my simple phone supports for a wallet?
+wallet-reassigned-number 1 My new mobile number looks like it's connected to a stranger's wallet. How do I find the company?
+wallet-reassigned-number 2 Who closes the old wallet for the last owner of my SIM?
+wallet-close 1 Is there anybody besides the wallet company who can close it?
+wallet-close 12 where do i request closure of this wallet
+wallet-lost-phone 1 My mobile got stolen today, can anybody freeze the wallet?
+wallet-lost-phone 12 who do i ring to lock my wallet if my phone disappears
+wallet-unbanked 1 I've never had a bank account, can i still have a mobile wallet
+wallet-unbanked 2 Who actually enrolls me in the wallet if I'm unbanked?
+wallet-documents 1 Which identification do i take with me to open a wallet
+wallet-documents 2 Where can I make sure the list of wallet paperwork is up to date?
+wallet-registration 1 Which site should I use to open my wallet via the web?
+wallet-registration 2 how do i finish the online wallet request after putting in all the info
+wallet-count 1 whats the most mobile wallets a person can get here
+wallet-count 2 could both my wallets use my current phone number
+wallet-count 3 if the wallets share a number how is the receiving one chosen
+wallet-interprovider 1 Is money sent between two different wallet companies instant?
+wallet-interprovider 12 Do the two mobile wallets have to be with one provider?
+wallet-cash-deposit 1 Can I hand cash to someone to load my wallet?
+wallet-cash-deposit 2 how can i locate a cash in agent for a wallet
+wallet-cash-withdrawal 1 Where do I go to get physical cash out of the wallet?
+wallet-cash-withdrawal 2 When cashing out from a mobile wallet will they ask who I am?
+wallet-cardless-atm 1 Any way to put cash in my wallet at a machine with no card?
+wallet-cardless-atm 2 what code is used for cardless atm wallet withdrawal
+bills-availability 1 What's that eFAWATEERcom service offered in Jordan?
+bills-availability 2 Can I settle my phone bill at two in the morning with efawateercom?
+bills-categories 1 are tuition and electricity covered by the bills service
+bills-categories 2 how do i tell if this biller is on efawateercom
+bills-app 1 In my bank app where should I start for a water payment?
+bills-app 2 Does it take a while to process the bill once I've paid in the app?
+bills-channels 1 How do I pay bills on the web if I have no app?
+bills-channels 2 Is an ATM an option to settle a bill in person?
+bills-inquiry 1 can i look up the amount i owe in my ewallet
+bills-inquiry 2 does my wallet let me pay the bill I just looked up

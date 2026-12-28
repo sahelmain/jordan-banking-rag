@@ -1,6 +1,23 @@
-import { buildIndex, topics, trustedSource } from './retrieval.mjs';
-import { promptFor, extractAnswer } from './grounding.mjs';
-import { makeQuestions, findQuestions } from './questions.mjs';
+import { topics, trustedSource } from './sources.mjs';
+import { firstAnswer } from './first-answer.mjs';
+import { modelRequest, focusRange } from './grounding.mjs';
+import docs from './knowledge.json' with { type: 'json' };
+import {
+  makeQuestions,
+  findQuestions,
+  serviceCards,
+  exampleLinks,
+  abroadPrompts,
+  abroadRelated,
+  cliqRelated,
+} from './questions.mjs';
+
+// The same module starts in the head. Keep the app usable even if that
+// script is unavailable. An early question will be processed once ready.
+const automatic = import('./start.mjs').then(
+  (module) => module.localAI,
+  () => null,
+);
 
 const $ = (s) => document.querySelector(s);
 const text = (tag, value, cls) => {
@@ -37,24 +54,13 @@ function appendSources(parent, note, number) {
 }
 const box = $('#answer'),
   input = $('#question');
-let docs,
-  questions,
+let questions,
   ask,
-  model,
   turn,
-  loading,
   round = 0;
-let pending = Promise.resolve();
-const sets = [
-  ['cliq-send', 'wallet-lost-phone', 'bills-channels', 'iban-format'],
-  ['cliq-return', 'wallet-bank', 'bills-categories', 'iban-name'],
-  ['cliq-wrong-recipient', 'wallet-close', 'bills-app', 'iban-purpose'],
-  ['cliq-alias', 'wallet-request', 'bills-availability', 'iban-status'],
-  ['cliq-unregistered', 'wallet-basic-phone', 'bills-channels', 'iban-format'],
-];
 function suggest() {
   $('#cards').replaceChildren();
-  for (const id of sets[round % sets.length]) {
+  for (const id of serviceCards[round % serviceCards.length]) {
     const d = docs.find((doc) => doc.id === id);
     const btn = document.createElement('button');
     btn.className = 'card';
@@ -112,14 +118,7 @@ function fitInput() {
   input.style.height = Math.min(input.scrollHeight, 144) + 'px';
 }
 // Only named examples can be opened from a link. Never copy user input to a URL.
-const linkedExamples = new Map([
-  ['#outside-jordan', 'I’m outside Jordan.'],
-  ['#city-example', 'I’m in São Paulo, Brazil.'],
-  ['#country-example', 'I’m in Japan. Can I use CliQ to pay someone in Amman?'],
-  ['#which-place', 'I’m in Safi.'],
-  ['#banking-abroad', 'Can I use CliQ while abroad?'],
-  ['#send-abroad', 'Can I send money abroad with CliQ?'],
-]);
+const linkedExamples = new Map(exampleLinks);
 function clearExample() {
   if (linkedExamples.has(location.hash))
     history.replaceState(null, '', location.pathname + location.search);
@@ -217,26 +216,11 @@ function choices(label, items, cls = 'followups') {
   return group;
 }
 function accessQuestions() {
-  const primary = choices('More questions about banking abroad', [
-    'What if I don’t have roaming?',
-    'Can I use CliQ from abroad to pay in Jordan?',
-    'Can I pay a foreign account with CliQ?',
-  ]);
+  const primary = choices('More questions about banking abroad', abroadPrompts);
   const related = document.createElement('details');
   related.append(
     text('summary', 'More about app access and payments'),
-    choices(
-      'Related questions',
-      [
-        'Why did the CBJ restrict access to banking apps abroad?',
-        'When will Jordan lift the overseas banking restrictions?',
-        'Which currencies does CliQ accept?',
-        'What if a CliQ transfer never arrives?',
-        'What if I send money to the wrong person?',
-        'I lost my phone abroad. How can I freeze my wallet?',
-      ],
-      'related',
-    ),
+    choices('Related questions', abroadRelated, 'related'),
   );
   box.append(primary, related);
 }
@@ -262,7 +246,7 @@ function reset() {
   renderQuick();
   input.focus();
 }
-function showAnswer() {
+async function showAnswer() {
   const question = input.value.trim();
   if (!ask || !question) {
     input.focus();
@@ -271,7 +255,34 @@ function showAnswer() {
   turn?.abort();
   turn = new AbortController();
   const { signal } = turn;
-  const result = ask(question);
+  let result = ask(question);
+  if (result instanceof Promise) {
+    // A link or follow-up can submit without firing an input event. Do
+    // not leave the previous answer under a different question.
+    box.hidden = true;
+    box.replaceChildren();
+    delete box.dataset.processed;
+    const status = $('#status');
+    status.textContent = 'Finding the relevant notes…';
+    status.hidden = false;
+    signal.addEventListener(
+      'abort',
+      () => {
+        status.hidden = true;
+      },
+      { once: true },
+    );
+    result = await result;
+    if (signal.aborted) return;
+    status.hidden = true;
+    if (!result) {
+      status.textContent =
+        'Search could not start. You can still choose one of the questions below.';
+      status.hidden = false;
+      renderQuick();
+      return;
+    }
+  }
   const ok = result.status === 'answer';
   const travel = result.sources[0]?.topic === 'travel';
   if (result.status === 'private' || result.omitQuestion) {
@@ -279,6 +290,7 @@ function showAnswer() {
     fitInput();
   }
   box.replaceChildren();
+  delete box.dataset.processed;
   box.hidden = false;
   $('#quick').hidden = true;
   box.dataset.response = ok ? 'match' : 'notice';
@@ -302,74 +314,28 @@ function showAnswer() {
   heading.append(text('h2', title), clear);
   box.append(heading);
   if (ok) {
-    // The date, exception and provider check must stay together even in AI mode.
-    if (model && !travel && !result.omitQuestion) {
-      const gen = text('div', '', 'gen');
-      gen.append(text('small', 'Generating an answer on your device…'));
-      box.append(gen);
-      const engine = model;
-      pending = pending.then(async () => {
-        if (signal.aborted) return;
-        try {
-          const draft = (await engine.generate(promptFor(question, result), signal)).trim();
-          if (signal.aborted) return;
-          const summary = extractAnswer(draft, result);
-          if (summary === result.answer) {
-            gen.replaceChildren(
-              text(
-                'small',
-                'On-device AI selected the full source note' +
-                  (result.sources.length > 1 ? 's.' : '.'),
-              ),
-            );
-          } else if (summary) {
-            gen.replaceChildren(
-              text('small', 'AI summary · Excerpt from the cited guidance below'),
-              text('p', summary),
-            );
-          } else
-            gen.replaceChildren(
-              text(
-                'small',
-                'Showing the original guidance because the AI draft could not be verified.',
-              ),
-            );
-        } catch {
-          if (!signal.aborted)
-            gen.replaceChildren(
-              text('small', 'AI summary unavailable. The source note is still available.'),
-            );
-        }
-      });
-    }
+    const notes = [];
     result.sources.forEach((d, i) => {
       if (travel && result.sources.length > 1)
         box.append(text('h3', i === 0 ? d.title : 'Where the money can go'));
       const para = text('p', d.text);
+      notes.push(para);
       box.append(para);
       appendSources(box, d, i + 1);
     });
     if (result.sources.length === 1 && result.sources[0].id === 'travel-access') accessQuestions();
     if (result.sources[0].id === 'cliq-missing') {
-      box.append(
-        choices(
-          'Related CliQ questions',
-          [
-            'How do I know they received my CliQ transfer?',
-            'What if I sent CliQ to the wrong person?',
-          ],
-          'related',
-        ),
-      );
+      box.append(choices('Related CliQ questions', cliqRelated, 'related'));
     }
     const trace = document.createElement('details');
     trace.append(text('summary', 'How was this answer found?'));
+    const explanation = text('p', '', 'excerpt');
     trace.append(
       text(
         'p',
         travel
-          ? 'The guide distinguishes the network you use to open your app from the destination of a transfer. It shows the full dated access note, even in AI mode. It cannot check your account or your provider’s current policy.'
-          : 'Search compares your words with English questions and notes, giving more weight to distinctive terms. The cited text summarizes the source. The optional local model selects relevant sentences from these notes. The app checks the wording and keeps conditions and warnings.',
+          ? 'The guide distinguishes the network you use to open your app from the destination of a transfer. It includes the date and explains when to check with your provider. It cannot check your account or your provider’s current policy.'
+          : 'Search compares your words with English questions and notes, giving more weight to distinctive terms. The cited text summarizes the source. The full note stays visible so you can check any conditions.',
         'excerpt',
       ),
     );
@@ -386,6 +352,30 @@ function showAnswer() {
       trace.append(list);
     }
     box.append(trace);
+    const request = modelRequest(question, result);
+    if (request)
+      automatic.then((ai) => {
+        if (!ai || signal.aborted) return;
+        ai.run(request, signal, (generation) => {
+          let highlighted = false;
+          result.sources.forEach((note, index) => {
+            const range = focusRange(note, generation, index, question);
+            if (!range) return;
+            const [a, b] = range;
+            notes[index].replaceChildren(
+              note.text.slice(0, a),
+              text('mark', note.text.slice(a, b)),
+              note.text.slice(b),
+            );
+            highlighted = true;
+          });
+          explanation.textContent = highlighted
+            ? 'The on-device model and a separate wording check agreed on the highlighted sentence.'
+            : 'The model checked the topic on this device. The guide shows the full note without emphasis.';
+          trace.append(explanation);
+          box.dataset.processed = 'local';
+        });
+      });
   } else {
     const needsTopic = result.status === 'clarify' && !result.choices;
     if (!needsTopic) box.append(text('p', result.answer));
@@ -449,71 +439,27 @@ $('#showSources').onclick = () => $('#library').showModal();
 document.querySelectorAll('.close').forEach((b) => {
   b.onclick = () => b.closest('dialog').close();
 });
-const modal = $('#options'),
-  enable = $('#enable'),
-  label = $('#loading'),
-  bar = $('progress');
-$('#ai').onclick = () => modal.showModal();
-modal.onclose = () => loading?.abort();
-enable.onclick = async () => {
-  if (loading) {
-    loading.abort();
-    return;
-  }
-  if (model) {
-    reset();
-    const old = model;
-    model = null;
-    $('#mode').textContent = 'Optional';
-    delete $('#mode').dataset.active;
-    enable.textContent = 'Download and run Qwen3';
-    label.textContent = '';
-    modal.close();
-    await pending;
-    await old.release();
-    return;
-  }
-  loading = new AbortController();
-  const { signal } = loading;
-  bar.value = 0;
-  enable.textContent = 'Cancel download';
-  label.textContent = 'Preparing the download…';
-  try {
-    const { loadGenerator } = await import('./generator.mjs');
-    signal.throwIfAborted();
-    model = await loadGenerator((state, n) => {
-      bar.hidden = state !== 'download';
-      if (state === 'download') {
-        if (bar.value !== n) {
-          bar.value = n;
-          label.textContent = 'Downloading Qwen3 · ' + n + '%';
-        }
-      } else label.textContent = 'Starting Qwen3 on this device…';
-    }, signal);
-    label.textContent = 'The model is running in this tab.';
-    $('#mode').textContent = 'Active';
-    $('#mode').dataset.active = 'yes';
-    enable.textContent = 'Turn off the model';
-    modal.close();
-    if (input.value.trim()) showAnswer();
-  } catch (e) {
-    if (!signal.aborted) console.warn('Local generation unavailable', e.name);
-    label.textContent = signal.aborted
-      ? 'Download canceled.'
-      : 'Could not start Qwen3. Check your connection or try desktop Chrome. Search still works.';
-    enable.textContent = 'Download and run Qwen3';
-  } finally {
-    loading = null;
-    bar.hidden = true;
-  }
-};
+$('#ai').onclick = () => $('#about-ai').showModal();
+function displayStatus(state) {
+  const mode = $('#mode');
+  const labels = {
+    starting: ['Starting', 'You can ask a question while the model starts.'],
+    ready: ['Ready', 'The model is running on this device.'],
+    fallback: [
+      'Search only',
+      'The model is unavailable. You can still ask questions and read cited answers.',
+    ],
+  };
+  const [label, description] = labels[state];
+  mode.textContent = label;
+  mode.toggleAttribute('data-active', state === 'ready');
+  $('#ai-state').textContent = description;
+}
+automatic.then((ai) => (ai ? ai.watch(displayStatus) : displayStatus('fallback')));
 try {
-  const data = await fetch('./knowledge.json');
-  if (!data.ok) throw Error('Missing source file');
-  docs = await data.json();
   const sources = docs.flatMap((note) => (note.handbook ? [note, note.handbook] : [note]));
   if (!sources.every(trustedSource)) throw Error('Unexpected source');
-  ask = buildIndex(docs);
+  ask = firstAnswer(docs, GUIDE_EXAMPLES, () => import('./search.mjs'));
   const links = new Map(sources.map((d) => [d.url, d]));
   $('#references').append(...Array.from(links.values(), sourceLink));
   populateFAQs();
@@ -525,5 +471,6 @@ try {
   window.addEventListener('hashchange', openLinkedExample);
   openLinkedExample();
 } catch {
+  $('#status').hidden = false;
   $('#status').textContent = 'Could not load the sources. Please check your connection and reload.';
 }
