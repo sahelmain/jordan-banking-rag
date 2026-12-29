@@ -1,3 +1,4 @@
+import { isOrderCheckShortcut, setupOrderCheck } from './order-check/view.mjs';
 import { setupFare, setupStudy } from './activity-ui.mjs';
 import { setupPractice, storyLinks } from './practice.mjs';
 import { prepareReturnVisits } from './return-visits.mjs';
@@ -119,9 +120,10 @@ function fitInput() {
   input.style.height = Math.min(input.scrollHeight, 144) + 'px';
 }
 // Only view names and fixed public examples appear in the page address.
-let practice, leaveFare, leaveStudy, currentMode;
+let practice, orderCheck, leaveFare, leaveStudy, currentMode;
 const sections = {
   practice: ['#practice', 'Practice CliQ payments'],
+  orders: ['#orders-view', 'Order Check'],
   fare: ['#fare', 'Split the fare'],
   study: ['#study-view', 'One-minute study'],
   guide: ['#guide', 'Ask about payments in Jordan'],
@@ -131,7 +133,12 @@ function showSection(mode) {
   if (currentMode !== mode) {
     if (currentMode === 'fare') leaveFare();
     if (currentMode === 'study') leaveStudy();
+    if (mode === 'orders') {
+      orderCheck ??= setupOrderCheck($('#orders-view'), $('#orders-template'));
+    }
     if (mode === 'fare' || mode === 'study') {
+      // Clear records even if the owner visited Ask or Practice in between.
+      orderCheck?.clear();
       // Shared-device activities must never reveal the last person's typed
       // question or catalog search when another person takes the phone.
       activeTopic = '';
@@ -297,6 +304,7 @@ function openLinkedExample(userNavigation = false) {
   const hash = location.hash;
   const id = storyLinks.get(hash);
   // A history navigation can also arrive while a modal is open.
+  orderCheck?.closeDialogs();
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
   if (id || !hash || hash === '#home' || hash === '#practice') {
     const goal = id || 'sale';
@@ -304,6 +312,9 @@ function openLinkedExample(userNavigation = false) {
     if (goal !== practice.id) practice.load(goal);
     $('#to-practice').href = '#practice-' + goal;
     if (userNavigation) $('#story-heading').focus({ preventScroll: true });
+  } else if (hash === '#order-check') {
+    showSection('orders');
+    if (userNavigation) orderCheck.focus();
   } else if (hash === '#split-the-fare' || hash === '#study') {
     const mode = hash === '#study' ? 'study' : 'fare';
     showSection(mode);
@@ -337,6 +348,12 @@ async function showAnswer(previousPlace) {
   const question = input.value.trim();
   if (!ask || !question) {
     input.focus();
+    return;
+  }
+  if (isOrderCheckShortcut(question)) {
+    reset(false);
+    setPage('#order-check');
+    openLinkedExample(true);
     return;
   }
   turn?.abort();
@@ -430,6 +447,12 @@ async function showAnswer(previousPlace) {
       accessQuestions(place);
     if (result.sources[0].id === 'cliq-missing') {
       box.append(choices('Related CliQ questions', cliqRelated, 'related'));
+    }
+    if (['cliq-confirmation', 'cliq-qr'].includes(result.sources[0].id)) {
+      const link = text('a', 'Selling by CliQ? Try Order Check', 'link practice-entry');
+      link.href = '#order-check';
+      link.append(icon('arrow'));
+      box.append(link);
     }
     const route = travel
       ? 'travel'
@@ -630,6 +653,7 @@ try {
   // When sharing a device, returning through the back/forward cache
   // should not recover an individual choice or partial prediction.
   window.addEventListener('pagehide', () => {
+    orderCheck?.clear();
     if (currentMode === 'fare') leaveFare();
     if (currentMode === 'study') leaveStudy();
   });

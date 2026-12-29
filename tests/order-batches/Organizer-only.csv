@@ -1,0 +1,25 @@
+batch,order_id,expected,reason
+A,ZA-450,HOLD,One fils off
+A,ZA-451,CHECKABLE,
+A,ZA-452,HOLD,Shared reference
+A,ZA-453,CHECKABLE,
+A,ZA-454,HOLD,Missing reference
+A,ZA-455,CHECKABLE,
+A,ZA-456,HOLD,pending
+A,ZA-457,CHECKABLE,
+A,ZA-458,CHECKABLE,
+A,ZA-459,HOLD,Shared reference
+A,ZA-460,CHECKABLE,
+A,ZA-461,HOLD,Used in the earlier batch
+B,NB-870,CHECKABLE,
+B,NB-871,CHECKABLE,
+B,NB-872,HOLD,Shared reference
+B,NB-873,CHECKABLE,
+B,NB-874,HOLD,Used in the earlier batch
+B,NB-875,HOLD,Shared reference
+B,NB-876,CHECKABLE,
+B,NB-877,CHECKABLE,
+B,NB-878,CHECKABLE,
+B,NB-879,HOLD,One fils off
+B,NB-880,HOLD,Missing reference
+B,NB-881,HOLD,reversed

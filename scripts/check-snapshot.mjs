@@ -109,6 +109,7 @@ export async function checkSnapshot(version) {
     return (await reply)?.name;
   }
   assert.equal(await served('./#ask-iban-format'), 'index.html');
+  assert.equal(await served('./#order-check'), 'index.html');
   assert.equal(await served('index.html'), 'index.html');
   assert.equal(await served('worker.mjs?v=' + version, 'same-origin'), 'worker.mjs');
   for (const path of [

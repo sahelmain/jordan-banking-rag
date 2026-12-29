@@ -10,6 +10,8 @@ await rm('dist', { recursive: true, force: true });
 await cp('docs', 'dist', { recursive: true });
 await writeFile('dist/index.html', await page());
 await writeFile('dist/style.css', await styles());
+// The scoped seller UI and matching rules are already in the page bundle.
+await rm('dist/order-check', { recursive: true, force: true });
 for (const asset of [
   'practice.html',
   'fare.html',

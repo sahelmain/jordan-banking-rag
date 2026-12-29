@@ -153,7 +153,7 @@ test('Rates include unsure, and exported data contains only the four aggregate r
   ]);
 });
 
-test('The four guide sections share one shell, one set of drawings and complete control labels', async () => {
+test('The five guide sections share one shell, one set of drawings and complete control labels', async () => {
   const html = await page(),
     css = await styles();
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
@@ -163,6 +163,8 @@ test('The four guide sections share one shell, one set of drawings and complete 
   );
   for (const key of [
     'practice',
+    'orders-view',
+    'orders-template',
     'fare',
     'study-view',
     'guide',
@@ -176,7 +178,7 @@ test('The four guide sections share one shell, one set of drawings and complete 
     'answer',
   ])
     assert(ids.includes(key), key);
-  for (const hash of ['practice-sale', 'split-the-fare', 'study', 'questions'])
+  for (const hash of ['practice-sale', 'order-check', 'split-the-fare', 'study', 'questions'])
     assert(html.includes('href="#' + hash + '"'));
   assert(!html.includes('<iframe'));
   for (const match of html.matchAll(

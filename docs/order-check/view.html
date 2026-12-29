@@ -1,0 +1,294 @@
+<svg
+  width="0"
+  height="0"
+  aria-hidden="true"
+  style="position: absolute"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <symbol id="box" viewBox="0 0 24 24">
+    <path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4" />
+  </symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+  <symbol id="order-lock" viewBox="0 0 24 24">
+    <path d="M7 9V7a5 5 0 0 1 10 0v2m-5 5v2" />
+    <rect x="4" y="9" width="16" height="12" rx="3" />
+  </symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5" /></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16" /></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+  <symbol id="order-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+  <symbol id="warning" viewBox="0 0 24 24">
+    <path d="M12 7v6m0 4h.01" />
+    <circle cx="12" cy="12" r="10" />
+  </symbol>
+</svg>
+<div class="shell">
+  <div class="bar">
+    <div class="brand">
+      <svg aria-hidden="true"><use href="#box" /></svg>Order Check
+    </div>
+    <nav aria-label="Workspace">
+      <button class="link" id="help">
+        <span class="long-help">How it works</span>
+        <span class="short-help">Help</span>
+      </button>
+      <button class="outline" id="new">
+        <svg><use href="#add" /></svg>
+        New batch
+      </button>
+    </nav>
+  </div>
+  <p class="batch-warning" id="batch-warning" hidden>
+    Save your list before opening Split the fare or Study. Sharing this device clears your batch.
+  </p>
+  <div class="hero">
+    <section class="intro">
+      <div class="eyebrow">
+        <span id="source">Fictional shop</span>
+        <span>Before pickup</span>
+      </div>
+      <h1 id="title" tabindex="-1">Checking the batch…</h1>
+      <p id="sub"></p>
+    </section>
+    <section class="ticket" aria-label="Order and incoming deposit totals">
+      <div class="totals">
+        <div>
+          <span id="orders-label"></span>
+          <b id="orders-total"></b>
+        </div>
+        <div>
+          <span id="credits-label"></span>
+          <b id="credits-total"></b>
+        </div>
+      </div>
+      <div class="road">
+        <span id="gap"></span>
+        <svg viewBox="0 0 212 87" class="truck" aria-hidden="true">
+          <g fill="none" stroke="#6ea08a" stroke-width="1.1">
+            <path
+              d="M1 76h210M7 75V52h19v23m0-24V30h25v26m-14-26v-9h5v9m10 45V45h9V33h16v42m89 0V41h14v7h14v27m1-24V29h12v46"
+            />
+            <path
+              d="M11 58h4m2 0h4m-10 6h4m2 0h4m11-27h4m3 0h4m-11 6h4m3 0h4m139 11h5m-5 6h5m12-24h4"
+            />
+          </g>
+          <circle cx="158" cy="25" r="17" fill="#ffcb82" />
+          <path d="M136 26h44m-43 6h44" stroke="#194c40" stroke-width="2" />
+          <g stroke="#183e35" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M44 25q0-4 4-4h79q4 0 4 4v41H44Z" fill="#fff2cf" />
+            <path d="M131 31h20q5 0 8 4l16 17v14h-44Z" fill="#ed744d" />
+            <path d="M138 37h14l12 13h-26z" fill="#b0dace" />
+            <rect x="40" y="62" width="139" height="7" rx="3" fill="#f9b66c" />
+            <path d="M47 55h80" stroke="#db5734" stroke-width="4" />
+            <path d="M139 55h6m25 2h5" />
+            <g fill="#15382f" stroke="#ffeac5">
+              <circle cx="68" cy="68" r="9" />
+              <circle cx="153" cy="68" r="9" />
+            </g>
+            <g fill="#ffeac5">
+              <circle cx="68" cy="68" r="4" />
+              <circle cx="153" cy="68" r="4" />
+            </g>
+          </g>
+          <path d="m71 35 29-8-10 20-8-6-6 4 2-7Z" fill="#e55731" />
+          <path d="m77 45 2-7 21-11-18 14Z" fill="#9a3e26" />
+          <path
+            d="M29 60h14M24 54h11m-18 6h5"
+            stroke="#ffcc8c"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+    </section>
+  </div>
+  <div class="tools">
+    <div>
+      <h2>Order review</h2>
+      <button class="text-link" id="edit">Edit records</button>
+    </div>
+    <button class="primary" id="pack">
+      <svg><use href="#box" /></svg>
+      Packing list
+      <span id="packed"></span>
+    </button>
+  </div>
+  <div class="workspace">
+    <section class="queue" aria-label="Orders">
+      <div id="filters" role="group" aria-label="Filter the orders"></div>
+      <div class="list-head">
+        <span>Order</span>
+        <span>JOD</span>
+        <span>Reference</span>
+        <span>Review</span>
+        <span></span>
+      </div>
+      <div id="list"></div>
+      <details id="extra">
+        <summary id="extra-title"></summary>
+        <div id="extra-body"></div>
+      </details>
+    </section>
+    <section id="inspector" aria-label="Selected order" tabindex="-1"></section>
+  </div>
+  <div class="undo" id="undo-wrap" hidden>
+    <span id="note" role="status"></span>
+    <button class="text-link" id="undo">Undo</button>
+  </div>
+  <footer aria-label="Record privacy">
+    <span>
+      <svg><use href="#order-lock" /></svg>
+      Records stay in this tab
+    </span>
+    <span>Compares records only · No bank connection</span>
+    <button class="text-link" id="reset">Reset sample</button>
+  </footer>
+  <div class="sr" role="status" id="live"></div>
+</div>
+<dialog id="editor" aria-labelledby="edit-title">
+  <div class="dialog-top">
+    <h2 id="edit-title">New batch</h2>
+    <button data-close aria-label="Close records">
+      <svg><use href="#close" /></svg>
+    </button>
+  </div>
+  <p>
+    Compare one batch of prepaid JOD orders with incoming credits you checked in your own account.
+    Use fictional or masked codes only. Leave out names, phone numbers, account numbers, bank
+    statements and screenshots.
+  </p>
+  <div id="edit-tabs" role="group" aria-label="Lists to edit"></div>
+  <details id="manual">
+    <summary id="manual-title">Enter one row</summary>
+    <div id="fields"></div>
+    <div class="file-actions">
+      <button class="text-link" id="discard">Clear row</button>
+      <button class="outline" id="insert">Add row</button>
+    </div>
+  </details>
+  <label id="edit-label" for="raw"></label>
+  <p id="edit-hint" class="muted"></p>
+  <textarea
+    aria-describedby="edit-hint"
+    id="raw"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    wrap="off"
+  ></textarea>
+  <div class="file-actions">
+    <button id="choose" class="text-link">Open CSV</button>
+    <input
+      type="file"
+      aria-label="Choose a masked file"
+      autocomplete="off"
+      accept=".csv,.tsv,.txt"
+      hidden
+      id="input-file"
+    />
+    <button class="text-link" id="template">Save example CSV</button>
+  </div>
+  <p class="small">
+    Use the headers shown and keep leading zeros. Separate columns with commas or tabs. One deposit
+    per order. Codes must match exactly. Case-only variations also trigger a duplicate check. No
+    automatic matches by amount. Use the same masked codes in all files. Each list supports up to
+    1,000 rows and each code can have up to 24 characters.
+  </p>
+  <p id="editor-err" role="alert" hidden></p>
+  <p id="replaces" class="small">
+    Loading a batch replaces the current records. Save your packing list first. Starting Split the
+    fare or Study, leaving the site or reloading clears your batch.
+  </p>
+  <div class="actions">
+    <button class="outline" id="advance">Next list</button>
+    <button class="primary" id="apply">Compare lists</button>
+  </div>
+</dialog>
+<dialog id="handoff" aria-labelledby="pack-title">
+  <div class="dialog-top">
+    <h2 id="pack-title">Packing list</h2>
+    <button data-close aria-label="Close packing list">
+      <svg><use href="#close" /></svg>
+    </button>
+  </div>
+  <p id="pack-note"></p>
+  <pre id="slip"></pre>
+  <div class="actions">
+    <button class="primary" id="save-list">
+      <svg><use href="#file" /></svg>
+      Save list
+    </button>
+    <button class="outline" id="copy-list">Copy list</button>
+  </div>
+  <p class="small" id="copy-info" role="status"></p>
+  <section class="private">
+    <b>For the owner only</b>
+    <p>
+      Keep a separate CSV of checked order IDs and references. Load it as past use next time to
+      catch reused codes. No history is saved automatically.
+    </p>
+    <button id="history" class="text-link">Save private history</button>
+  </section>
+</dialog>
+<dialog id="intro" aria-labelledby="intro-title">
+  <div class="dialog-top">
+    <h2 id="intro-title">Before the courier arrives</h2>
+    <button data-close aria-label="Close help">
+      <svg><use href="#close" /></svg>
+    </button>
+  </div>
+  <p>
+    The fictional shop expects 120 JOD. The incoming deposits also total 120 JOD. Two orders point
+    to the same deposit. Which parcel needs a second look?
+  </p>
+  <ol>
+    <li>
+      Open
+      <b>AM-106</b>. Compare both order codes against the seller’s sample notes. Correct the
+      reference, then check the other order.
+    </li>
+    <li>
+      Try
+      <b>New batch</b>
+      to enter masked records by hand or load sample files. Use a common reference only if both
+      records support it.
+    </li>
+    <li>
+      Check each candidate in your own account before marking it checked. A screenshot or a similar
+      amount alone is insufficient.
+    </li>
+    <li>
+      Use
+      <b>Packing list</b>
+      to copy just the order codes and decisions. All unchecked orders stay on hold.
+    </li>
+  </ol>
+  <p>
+    This tool compares the records you supply. It cannot authenticate a file, confirm settlement,
+    detect fraud or make payments. Review split payments, refunds and reversals separately. A
+    missing credit may mean a limited export or a delay.
+  </p>
+  <p>
+    Your records stay in this tab. Reloading, leaving the site or opening Split the fare or Study
+    clears them. Discard old packing lists when anything changes.
+  </p>
+  <div class="actions"><button class="primary" data-close>Got it</button></div>
+</dialog>
+<dialog id="restart" aria-labelledby="reset-title">
+  <div class="dialog-top">
+    <h2 id="reset-title">Replace this batch?</h2>
+    <button data-close aria-label="Close reset">
+      <svg><use href="#close" /></svg>
+    </button>
+  </div>
+  <p>
+    This clears all active records and checks and restores the fictional shop. Already downloaded
+    files stay on your device.
+  </p>
+  <div class="actions">
+    <button class="outline" data-close>Keep working</button>
+    <button class="primary" id="restart-ok">Load sample</button>
+  </div>
+</dialog>

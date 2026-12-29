@@ -8,7 +8,7 @@
     <title>Jordan Pay Guide | Practice CliQ payments</title>
     <meta
       name="description"
-      content="Try a CliQ payment, split a taxi fare with a friend, take a one-minute study or ask about payments and banking abroad. An independent English-language guide with source links by Sahel Azzam."
+      content="Practice CliQ, compare prepaid orders and incoming deposits with Order Check, split a fare or ask about payments and banking abroad in Jordan."
     />
     <link rel="canonical" href="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta
       property="og:description"
-      content="Practice with two fictional balances, split a fare with a friend, try a one-minute payment study or ask the guide."
+      content="Practice with two fictional balances, try a seller’s order review, split a fare, take the one-minute study or ask the guide."
     />
     <meta property="og:image" content="https://sahelmain.github.io/jordan-banking-rag/share.png" />
     <meta property="og:image:alt" content="Jordan Pay Guide shows an 85 JOD CliQ request and two fictional account balances in a camera sale" />
@@ -96,7 +96,8 @@
         </a>
         <div class="switcher" role="group" aria-label="Guide sections">
           <a href="#practice-sale" id="to-practice" aria-current="page">Practice</a>
-          <a href="#split-the-fare" id="to-fare">Split the fare</a>
+          <a href="#order-check" id="to-orders">Order Check</a>
+          <a href="#split-the-fare" id="to-fare">Split<span> the</span> fare</a>
           <a href="#study" id="to-study">Study</a>
           <a href="#questions" id="to-guide">Ask<span> the guide</span></a>
         </div>
@@ -127,6 +128,7 @@
     <main>
       <!-- practice -->
       <div id="activity-edition" class="wide"></div>
+      <section id="orders-view" aria-label="Order Check" hidden></section>
       <!-- fare -->
       <!-- study -->
       <div id="guide">
@@ -198,6 +200,9 @@
       </div>
     </footer>
 
+    <template id="orders-template">
+      <!-- order-check -->
+    </template>
     <dialog id="chooser" aria-labelledby="chooser-title">
       <div class="row">
         <h2 id="chooser-title">All questions</h2>
@@ -228,6 +233,9 @@
       </p>
       <p class="fine">Travel guidance reviewed 29 December 2026. Check current terms with your bank or wallet provider.</p>
       <div id="references"></div>
+      <h3>Order Check</h3>
+      <p>The shop and its deposits are fictional. Matching rules compare the records you supply.
+        Only your provider can confirm an actual transfer.</p>
       <h3>Practice and transfer data</h3><div id="practice-citations"></div>
     </dialog>
     <dialog id="guide-details" aria-labelledby="guide-title">
@@ -240,6 +248,11 @@
       <p>
         Jordan Pay Guide is an independent project by Sahel Azzam. Try fictional CliQ payments and see both accounts change. You can also ask in English about CliQ, mobile wallets, bill
         payments, IBANs or using a Jordanian banking app abroad.
+      </p>
+      <p>
+        <strong>Order Check</strong> lets sellers compare prepaid orders with incoming deposits and make a
+        packing list. Use fictional or masked records only. Your records stay in this tab and are cleared
+        when you reload, leave the site or open either shared activity.
       </p>
       <p>
         In <strong>Split the fare</strong>, two people use one phone to predict the outcome of a taxi payment. The voluntary <strong>Study</strong> compares choices in a fictional sale. Run it with first-time volunteers on one device before showing the other examples.

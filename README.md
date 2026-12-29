@@ -2,11 +2,31 @@
 
 **You sold a camera for 85 JOD. The buyer sends a CliQ request. Who gets paid if you tap Accept?**
 
-[Try the camera sale](https://sahelmain.github.io/jordan-banking-rag/#practice-sale) · [Split the fare](https://sahelmain.github.io/jordan-banking-rag/#split-the-fare) · [One-minute study](https://sahelmain.github.io/jordan-banking-rag/#study) · [Ask the guide](https://sahelmain.github.io/jordan-banking-rag/#questions)
+[Try the camera sale](https://sahelmain.github.io/jordan-banking-rag/#practice-sale) · [Order Check](https://sahelmain.github.io/jordan-banking-rag/#order-check) · [Split the fare](https://sahelmain.github.io/jordan-banking-rag/#split-the-fare) · [One-minute study](https://sahelmain.github.io/jordan-banking-rag/#study) · [Ask the guide](https://sahelmain.github.io/jordan-banking-rag/#questions)
 
-[![The camera sale with an 85 JOD request, two balances and links to the other exercises](assets/preview.png)](https://sahelmain.github.io/jordan-banking-rag/)
+[![The camera sale with an 85 JOD request, two balances and links to Order Check and the other activities](assets/preview.png)](https://sahelmain.github.io/jordan-banking-rag/)
 
 Jordan Pay Guide is an independent English-language project by Sahel Azzam. Try a payment decision, see both balances change and rewind the example. The people, amounts and accounts in the exercises are fictional. The guide cannot access a bank account or move money.
+
+## Order Check for sellers
+
+**Six orders. Six deposits. Both total 120 JOD. Should the courier take all six parcels?**
+
+[Open Order Check](https://sahelmain.github.io/jordan-banking-rag/#order-check) or type “Which orders can I pack?” in Ask. In the fictional shop, AM-105 and AM-106 share one deposit reference. Open **Compare records** on AM-106, review the sample note, then select **Try BK-406 instead**. The totals stay the same. Mark the sample checked and open **Packing list**. Only AM-106 is checked. The other five stay on hold until you review them.
+
+[![Order Check highlighting two orders that share the same deposit reference](assets/order-check.png)](https://sahelmain.github.io/jordan-banking-rag/#order-check)
+
+**Try a different batch.** Select **New batch** and enter masked records by hand, paste cells or open UTF-8 CSV or TSV files. [Batch A](tests/order-batches/Batch-A) and [Batch B](tests/order-batches/Batch-B) each have 12 fictional orders. Load all three files from the same folder, then choose **Compare lists**.
+
+| List | Header | Rules |
+| --- | --- | --- |
+| Orders | `order_id,jod,reference` | One prepaid order per row. Leave an unknown reference blank to hold the order. |
+| Deposits | `reference,jod,status,order_note` | One incoming entry per reference. Use posted, pending or reversed. The optional note holds an order code. |
+| Past use | `reference,order_id` | Optional. Load a saved private history to check against earlier assignments. |
+
+Use fictional or masked codes up to 24 characters and positive JOD amounts with up to three decimal places. Each list accepts up to 1,000 rows. The [comparison rules](docs/order-check/check.mjs) use integer fils. They require an exact reference and amount, a single posted credit, no conflicting note and no detected reuse. Editing a reference clears previous packing checks. Ambiguous cases, split payments and refunds need separate review.
+
+**Privacy and limits.** The tool compares records locally. It cannot access a bank, authenticate a screenshot or verify settlement. Confirm each credit in your own account before marking an order checked. Leave out names, account numbers, phone numbers and security codes. A packing list contains order codes and decisions. Keep the private history CSV with the owner. Only supplied history is checked for reuse. Save any needed files before reloading, leaving the site or opening Split the fare or Study. Those actions clear the batch. Downloaded files stay on your device.
 
 ## Try it with someone
 
@@ -95,7 +115,7 @@ Use only fictional examples in the CLI. Shells may retain typed commands.
 
 ### Build a single-file copy
 
-After installing dependencies, run `npm run build:preview` and open `dist/Jordan-Pay-Guide.html` in a browser. The file includes all four sections, notes, place names, fonts, artwork and model. All four sections work offline. Opening external sources requires an internet connection. To refresh this copy, rebuild it with the latest source files.
+After installing dependencies, run `npm run build:preview` and open `dist/Jordan-Pay-Guide.html` in a browser. The file includes all five sections, notes, place names, fonts, artwork and model. All five sections work offline. Opening external sources requires an internet connection. To refresh this copy, rebuild it with the latest source files.
 
 ## Evaluation and limits
 
