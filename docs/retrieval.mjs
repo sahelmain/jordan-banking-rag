@@ -1,5 +1,11 @@
 import { canonicalText, normalize } from './text.mjs';
-import { tagPlaces, locationOnly, locationPrompt, matchedLocation } from './places.mjs';
+import {
+  tagPlaces,
+  locationOnly,
+  locationPrompt,
+  matchedLocation,
+  shortAccessQuestion,
+} from './places.mjs';
 import {
   paymentLanguage,
   policyContext,
@@ -198,6 +204,10 @@ function travelIntent(q) {
     // On a payments guide "I'm in Paris. Can I log in?" is a useful access
     // question. Keep this narrow so unrelated apps and tasks stay out of scope.
     if (!remote) return;
+    // Short, first-person questions about using an app while abroad.
+    // Keep a specific place and a complete intent. Do not match commands,
+    // account lookups, roaming costs or sign-ins to other services.
+    if (shortAccessQuestion(s)) return 'travel-access';
     const appProblem =
       /^my app (?:(?:wont|will not|doesnt|does not) (?:open|work|load)|(?:isnt|is not|not) (?:opening|working|loading))$/;
     const afterPlace = s.match(/(?:^| )(?:@away|abroad|overseas) (?:and )?(.+)$/)?.[1];

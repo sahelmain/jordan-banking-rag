@@ -1,5 +1,30 @@
 # Jordan Pay Guide
 
+**Practice edition · independent prototype.** You sold a camera for 85 JOD. A request arrives. Who gets paid if you accept? Watch both balances move, rewind and switch from seller to buyer.
+
+## Start here
+
+Use the extracted project directory for this edition. After installing Node.js 20 or newer, run the following commands.
+
+```sh
+npm ci --ignore-scripts
+npm run build:preview
+```
+
+Open `dist/Jordan-Pay-Guide.html` in your browser. The file works offline, including the English **Ask** mode. Source links open external websites. All balances and participants in Practice are fictional. The guide cannot move money, see an account or verify a transaction.
+
+- **Camera sale** (`#practice-sale`) lets you change the amount, switch roles and compare accepting a request with receiving a separate payment.
+- **Mistaken transfer** (`#practice-return`) shows two paths that end at identical balances. Compare their transaction records.
+- **Banking abroad** (`#practice-travel`) separates the traveler's connection from the destination account. Dates reflect the 27 December 2026 announcement. Consult the provider for current terms.
+- **Ask** (`#questions`) keeps the 47 cited questions and on-device model. Several answers link directly to practice.
+- **The wording study** is a separate [offline HTML file](research/Choice-Study.html). Give it to first-time volunteers before showing them the camera. See [research and pilot instructions](research/Field-notes.md). The study is excluded from the web build.
+
+The [payment rules](docs/replay.mjs) recompute balances from each scene’s starting values. A [set of tests](tests/replay.test.mjs) checks conservation of funds, replay, return references, travel conditions and historical averages. The language model is used only in Ask. Neither a question nor a model prediction can authorize a payment or change a practice balance.
+
+## English question guide
+
+The public links below open the published question guide. Use the local build above to try the practice edition.
+
 [Open the live assistant](https://sahelmain.github.io/jordan-banking-rag/) · [Inspect the source notes](docs/knowledge.json) · [Run the evaluation](eval/run.mjs)
 
 Jordan Pay Guide answers questions in English about payments in Jordan. Choose a question, describe a problem in your own words or [browse all 47 questions](https://sahelmain.github.io/jordan-banking-rag/#all-questions). Each answer links to its source.
@@ -50,13 +75,11 @@ The [update notice](docs/return-visits.mjs) warns when offline or unable to chec
 4. The [startup module](docs/start.mjs) loads the model in a worker. It [checks the file size and SHA-256](docs/local-ai.mjs) before inference, including on cached reads. The [browser engine](bankrag/t5.mjs) uses WebAssembly SIMD where available and has a JavaScript implementation for other devices.
 5. For eligible questions the [model](bankrag/generator.mjs) generates a short search phrase. When its topic agrees with retrieval, it can select a sentence to highlight. A [separate check](docs/grounding.mjs) requires a confident selection and supporting words. The full note, qualifications and source links stay visible. Try [How long is an IBAN in Jordan?](https://sahelmain.github.io/jordan-banking-rag/#ask-iban-format).
 
-## Run locally
+## Run a local server
 
-Use Node.js 20 or newer, npm and Python 3 for the local static file server.
+From this project folder, use Node.js 20 or newer, npm and Python 3 for the local static file server.
 
 ```sh
-git clone https://github.com/sahelmain/jordan-banking-rag.git
-cd jordan-banking-rag
 npm ci --ignore-scripts
 npm start
 ```

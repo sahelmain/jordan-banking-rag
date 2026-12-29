@@ -1,0 +1,94 @@
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="paper-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <path d="M0 0v3" stroke="#533d25" opacity=".24" stroke-width=".75"/>
+    </pattern>
+    <clipPath id="rim"><circle cx="52" cy="52" r="50"/></clipPath>
+    <symbol id="eyes" viewBox="0 0 104 104">
+      <path d="M40 45q5-3 9 0m9 0q4-3 9-1" stroke="#382621" stroke-width="2.5" fill="none"/>
+      <path d="M45 49v2m17-2v2" stroke="#382621" stroke-width="3" stroke-linecap="round"/>
+      <path d="m54 49-2 8 4 1m-6 5q5 3 10-1" stroke="#8c4936" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="seller" viewBox="0 0 104 104">
+      <g clip-path="url(#rim)">
+        <circle cx="52" cy="52" r="51" fill="#f2b864"/>
+        <circle cx="52" cy="52" r="50" fill="url(#paper-hatch)"/>
+        <path d="M10 106Q16 80 42 78l22-1q23 3 31 29" fill="#fff1d0"/>
+        <path d="M40 64v16l13 11 12-13-2-19" fill="#cd805a"/>
+        <path d="m40 68 24-3v12l-14 6-10-8" fill="#ab5e40"/>
+        <path d="M32 45q-7-4-6 4t9 10q1 13 18 16 19-4 19-25V36l-9-13-28 5Z" fill="#e29468"/>
+        <path d="M35 53q8 11 11 7t9-1q8-4 10-1l6-9q4 19-8 25-10 8-23-1-7-8-5-20" fill="#253531"/>
+        <path d="M31 47q-6-8-3-15-6-5 1-10 4-3 9-2 4-10 15-4 9-8 15 3 10 1 9 9 6 8-5 14l-5-12q-4 4-12 2-13 7-18 1Z" fill="#1d322d"/>
+        <path d="M34 27q2-5 9-4m4 2q6 2 11-4m5 4q5-2 7 2" fill="none" stroke="#617462" stroke-width="1.5"/>
+        <use href="#eyes" y="-1"/>
+        <path d="M50 63q5 3 10-1" fill="none" stroke="#fff0cc" stroke-width="1.6"/>
+        <path d="m39 77-17 5-8 28h36ZM65 77l15 6 12 23H58Z" fill="#308382"/>
+        <path d="m38 77-6 9 9-1-4 5 12 16M66 77l5 7-6 1 5 5-11 15" fill="none" stroke="#16473e" stroke-width="1.9"/>
+      </g>
+    </symbol>
+    <symbol id="buyer" viewBox="0 0 104 104">
+      <g clip-path="url(#rim)">
+        <circle cx="52" cy="52" r="51" fill="#b6d8c0"/>
+        <circle cx="52" cy="52" r="51" fill="url(#paper-hatch)"/>
+        <path d="M54 12q-22-2-30 23-3 13-2 22-1 13-8 21 12 11 39 8 28 2 35-9-7-8-8-27-1-37-26-38" fill="#263734"/>
+        <path d="M7 113q9-31 31-35h27q25 3 32 34" fill="#c44d32"/>
+        <path d="M41 62v15q10 16 22 0V60" fill="#cf845d"/>
+        <path d="M41 64v8l21 6V62" fill="#b57052"/>
+        <g transform="translate(104 0) scale(-1 1)">
+          <path d="M35 44q-8-3-7 6t9 8q5 14 15 15 14-1 17-20l1-19-26-12-8 8Z" fill="#f4af84"/>
+          <path d="M29 50q15-12 18-25 8 8 27 11l-6-15-19-4-15 4Z" fill="#263734"/>
+          <use href="#eyes"/>
+          <circle cx="42" cy="57" r="4" fill="#dd6c4b" opacity=".55"/>
+          <path d="M51 63q5 4 9-1" stroke="#993725" stroke-width="2.5" fill="none"/>
+          <circle cx="33" cy="56" r="2.4" fill="#ffdf8b"/>
+          <path d="M33 57q-4 4 .3 8 4-4 0-8" fill="#ffca68"/>
+        </g>
+        <path d="M42 78c-13 0-17 2-22 6l7 22h52l4-22q-8-4-20-6L52 91Z" fill="#e56645"/>
+        <path d="m38 76 14 15-14-6-5-6Zm28 0L52 91l13-5 6-6Z" fill="#ffe1ae"/>
+        <path d="M47 20q-16 5-17 28m36-25q9 10 10 25m-47 7q-2 11-6 15" stroke="#60745e" stroke-width="1.5" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="sender" viewBox="0 0 104 104">
+      <g clip-path="url(#rim)">
+        <circle cx="52" cy="52" r="51" fill="#ffbc9a"/>
+        <circle cx="52" cy="52" r="51" fill="url(#paper-hatch)"/>
+        <path d="M11 105q2-22 28-26h24q24 3 30 26" fill="#1b625a"/>
+        <path d="M41 63v19l10 9 12-10V61" fill="#b66b46"/>
+        <g transform="translate(104 0) scale(-1 1)">
+          <path d="M34 44q-9-4-8 5t9 9q8 20 21 17t15-24V33L42 21Z" fill="#cf8259"/>
+          <path d="M32 48q-11-9-1-23 11-18 34-8 14 5 8 20l-5-7q-12 5-28 0Z" fill="#243631"/>
+          <use href="#eyes"/>
+          <path d="M47 61q7-8 16 0" fill="#36271f"/>
+          <g fill="none" stroke="#18382e" stroke-width="2">
+            <circle cx="44" cy="49" r="8"/><circle cx="64" cy="49" r="8"/><path d="M52 48h4m-20 0-5-2"/>
+          </g>
+        </g>
+        <path d="m40 75 12 16-16-6Zm23 0L52 91l15-6Z" fill="#f9e0ac"/>
+      </g>
+    </symbol>
+    <symbol id="rewind" viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a9 9 0 1 1 1 8"/></symbol>
+    <symbol id="amman-sky" viewBox="0 0 600 108">
+      <defs>
+        <pattern id="city-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect x="2" y="2" width="1.5" height="2" fill="#96b9a0"/>
+        </pattern>
+        <pattern id="evening" width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 1h4" stroke="#f7c66c" opacity=".65" stroke-width=".8"/>
+        </pattern>
+        <path id="city" d="M0 57h18v-8h7V35h11v4h7v14h6V42h20v13h9V44h13v-9h9v16h4V28h14v19h6V32h8v6h7v11h23V30h8v-6h20v24h6V37h19v18h11V39h7v8h16v16h10V41h5v-5h18v16h12V37h15V21h7v31h16v-8h21v19h9V45h9V33h9v-9h9v31h4V40h20V29h4v-5h8v30h8V42h10V27h6v22h9V35h7v-6h11v22h10v-8h15V27h6v8h5v11h5v-6h7v9h15V38h8v-6h11v27h21V42h12v8h9V31h13v80H0Z"/>
+      </defs>
+      <circle cx="300" cy="61" r="43" fill="#e98a51"/><circle cx="300" cy="61" r="43" fill="url(#evening)"/>
+      <path d="M0 25Q91 9 198 48t203-5Q520 3 600 12v105H0Z" fill="#32675c"/>
+      <use href="#city" fill="#28584e"/><use href="#city" fill="url(#city-dots)" opacity=".6"/>
+      <path d="M0 63q117-23 211 3t194-3q96-32 195-15v70H0" fill="#1c4d43"/>
+      <g stroke="#a5bba0" stroke-width="1.2" fill="#1c4d43">
+        <path d="M102 70V37h48v33m-44-33a20 20 0 0 1 40 0m-20 0V11m-12 26q1-15 12-20 10 6 12 20"/>
+        <path d="M70 64V28h13v36M67 28h19l-7-7V11l-3-7-3 7v10Z"/>
+        <path d="M473 61V17h9v44m28-6V17h10v38m-51-39h16v5h-16Zm38 0h16v5h-16Zm-40-8h58v8h-58Z"/>
+        <path d="M0 60q97-19 194 7t198 2q126-34 208-24v69H0Z" fill="#123d35"/>
+      </g>
+      <path d="M0 77q92-26 204 5t202-1q104-34 194-20" fill="none" stroke="#dfaf6e" stroke-dasharray="2 7" stroke-width="2"/>
+      <path d="M211 25q5-4 10 1 3-6 8-5m143-6q5-4 10 1 3-6 8-5M26 17h9m-4.5-5v10m520-1h8m-4-4v8" fill="none" stroke="#ffd898" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>

@@ -1,5 +1,6 @@
 // An offline, double-clickable edition for design reviews. Normal Pages
 // builds still stream search, weights and the worker independently.
+import { page, styles } from './page.mjs';
 import { build } from 'esbuild';
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -41,9 +42,9 @@ export async function writePreview({ examples, kernel }) {
     ],
   });
   const code = bundle.outputFiles[0].text;
-  const css = await readFile('docs/style.css', 'utf8');
+  const css = await styles();
   if (/<\/script/i.test(code) || /<\/style/i.test(css)) throw Error('Unsafe inline content');
-  let html = (await readFile('docs/index.html', 'utf8'))
+  let html = (await page())
     .replace(/^\s*<link rel="(?:modulepreload|preload)"[^>]*>\s*$/gm, '')
     .replace(/^\s*<script [^>]*src="(?:start|app)\.mjs"><\/script>\s*$/gm, '')
     .replace('<link rel="stylesheet" href="style.css" />', () => '<style>' + css + '</style>');
@@ -54,9 +55,16 @@ export async function writePreview({ examples, kernel }) {
     const type = path.endsWith('.svg') ? 'image/svg+xml' : 'font/woff2';
     const data = (await readFile('dist/' + path)).toString('base64');
     for (const quote of ['"', "'"])
-      html = html.replaceAll(quote + path + quote, quote + 'data:' + type + ';base64,' + data + quote);
+      html = html.replaceAll(
+        quote + path + quote,
+        quote + 'data:' + type + ';base64,' + data + quote,
+      );
   }
-  if (/<script[^>]*\bsrc=|<(?:img|link)[^>]*(?:src|href)=["'](?!data:|https:)|url\((?!["']?data:)/i.test(html))
+  if (
+    /<script[^>]*\bsrc=|<(?:img|link)[^>]*(?:src|href)=["'](?!data:|https:)|url\((?!["']?(?:data:|#[a-z][\w-]*["']?\)))/i.test(
+      html,
+    )
+  )
     throw Error('The review copy still references a separate file');
   const notices = await Promise.all(
     ['dm-sans-license.txt', 'newsreader-license.txt', 'model-NOTICE.txt', 'model-LICENSE.txt'].map(

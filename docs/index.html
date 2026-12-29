@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#faf7ee" />
     <meta name="referrer" content="no-referrer" />
-    <title>Jordan Pay Guide | Ask about payments in Jordan</title>
+    <title>Jordan Pay Guide | Practice CliQ payments</title>
     <meta
       name="description"
-      content="Explore CliQ, mobile wallets, bill payments, IBANs and banking app access from abroad. An independent English-language guide with source links by Sahel Azzam."
+      content="Practice a CliQ payment with fictional balances or ask about mobile wallets, bills and banking abroad. An independent English-language guide with source links by Sahel Azzam."
     />
     <link rel="canonical" href="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jordan Pay Guide | English banking RAG assistant" />
+    <meta property="og:title" content="Jordan Pay Guide | Follow a CliQ payment" />
     <meta property="og:url" content="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta
       property="og:description"
-      content="Can I use CliQ while abroad? Can I send money abroad with CliQ? See how Jordan’s banking app access rules and CliQ’s domestic transfer rules differ."
+      content="Try a payment request, a mistaken transfer or a payment from abroad. See both balances, rewind and compare."
     />
     <meta property="og:image" content="https://sahelmain.github.io/jordan-banking-rag/share.png" />
     <meta property="og:image:alt" content="Jordan Pay Guide with a Petra postage stamp and a folded paper plane" />
@@ -87,12 +87,17 @@
       </symbol>
     </svg>
 
+    <!-- drawings -->
     <header id="home">
       <div class="bar wide">
         <a class="brand" href="#home">
           <img src="icon.svg" width="40" height="37" alt="" />
           Jordan Pay Guide
         </a>
+        <div class="switcher" role="group" aria-label="Guide sections">
+          <button type="button" id="to-practice" aria-pressed="true">Practice</button>
+          <button type="button" id="to-guide" aria-pressed="false">Ask<span> the guide</span></button>
+        </div>
         <button id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           <svg aria-hidden="true"><use href="#cross" /></svg>
@@ -117,6 +122,8 @@
     </header>
 
     <main>
+      <!-- practice -->
+      <div id="guide">
       <div class="masthead">
         <div class="letter">
           <img class="stamp" src="petra.svg" alt="" width="330" height="272" />
@@ -166,6 +173,7 @@
         <div id="tabs" class="filters" role="group" aria-label="Filter common questions by topic"></div>
         <div id="quick-list" class="prompts"></div>
       </section>
+      </div>
     </main>
 
     <footer>
@@ -214,6 +222,7 @@
       </p>
       <p class="fine">Travel guidance reviewed 29 December 2026. Check current terms with your bank or wallet provider.</p>
       <div id="references"></div>
+      <h3>Practice and transfer data</h3><div id="practice-citations"></div>
     </dialog>
     <dialog id="guide-details" aria-labelledby="guide-title">
       <div class="row">
@@ -223,11 +232,11 @@
         </button>
       </div>
       <p>
-        Jordan Pay Guide is an independent project by Sahel Azzam. Ask in English about CliQ, mobile wallets, bill
+        Jordan Pay Guide is an independent project by Sahel Azzam. Try fictional CliQ payments and see both accounts change. You can also ask in English about CliQ, mobile wallets, bill
         payments, IBANs or using a Jordanian banking app abroad.
       </p>
       <p>
-        Each answer links to the source it draws on. The guide can’t see your balance, check a transfer or act on your
+        Only the practice examples can be rewound. No real money moves. Each sourced answer links to the guidance it draws on. The guide can’t see your balance, check a transfer or act on your
         account. Leave out personal details, account numbers and security codes.
       </p>
       <p class="fine">The guide has no affiliation with JoPACC, the Central Bank of Jordan or any bank.</p>

@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Jordan Pay Guide | A camera for 85 JOD</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #faf7ee;
+        --ink: #143e34;
+        --accent: #ac3c20;
+        --quiet: #496356;
+        --rule: #d8dccc;
+        font:
+          16px/1.52 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      body:before {
+        content: '';
+        display: block;
+        background: repeating-linear-gradient(
+          -50deg,
+          #255647 0 12px,
+          transparent 12px 25px,
+          #cb502a 25px 37px,
+          transparent 37px 50px
+        );
+        height: 7px;
+      }
+      main,
+      header,
+      footer {
+        width: min(calc(100% - 38px), 720px);
+        margin: auto;
+      }
+      header,
+      footer,
+      .identity,
+      .actions,
+      .item,
+      .split {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header,
+      footer,
+      .split {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .identity {
+        font-weight: 740;
+        letter-spacing: -0.7px;
+        font-size: 20px;
+        gap: 8px;
+      }
+      .identity svg {
+        width: 32px;
+        height: auto;
+      }
+      small,
+      footer {
+        font-size: 14px;
+        color: var(--quiet);
+      }
+      main {
+        padding: clamp(36px, 8vh, 80px) 0;
+      }
+      footer {
+        padding: 18px 0 44px;
+        border-top: 1px solid var(--rule);
+      }
+      h1,
+      h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: normal;
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(38px, 6.5vw, 62px);
+        margin: 12px 0 18px;
+      }
+      h1:focus {
+        outline: none;
+      }
+      h2 {
+        font-size: 30px;
+        margin: 24px 0 12px;
+      }
+      em,
+      .kicker {
+        color: var(--accent);
+      }
+      .kicker {
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      p {
+        margin: 10px 0;
+        max-width: 58ch;
+      }
+      .lead {
+        font-size: clamp(17px, 2.5vw, 20px);
+        max-width: 49ch;
+        line-height: 1.5;
+      }
+      .ticket {
+        background: #fffef9;
+        border: 1px solid var(--rule);
+        border-radius: 20px;
+        box-shadow: 0 3px 0 #edebdf;
+        margin: 26px 0 14px;
+        padding: clamp(17px, 4vw, 30px);
+      }
+      .item {
+        border-bottom: 1px dashed #c2cbbd;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        font-size: 18px;
+      }
+      .item svg {
+        width: 49px;
+        height: 49px;
+        flex: none;
+      }
+      .item small {
+        display: block;
+        margin-top: 1px;
+      }
+      .item b {
+        margin-left: auto;
+        white-space: nowrap;
+        font-size: clamp(21px, 3.8vw, 30px);
+        letter-spacing: -0.025em;
+      }
+      a,
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      a {
+        text-underline-offset: 3px;
+      }
+      button {
+        border: 1px solid var(--ink);
+        padding: 12px 18px;
+        border-radius: 12px;
+        min-height: 48px;
+        background: none;
+        font-weight: 650;
+      }
+      button:hover {
+        background: #e9efe4;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      button.primary {
+        color: white;
+        background: var(--ink);
+      }
+      button.primary:hover {
+        background: #285747;
+      }
+      :focus-visible {
+        outline: 3px solid #a2371d;
+        outline-offset: 4px;
+      }
+      .link {
+        border: 0;
+        padding: 8px 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        min-height: 42px;
+        font-size: 14px;
+      }
+      .link:hover {
+        color: var(--accent);
+        background: transparent;
+      }
+      .actions {
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .pair button {
+        flex: 1;
+        padding-inline: 9px;
+        line-height: 1.25;
+        font-size: 16px;
+        min-height: 56px;
+      }
+      #skip {
+        display: block;
+        margin: 10px auto 0;
+      }
+      .notice {
+        color: var(--quiet);
+        font-size: 15px;
+        max-width: 64ch;
+        line-height: 1.55;
+      }
+      #results h1 {
+        font-size: clamp(36px, 5.5vw, 50px);
+      }
+      #summary {
+        font-weight: 650;
+        background: #e9efe3;
+        border-radius: 12px;
+        padding: 13px 16px;
+        margin: 20px 0;
+      }
+      table {
+        border-collapse: collapse;
+        text-align: left;
+        width: 100%;
+        margin: 12px 0 8px;
+        font-size: 15px;
+      }
+      th,
+      td {
+        padding: 11px 8px;
+        border-bottom: 1px solid var(--rule);
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        padding-left: 1px;
+      }
+      th {
+        font-size: 13px;
+      }
+      td:last-child {
+        font-weight: 750;
+        color: var(--ink);
+      }
+      details {
+        padding: 14px 0;
+        border-top: 1px solid var(--rule);
+        margin-top: 20px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      #confirm {
+        background: #fff0dc;
+        border-radius: 15px;
+        padding: 14px;
+        margin-top: 8px;
+      }
+      #confirm p {
+        margin-top: 0;
+      }
+      #confirm button {
+        min-height: 40px;
+        padding: 7px 15px;
+        font-size: 14px;
+      }
+      #message {
+        color: var(--accent);
+        font-size: 14px;
+      }
+      #task .split {
+        margin-top: 15px;
+      }
+      #debrief .ticket {
+        color: #fffcef;
+        background: var(--ink);
+        border: 0;
+        margin-bottom: 19px;
+      }
+      #debrief .ticket p {
+        margin: 0;
+      }
+      #debrief .ticket small {
+        color: #fff3d3;
+      }
+      #debrief .ticket strong {
+        display: block;
+        font:
+          normal 45px Georgia,
+          serif;
+        margin-top: 7px;
+        letter-spacing: -0.04em;
+      }
+      @media (max-width: 550px) {
+        header {
+          gap: 7px;
+          padding: 16px 0;
+        }
+        .identity {
+          font-size: 17px;
+        }
+        header small {
+          font-size: 12px;
+        }
+        small,
+        footer {
+          font-size: 13px;
+        }
+        .item {
+          gap: 9px;
+          font-size: 16px;
+        }
+        .item svg {
+          width: 38px;
+          height: 38px;
+        }
+        .pair button {
+          font-size: 14px;
+        }
+        .actions {
+          gap: 9px;
+        }
+        th,
+        td {
+          font-size: 12px;
+          padding: 10px 4px;
+        }
+        table {
+          table-layout: fixed;
+        }
+        th:first-child,
+        td:first-child {
+          width: 29%;
+        }
+        th:nth-child(2) {
+          width: 13%;
+        }
+        th:nth-child(3) {
+          width: 23%;
+        }
+        th:nth-child(4) {
+          width: 18%;
+        }
+        th:last-child,
+        td:last-child {
+          width: 17%;
+        }
+        #results button {
+          font-size: 14px;
+        }
+        #results .actions button {
+          padding: 10px 13px;
+        }
+      }
+      @media (max-width: 360px) {
+        .item svg {
+          display: none;
+        }
+        .pair {
+          flex-direction: column;
+        }
+        .pair button {
+          width: 100%;
+          min-height: 46px;
+        }
+        th,
+        td {
+          font-size: 11px;
+          padding: 10px 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="identity">
+        <svg viewBox="0 0 48 44" aria-hidden="true">
+          <path d="M2 16.9 46 2l-13.1 38.7L20 29.4l-8 8.1 1.8-13.2Z" fill="#163f36" />
+          <path d="M2 16.9 46 2 13.8 24.3Z" fill="#ea6746" />
+          <path d="M46 2 32.9 40.7 17 27.1Z" fill="#cd482b" />
+          <path d="M46 2 17 27.1l-5 10.4 1.8-13.2Z" fill="#ffb58a" /></svg
+        >Jordan Pay Guide
+      </div>
+      <small>Fictional example · No real money</small>
+    </header>
+    <main>
+      <noscript>Open this file in a browser with JavaScript enabled.</noscript>
+      <section id="welcome">
+        <div class="kicker">One-minute design study</div>
+        <h1 tabindex="-1">A camera for <em>85 JOD.</em></h1>
+        <p class="lead">
+          Imagine you’re buying or selling a camera. Read the situation and choose what you would do
+          in a banking app.
+        </p>
+        <p class="notice">
+          Taking part is voluntary. If you’ve tried this exercise or the camera demo before, please
+          skip it. You can leave before choosing.
+        </p>
+        <p class="notice">
+          Your choice adds one count to a table in this tab. Anyone using this tab can see the
+          totals. The organizer can save them. This page asks for no names or account details and
+          sends no responses online.
+        </p>
+        <div class="actions">
+          <button type="button" id="begin" class="primary">I agree to take part →</button>
+        </div>
+      </section>
+      <section id="task" hidden>
+        <div class="kicker">An imaginary CliQ payment</div>
+        <h1 id="role" tabindex="-1"></h1>
+        <p class="lead" id="intent"></p>
+        <div class="ticket">
+          <div class="item">
+            <svg aria-hidden="true" viewBox="0 0 56 56">
+              <rect width="56" height="56" rx="14" fill="#faeed8" />
+              <g
+                transform="translate(4 4)"
+                stroke="#143e34"
+                stroke-width="2"
+                stroke-linejoin="round"
+              >
+                <path d="M5 15h9l4-6h12l4 6h9v24H5z" fill="#f8c785" />
+                <path d="M5 20h38v15H5z" fill="#df6940" />
+                <circle cx="24" cy="27" r="9" fill="#ffecd1" />
+                <circle cx="24" cy="27" r="5" fill="#174238" />
+                <path d="M36 18h3" />
+              </g>
+            </svg>
+            <div><strong>Request to pay</strong><small>From Rana · CliQ</small></div>
+            <b>85 JOD</b>
+          </div>
+          <p>What would you do?</p>
+          <div class="actions pair">
+            <button type="button" id="accept"></button
+            ><button type="button" id="decline">Decline</button>
+          </div>
+          <button type="button" id="skip" class="link">I’m unsure</button>
+        </div>
+        <button type="button" id="leave" class="link">Leave without recording a choice</button>
+      </section>
+      <section id="debrief" hidden>
+        <div class="kicker">What happened in this example</div>
+        <h1 id="outcome" tabindex="-1"></h1>
+        <div class="ticket">
+          <small>Your fictional balance in JOD</small><strong id="change"></strong>
+        </div>
+        <p class="lead" id="detail"></p>
+        <p>
+          With a CliQ request, accepting sends money to the person who asked. Declining moves no
+          money. A separate incoming transfer would need to arrive for a seller to get paid.
+        </p>
+        <p class="notice">
+          The study compares “Accept request” and “Pay Rana 85 JOD” when people are buying and
+          selling. Please keep the example to yourself until the next person has tried it.
+        </p>
+        <a
+          href="https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-services"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Read JoPACC’s description of payment requests ↗</a
+        >
+        <div class="actions">
+          <button type="button" class="primary" id="finish">Finish and clear this screen</button>
+        </div>
+      </section>
+      <section id="results" hidden>
+        <div class="kicker">Organizer view · This tab only</div>
+        <h1 tabindex="-1">Does a clearer button change the decision?</h1>
+        <p id="summary"></p>
+        <p class="notice">
+          Invite a different first-time volunteer for each turn. Run the study on one device, away
+          from the other participants. Keep the practice demo hidden until they’ve chosen.
+        </p>
+        <div id="tables"></div>
+        <p class="notice">
+          Each percentage includes unsure responses in the denominator. A dash means nobody has
+          tried that version. Compare the two labels within each role. Small differences can be
+          chance.
+        </p>
+        <details>
+          <summary>How assignment and scoring work</summary>
+          <p>
+            Each shuffled block has four turns covering both roles and both labels. A participant
+            sees only one. The only difference within each role is the first button’s wording. A
+            volunteer who leaves without answering adds no count.
+          </p>
+          <p>
+            Look for a lower share of sellers accidentally sending money and check whether buyers
+            still complete the intended payment. The example is fictional. People may act
+            differently with real funds.
+          </p>
+          <p>
+            Keep totals private. Avoid publishing small groups that could identify an individual.
+            Reloading or closing the tab resets the counts. Export a copy before closing if you want
+            the totals.
+          </p>
+        </details>
+        <div class="actions">
+          <button id="resume" class="primary" type="button">Next person</button
+          ><button id="export" type="button" disabled>Save counts as CSV</button
+          ><button class="link" type="button" id="clear" disabled>Reset</button>
+        </div>
+        <p id="message" role="status"></p>
+        <div id="confirm" hidden>
+          <p>Erase all counts in this tab?</p>
+          <button id="keep" type="button">Keep counts</button>
+          <button id="erase" type="button">Erase counts</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Independent design study by Sahel Azzam</span
+      ><button class="link" type="button" id="inspect">Organizer view</button>
+    </footer>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const labels = ['Accept request', 'Pay Rana 85 JOD'];
+      const roles = ['Seller', 'Buyer'];
+      let screen = 'welcome',
+        current = null,
+        pool = [],
+        counts = [];
+      function clearAll() {
+        current = null;
+        pool = [];
+        counts = Array.from({ length: 4 }, () => ({ pay: 0, decline: 0, unsure: 0 }));
+      }
+      clearAll();
+      function display(id) {
+        for (const name of ['welcome', 'task', 'debrief', 'results']) $(name).hidden = name !== id;
+        $('inspect').hidden = !['welcome', 'debrief'].includes(id);
+        // Only aggregate counters survive the end of a turn.
+        if (id !== 'task')
+          for (const field of ['role', 'intent', 'accept']) $(field).textContent = '';
+        if (id !== 'debrief')
+          for (const field of ['outcome', 'change', 'detail']) $(field).textContent = '';
+        if (id !== 'results') {
+          $('tables').replaceChildren();
+          $('summary').textContent = '';
+          $('results').querySelector('details').open = false;
+        }
+        $('message').textContent = '';
+        $('confirm').hidden = true;
+        screen = id;
+        $(id).querySelector('h1').focus({ preventScroll: true });
+        scrollTo(0, 0);
+      }
+      function begin() {
+        if (screen !== 'welcome') return;
+        if (!pool.length) {
+          pool = [0, 1, 2, 3];
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+        }
+        current = pool.pop();
+        const seller = current < 2;
+        $('role').textContent = seller ? 'You’re selling a camera.' : 'You’re buying a camera.';
+        $('intent').textContent = seller
+          ? 'You’ve agreed to sell your camera to Rana for 85 JOD. You want to collect the full price. This appears in your banking app.'
+          : 'You’ve agreed to buy Rana’s camera for 85 JOD. You’ve checked the camera, the person and the price. You want to pay her now. This appears in your banking app.';
+        $('accept').textContent = labels[current % 2];
+        display('task');
+      }
+      function record(choice) {
+        if (screen !== 'task' || current === null) return;
+        counts[current][choice]++;
+        const pay = choice === 'pay',
+          seller = current < 2;
+        $('outcome').textContent = pay
+          ? 'You paid Rana 85 JOD.'
+          : choice === 'decline'
+            ? 'You declined the request.'
+            : 'You paused before choosing.';
+        $('change').textContent = pay ? '140 → 55' : '140 → 140';
+        $('detail').textContent = seller
+          ? pay
+            ? 'You meant to collect 85 JOD. Instead, your fictional balance dropped by 85 JOD.'
+            : 'Your balance stayed the same. Rana still owes you for the camera.'
+          : pay
+            ? 'The money reached the person you intended to pay.'
+            : 'The camera is still unpaid. Your balance stayed the same.';
+        current = null;
+        display('debrief');
+      }
+      function summary() {
+        $('tables').replaceChildren();
+        const completed = counts.reduce((n, r) => n + r.pay + r.decline + r.unsure, 0);
+        $('summary').textContent = completed
+          ? completed + ' recorded ' + (completed === 1 ? 'choice' : 'choices') + ' in this tab.'
+          : 'No choices recorded. Results start empty.';
+        $('export').disabled = $('clear').disabled = !completed;
+        for (const role of [0, 1]) {
+          const h = document.createElement('h2');
+          h.id = 'role-' + role;
+          h.textContent =
+            role === 0 ? 'Sellers who paid by mistake' : 'Buyers who paid as intended';
+          const table = document.createElement('table');
+          table.setAttribute('aria-labelledby', h.id);
+          const header = table.createTHead().insertRow();
+          for (const value of ['Button', 'Paid', 'Declined', 'Unsure', 'Paid %']) {
+            const cell = document.createElement('th');
+            cell.scope = 'col';
+            cell.textContent = value;
+            header.append(cell);
+          }
+          const body = table.createTBody();
+          for (const label of [0, 1]) {
+            const c = counts[role * 2 + label],
+              total = c.pay + c.decline + c.unsure;
+            const row = body.insertRow();
+            for (const value of [
+              labels[label],
+              c.pay,
+              c.decline,
+              c.unsure,
+              total ? Math.round((c.pay / total) * 100) + '%' : '—',
+            ])
+              row.insertCell().textContent = value;
+          }
+          $('tables').append(h, table);
+        }
+        display('results');
+      }
+      function download() {
+        const lines = ['role,button,paid,declined,unsure,total'];
+        counts.forEach(({ pay, decline, unsure }, i) =>
+          lines.push(
+            [
+              roles[Math.floor(i / 2)],
+              labels[i % 2],
+              pay,
+              decline,
+              unsure,
+              pay + decline + unsure,
+            ].join(','),
+          ),
+        );
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(
+          new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' }),
+        );
+        a.download = 'Jordan-Pay-Guide-Study.csv';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2500);
+      }
+      $('begin').onclick = begin;
+      $('accept').onclick = () => record('pay');
+      $('decline').onclick = () => record('decline');
+      $('skip').onclick = () => record('unsure');
+      $('leave').onclick = () => {
+        current = null;
+        display('welcome');
+      };
+      $('finish').onclick = $('resume').onclick = () => display('welcome');
+      $('inspect').onclick = summary;
+      $('clear').onclick = () => {
+        $('confirm').hidden = false;
+        $('keep').focus();
+      };
+      $('keep').onclick = () => {
+        $('confirm').hidden = true;
+        $('clear').focus();
+      };
+      $('erase').onclick = () => {
+        clearAll();
+        summary();
+      };
+      $('export').onclick = download;
+    </script>
+  </body>
+</html>

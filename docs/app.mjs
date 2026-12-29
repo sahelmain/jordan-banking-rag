@@ -1,3 +1,4 @@
+import { setupPractice, storyLinks } from './practice.mjs';
 import { prepareReturnVisits } from './return-visits.mjs';
 import { references, topics, trustedSource } from './sources.mjs';
 import { firstAnswer } from './first-answer.mjs';
@@ -109,20 +110,53 @@ document.addEventListener('keydown', (e) => {
 });
 const fullHint = input.placeholder;
 function fitInput() {
+  if ($('#guide').hidden) return;
   const hint =
     innerWidth < 365 ? 'Ask a question…' : innerWidth < 620 ? 'Ask about payments…' : fullHint;
   if (input.placeholder !== hint) input.placeholder = hint;
   input.style.height = 'auto';
   input.style.height = Math.min(input.scrollHeight, 144) + 'px';
 }
+// Only view names and fixed public examples appear in the page address.
+let practice;
+function showSection(mode) {
+  const playing = mode === 'practice';
+  toggleMenu(false);
+  $('#practice').hidden = !playing;
+  $('#guide').hidden = playing;
+  $('#to-practice').setAttribute('aria-pressed', String(playing));
+  $('#to-guide').setAttribute('aria-pressed', String(!playing));
+  const slot = playing ? $('#practice-edition') : $('#ask');
+  if ($('#edition').parentElement !== slot) slot.append($('#edition'));
+  if (!playing) fitInput();
+}
+function setPage(hash) {
+  if (location.hash !== hash) history.pushState(null, '', hash);
+}
+function enterPractice(id, fresh = true, updateAddress = true) {
+  if (updateAddress) setPage('#practice-' + id);
+  showSection('practice');
+  if (fresh || id !== practice.id) practice.load(id);
+  window.scrollTo(0, 0);
+  $('#story-heading').focus({ preventScroll: true });
+}
+function enterGuide() {
+  setPage('#questions');
+  showSection('guide');
+  window.scrollTo(0, 0);
+  input.focus({ preventScroll: true });
+}
 // Only named examples can be opened from a link. Never copy user input to a URL.
 const linkedExamples = new Map(exampleLinks);
 function clearExample() {
-  if (linkedExamples.has(location.hash))
-    history.replaceState(null, '', location.pathname + location.search);
+  if (linkedExamples.has(location.hash)) history.replaceState(null, '', '#questions');
 }
 function runExample(question, fromLink = false, place) {
-  if (!fromLink) clearExample();
+  if (!fromLink) {
+    if ($('#guide').hidden) setPage('#questions');
+    clearExample();
+  }
+  showSection('guide');
   input.value = question;
   fitInput();
   showAnswer(place);
@@ -242,8 +276,17 @@ function accessQuestions(place) {
   box.append(primary, related);
 }
 function openLinkedExample() {
+  const id = storyLinks.get(location.hash);
+  if (id || !location.hash || location.hash === '#home' || location.hash === '#practice') {
+    if (chooser.open) chooser.close();
+    const goal = id || 'sale';
+    showSection('practice');
+    if (goal !== practice.id) practice.load(goal);
+    return;
+  }
+  showSection('guide');
   if (['#all-questions', '#faq', '#suggestions'].includes(location.hash)) {
-    history.replaceState(null, '', location.pathname + location.search);
+    history.replaceState(null, '', '#questions');
     browse();
     return;
   }
@@ -363,6 +406,26 @@ async function showAnswer(previousPlace) {
     if (result.sources[0].id === 'cliq-missing') {
       box.append(choices('Related CliQ questions', cliqRelated, 'related'));
     }
+    const route = travel
+      ? 'travel'
+      : { 'cliq-request': 'sale', 'cliq-return': 'return', 'cliq-wrong-recipient': 'return' }[
+          result.sources[0].id
+        ];
+    if (route) {
+      const button = text(
+        'button',
+        {
+          sale: 'Practice a payment request',
+          return: 'Try both ways to send it back',
+          travel: 'Try the Dubai example',
+        }[route],
+        'link practice-entry',
+      );
+      button.type = 'button';
+      button.append(icon('arrow'));
+      button.onclick = () => enterPractice(route);
+      box.append(button);
+    }
     const trace = document.createElement('details');
     trace.append(text('summary', 'How was this answer found?'));
     const explanation = text('p', '', 'excerpt');
@@ -466,10 +529,12 @@ input.oninput = () => {
 };
 window.addEventListener('resize', fitInput);
 document.fonts?.ready.then(fitInput);
-$('.brand').onclick = () => {
+$('.brand').onclick = (event) => {
+  event.preventDefault();
   activeTopic = '';
   toggleMenu(false);
   reset(false);
+  enterPractice('sale');
 };
 $('#about').onclick = () => openDialog($('#guide-details'));
 document.querySelectorAll('dialog').forEach((dialog) => {
@@ -522,6 +587,15 @@ try {
   $('#status').hidden = true;
   $('#submit').disabled = false;
   setupQuestions();
+  practice = setupPractice({
+    notes: docs,
+    sourceLink,
+    appendSources,
+    askNote: runExample,
+    changeScene: (id) => enterPractice(id),
+  });
+  $('#to-practice').onclick = () => enterPractice(practice.id, false);
+  $('#to-guide').onclick = enterGuide;
   window.addEventListener('hashchange', openLinkedExample);
   openLinkedExample();
 } catch {

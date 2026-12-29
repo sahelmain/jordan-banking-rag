@@ -372,6 +372,19 @@ export function locationOnly(q, evidence) {
   if (/^@away(?: @away)*$/.test(place)) return 'role';
 }
 
+// Recognize a complete short access question without assuming a bare
+// "sign in" is a request to operate a real account.
+const accessPlace = '(?:(?:in|from) @away|abroad|overseas)';
+const accessTask =
+  '(?:(?:how )?can (?:i|we) (?:still )?(?:log ?in|sign ?in)|do (?:i|we) (?:still )?need (?:international )?(?:data )?roaming|is (?:international )?(?:data )?roaming required)';
+const askFrom = new RegExp('^' + accessTask + ' ' + accessPlace + '$');
+const askIn = new RegExp(
+  '^(?:(?:im|i am|we are|were|currently) )?' + accessPlace + ' (?:and )?' + accessTask + '$',
+);
+export function shortAccessQuestion(tagged) {
+  return askIn.test(tagged) || askFrom.test(tagged);
+}
+
 // Choose a label only after the caller has classified the request. When
 // several places are mentioned, require a clear traveler rather than
 // presenting the recipient, origin or an example as the user's location.
@@ -385,6 +398,7 @@ export function matchedLocation(q, place, evidence) {
   const own = mentions.filter(({ offset, side }) => {
     if (side !== AWAY) return false;
     const prefix = words.slice(0, offset).join(' ');
+    if (askFrom.test(prefix + ' @away')) return true;
     if (/^(?:in|near|at|visiting|from|going to|traveling to|travelling to)$/.test(prefix))
       return true;
     if (

@@ -1,3 +1,4 @@
+import { page, styles } from './page.mjs';
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { cp, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -7,6 +8,9 @@ import { splitLocations } from './split-locations.mjs';
 
 await rm('dist', { recursive: true, force: true });
 await cp('docs', 'dist', { recursive: true });
+await writeFile('dist/index.html', await page());
+await writeFile('dist/style.css', await styles());
+for (const asset of ['practice.html', 'practice.svg', 'practice.css']) await rm('dist/' + asset);
 await mkdir('dist/vendor', { recursive: true });
 for (const family of ['dm-sans', 'newsreader']) {
   const root = 'node_modules/@fontsource-variable/' + family;

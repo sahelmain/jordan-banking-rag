@@ -239,7 +239,7 @@ export function personalLookup(q) {
 const inError =
   /\b(?:mistak\w*|accident\w*|(?:by|in) error|wrong|incorrect|unintended|misdirect\w*|mixed up|messed up|typo|(?:contact|recipient|person) (?:above|below|next to) (?:the )?(?:one|person|name|contact) (?:i |we )?(?:meant|wanted|intended)|(?:paid|sent (?:it )?to) (?:someone else|a stranger)|similar name .*instead)\b/;
 const incoming =
-  /\b(?:(?:i|ive|we) (?:just |accidentally |been )?(?:received|got|was sent)|^(?:just |accidentally )?(?:got|received) (?:an? |the |some |extra )?(?:(?:cliq|wallet) )?(?:cliq|funds|money|payment|transfer|cash)\b|sent to me|(?:sent|paid|sends?|cliq) me|came to me|not mine|overpaid me)\b/;
+  /\b(?:(?:i|ive|we) (?:just |accidentally |been )?(?:received|got|was sent|was paid|were paid|have been paid)|^(?:just |accidentally )?(?:got|received) (?:an? |the |some |extra )?(?:(?:cliq|wallet) )?(?:cliq|funds|money|payment|transfer|cash)\b|sent to me|(?:sent|paid|sends?|cliq) me|came to me|not mine|overpaid me)\b/;
 const giveBack =
   /\b(?:refund\w*|return(?:ed|ing|s)?|(?:give|send) (?:[\w ]+ )?back|original (?:cliq )?payment|back to (?:the |its )?sender)\b/;
 const request =
@@ -303,6 +303,18 @@ export function incident(q) {
         )))
   )
     return 'wallet-reassigned-number';
+  // A person can say "accept a CliQ" without typing "request".
+  // Keep this to questions about money direction, never account commands.
+  if (
+    c &&
+    !w &&
+    /\b(?:accept|approve)\b/.test(q) &&
+    /\b(?:get paid|receiv\w* money|do i pay|lose money|pay them|pay him|pay her|money (?:leave|come|go))\b/.test(
+      q,
+    ) &&
+    !/\b(?:lost|missing|wrong|refund|return|qr|pending|bill|merchant)\b/.test(q)
+  )
+    return 'cliq-request';
   const fromWallet = w && (!c || /\bfrom (?:a |my |the )?(?:mobile )?wallet\b/.test(q));
   if (
     !bill.test(q) &&
@@ -728,6 +740,12 @@ export function everydayQuestion(q) {
     /\b(?:businesses|companies|banks)\b/.test(q)
   )
     return 'iban-status';
+  if (
+    /\b(?:request to pay|payment request|request to get paid)\b/.test(q) &&
+    /\b(?:buyer|seller|sold|selling|to get paid|someone wants me to accept)\b/.test(q) &&
+    !/\b(?:venmo|zelle|cash app|paypal|card|invoice|bills?|cancel|refund|missing|foreign)\b/.test(q)
+  )
+    return 'cliq-request';
   if (/\brequester\b/.test(q) && /\b(?:get paid|receive (?:the )?(?:money|payment))\b/.test(q))
     return 'cliq-request';
   if (/\b(?:mobile|phone) number as (?:my |an? )?(?:cliq )?alias\b/.test(q)) return 'cliq-alias';

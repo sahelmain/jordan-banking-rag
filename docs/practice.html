@@ -1,0 +1,204 @@
+<!-- Screen elements are inert illustrations. No banking service is connected. -->
+<section id="practice" class="wide" aria-labelledby="story-heading" hidden>
+  <div id="practice-edition"></div>
+  <div class="scene-bar">
+    <div class="story-switch" role="group" aria-label="Practice scenarios" id="stories"></div>
+    <span class="play-label"
+      ><svg aria-hidden="true"><use href="#lock" /></svg> Practice only · No real money</span
+    >
+  </div>
+  <div class="playground">
+    <div class="story-copy">
+      <div class="story-no"><span class="line-mark"></span><span id="story-sequence"></span></div>
+      <h1 id="story-heading" tabindex="-1"></h1>
+      <p id="story-intro"></p>
+    </div>
+    <div class="receipt" id="decision">
+      <div class="example" id="example">
+        <div class="postage" aria-hidden="true">
+          <svg viewBox="0 0 48 48" id="camera">
+            <path d="M5 15h9l4-6h12l4 6h9v24H5z" fill="#f8c785" />
+            <path d="M5 20h38v15H5z" fill="#df6940" />
+            <circle cx="24" cy="27" r="9" fill="#ffecd1" />
+            <circle cx="24" cy="27" r="5" fill="#174238" />
+            <path d="M36 18h3" />
+          </svg>
+          <svg viewBox="0 0 48 48" id="letter-icon" hidden>
+            <rect x="4" y="10" width="40" height="28" rx="3" fill="#ffd8a6" />
+            <path d="m5 11 19 15 19-15M5 37l14-14m24 14L29 23" />
+            <circle cx="33" cy="33" r="10" fill="#ff9565" />
+            <path d="m29 33 3 3 5-6" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="example-name"></h2>
+          <span id="example-detail"></span>
+        </div>
+        <strong class="ticket-amount"><span id="requested"></span> <small>JOD</small></strong>
+      </div>
+      <div id="travel-options" hidden>
+        <p class="travel-lead">Based on the 27 December 2026 announcement</p>
+        <div class="trip-inputs">
+          <label
+            >Date<select id="trip-date">
+              <option value="5">5 Jan 2027</option>
+              <option value="12">12 Jan 2027</option>
+            </select></label
+          >
+          <label
+            >Lina’s account<select id="trip-bank">
+              <option value="jordan">Jordan</option>
+              <option value="uae">UAE</option>
+            </select></label
+          >
+          <label
+            >Connection<select id="trip-network">
+              <option value="wifi">Hotel Wi-Fi only</option>
+              <option value="roaming">Jordanian line with data roaming</option>
+            </select></label
+          >
+        </div>
+      </div>
+      <div class="try-actions" id="try-actions"></div>
+      <div class="amount-set" id="amount-set">
+        <label for="scene-amount">Try another amount</label>
+        <input type="range" id="scene-amount" min="5" max="120" step="5" value="85" />
+      </div>
+    </div>
+    <section id="conclusion" class="ending" aria-labelledby="verdict" hidden>
+      <h2 id="verdict" tabindex="-1"></h2>
+      <dl id="comparison"></dl>
+      <p id="meaning"></p>
+      <p id="lesson"></p>
+      <div class="try-actions">
+        <button type="button" id="again" class="ink-button">
+          <svg aria-hidden="true"><use href="#rewind" /></svg><span>Rewind</span>
+        </button>
+        <button type="button" id="other-choice" class="line-button"></button>
+      </div>
+    </section>
+    <div
+      class="staging"
+      id="stage"
+      role="group"
+      aria-label="Fictional account balances and timeline"
+    >
+      <div class="air-stripe"></div>
+      <div class="stage-label">
+        <span><span class="demo-lamp"></span>Two accounts</span
+        ><span id="stage-caption">Practice balances</span>
+      </div>
+      <div class="players">
+        <div class="actor">
+          <svg class="portrait" viewBox="0 0 104 104" aria-hidden="true">
+            <use href="#seller" />
+          </svg>
+          <strong>You</strong><small id="your-role"></small>
+          <div class="balance"><span id="mine"></span><small> JOD</small></div>
+          <span class="delta" id="mine-change"></span>
+        </div>
+        <div class="journey" aria-hidden="true">
+          <div class="trail">
+            <svg class="arc" viewBox="0 0 200 60" preserveAspectRatio="none">
+              <path d="M2 50 Q100 -35 198 50" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="parcel">
+              <svg class="packet" viewBox="0 0 40 32">
+                <rect x="2" y="3" width="36" height="26" rx="3" fill="#ffe5aa" />
+                <path d="m3 4 17 14 17-14M3 28l13-13m21 13L24 15" />
+              </svg>
+              <svg class="coin" viewBox="0 0 40 40">
+                <circle cx="20" cy="20" r="18" fill="#f4b34f" />
+                <circle cx="20" cy="20" r="14" fill="#ffd883" />
+                <path
+                  d="M20 9q2 10 9 11-7 1-9 11-2-10-9-11 7-1 9-11Z"
+                  fill="#ae511b"
+                  stroke="none"
+                />
+              </svg>
+            </div>
+          </div>
+          <div id="via"></div>
+          <span id="flow-tag"></span>
+        </div>
+        <div class="actor">
+          <svg class="portrait" viewBox="0 0 104 104" aria-hidden="true">
+            <use id="partner" href="#buyer" />
+          </svg>
+          <strong id="partner-name"></strong><small id="partner-role"></small>
+          <div class="balance"><span id="theirs"></span><small> JOD</small></div>
+          <span class="delta" id="their-change"></span>
+        </div>
+      </div>
+      <div class="town" aria-hidden="true">
+        <svg viewBox="0 0 600 108" preserveAspectRatio="xMidYMax slice">
+          <use href="#amman-sky" />
+        </svg>
+      </div>
+      <div class="ledger">
+        <div class="demo-note">Practice · Fictional balances</div>
+        <div id="snapshot" aria-live="polite" aria-atomic="true"></div>
+        <div
+          class="time-controls"
+          role="group"
+          id="time-controls"
+          aria-label="Replay the steps of this example"
+        ></div>
+      </div>
+    </div>
+    <div class="story-foot">
+      <button type="button" class="link" id="flip-role">
+        <svg aria-hidden="true"><use href="#cliq" /></svg><span>Try as buyer</span>
+      </button>
+      <button id="next-story" class="link" type="button">
+        <span></span><svg aria-hidden="true"><use href="#arrow" /></svg>
+      </button>
+    </div>
+  </div>
+  <div class="proof">
+    <details id="story-sources">
+      <summary>Check the rules and sources</summary>
+      <div id="story-notes"></div>
+    </details>
+    <button type="button" id="related-note" class="link">
+      <span></span><svg aria-hidden="true"><use href="#up-right" /></svg>
+    </button>
+  </div>
+  <section id="at-scale" aria-labelledby="scale-title">
+    <div class="scale-words">
+      <div class="story-no"><span class="line-mark"></span>Jordan in numbers</div>
+      <h2 id="scale-title">What happens in <em id="interval">10 seconds</em>?</h2>
+      <p>
+        At the November 2026 average rate, people in Jordan made about
+        <strong id="transfer-count"></strong> money transfers in that time across CliQ and JoMoPay.
+      </p>
+      <div class="time-dial">
+        <label for="pace" class="sr">Illustrated time in seconds</label>
+        <small>1 sec</small><input type="range" id="pace" value="10" min="1" max="60" /><small
+          >1 min</small
+        >
+      </div>
+    </div>
+    <div class="scale-chart">
+      <svg id="field" aria-hidden="true" viewBox="0 0 520 130" preserveAspectRatio="xMidYMid meet">
+        <path id="across-marks" />
+        <path id="within-marks" />
+      </svg>
+      <div class="scale-key" id="scale-key">
+        <span><b id="count-across"></b> across institutions</span>
+        <span><b id="count-within"></b> within one institution</span>
+      </div>
+      <p>Each dot stands for one estimated transfer.</p>
+    </div>
+    <details id="scale-method">
+      <summary>How the estimate works</summary>
+      <p>
+        JoPACC counted 35.82 million money transfers during November 2026. Of these, 24.53 million
+        crossed financial institutions and 11.29 million stayed within one. We divide the published
+        totals by the seconds in 30 days and multiply by your chosen interval. Counts are
+        approximate and rounded to add up. Actual traffic varies. This page uses no live payment
+        data.
+      </p>
+    </details>
+  </section>
+</section>
