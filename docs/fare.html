@@ -1,0 +1,106 @@
+<div id="fare" class="activity" hidden>
+  <section id="fare-welcome" class="activity-intro" aria-labelledby="fare-title">
+    <div class="intro-heading">
+      <div class="story-no"><span class="line-mark"></span>Two players · One phone</div>
+      <h1 id="fare-title" tabindex="-1">Split the fare.<em>Who paid whom?</em></h1>
+      <p class="activity-lead">
+        Leen paid 18 JOD for a taxi in Amman. Zaid owes her half. A CliQ request arrives.
+      </p>
+    </div>
+    <div class="fare-picture activity-ink" aria-hidden="true">
+      <div class="air-stripe"></div>
+      <div class="stub-meta"><span>Amman</span><span>02 riders</span></div>
+      <div class="riders">
+        <div>
+          <svg class="face"><use href="#buyer" /></svg>Leen
+        </div>
+        <svg class="cab" viewBox="0 0 140 72"><use href="#taxi-car" /></svg>
+        <div>
+          <svg class="face"><use href="#seller" /></svg>Zaid
+        </div>
+      </div>
+      <svg class="fare-sky" viewBox="0 0 600 108" preserveAspectRatio="xMidYMid slice">
+        <use href="#amman-sky" />
+      </svg>
+      <div class="fare-price"><span>18 JOD total</span><b>9 JOD each</b></div>
+    </div>
+    <div class="intro-steps">
+      <p>
+        Pick a role each. Pass the phone and predict your own balance without showing your friend.
+        Compare both guesses at the end.
+      </p>
+      <button id="fare-start" class="activity-go" type="button">
+        Start as Leen <svg aria-hidden="true"><use href="#arrow" /></svg>
+      </button>
+      <p class="activity-note">Fictional balances only. Leaving the game clears both guesses.</p>
+    </div>
+  </section>
+
+  <section id="fare-turn" class="activity-narrow" hidden>
+    <div class="story-no" id="turn-number"></div>
+    <h1 id="rider-title" tabindex="-1"></h1>
+    <p id="rider-goal" class="activity-lead"></p>
+    <div class="activity-ink fare-wallet">
+      <div class="account-row">
+        <svg class="face" aria-hidden="true"><use id="rider-art" href="#buyer" /></svg>
+        <div><strong id="rider-name"></strong><small>After the taxi fare</small></div>
+        <strong class="fare-opening"><span id="rider-balance"></span> <small>JOD</small></strong>
+      </div>
+      <div class="fare-ping">
+        <div class="story-no">Then, on CliQ</div>
+        <p id="fare-request"></p>
+      </div>
+    </div>
+    <h2 id="fare-prompt">What’s your balance now?</h2>
+    <p class="activity-note">Choose a balance. Your guess stays hidden until the reveal.</p>
+    <div id="fare-options" role="group" aria-labelledby="fare-prompt"></div>
+    <button type="button" class="activity-link unsure" id="fare-skip">I’m unsure</button>
+  </section>
+
+  <section id="fare-handoff" class="activity-narrow activity-ink" hidden>
+    <div class="air-stripe"></div>
+    <div class="handoff-faces" aria-hidden="true">
+      <svg class="face" id="face-leen"><use href="#buyer" /></svg><span id="face-both">+</span>
+      <svg class="face" id="face-zaid"><use href="#seller" /></svg>
+    </div>
+    <h1 tabindex="-1"><span id="pass-line"></span><em id="pass-to"></em></h1>
+    <p id="pass-message"></p>
+    <button class="activity-go" type="button" id="fare-continue" disabled></button>
+  </section>
+
+  <section id="fare-reveal" class="activity-narrow" hidden>
+    <div class="story-no">Two guesses · One transfer</div>
+    <h1 id="fare-result" tabindex="-1"></h1>
+    <div class="fare-pair">
+      <div class="fare-person">
+        <svg class="face" aria-hidden="true"><use href="#buyer" /></svg>
+        <strong>Leen</strong><small class="guess"></small>
+        <div class="fare-actual">40 → <span class="after"></span></div>
+        <small>Balance in JOD</small><span class="fare-mark"></span>
+      </div>
+      <div class="fare-person">
+        <svg class="face" aria-hidden="true"><use href="#seller" /></svg>
+        <strong>Zaid</strong><small class="guess"></small>
+        <div class="fare-actual">25 → <span class="after"></span></div>
+        <small>Balance in JOD</small><span class="fare-mark"></span>
+      </div>
+    </div>
+    <div class="activity-ink fare-statement">
+      <strong id="fare-direction"></strong>
+      <p id="fare-meaning"></p>
+    </div>
+    <p><b>Accepting a CliQ request pays the requester.</b></p>
+    <p id="fare-sum" class="activity-note"></p>
+    <p>
+      <a class="activity-source" target="_blank" rel="noopener noreferrer"
+        >JoPACC · How payment requests work ↗</a
+      >
+    </p>
+    <button class="activity-go" type="button" id="fare-reverse"></button>
+    <p class="activity-note">Replay with the original 40 and 25 JOD balances.</p>
+  </section>
+  <div id="fare-controls" class="activity-narrow" hidden>
+    <button id="fare-reset" type="button" class="activity-link">Start over</button>
+    <a href="#practice-sale" id="after-fare" hidden>Try the camera sale →</a>
+  </div>
+</div>

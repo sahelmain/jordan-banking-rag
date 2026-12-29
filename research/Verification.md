@@ -1,13 +1,14 @@
 # Verification notes
 
-29 December 2026 · Local practice edition · Build `ebff54fdafc7`
+29 December 2026 · Integrated guide
 
 ## Software checks
 
-- A clean installation and rebuild from the archive produced a byte-identical standalone guide. All 493 project tests passed. Use the commands in the [README](../README.md) to run the checks.
+- A clean installation and rebuild from the archive produced a byte-identical standalone guide. All 500 project tests passed. Use the commands in the [README](../README.md) to run the checks.
 - The replay tests check both directions at all 24 selectable amounts and all eight combinations in the Dubai exercise. They also check that the pair’s total balance stays constant, replaying does not double-count a transfer, a return references the original deposit, and the two monthly transfer categories add up.
-- In Chromium 159 and WebKit 27.2, the standalone guide passed 66 interaction checks per engine with no external requests during the offline exercises. In the locally served build, all 47 buttons led to the intended answer title and source link. A cached reload worked after switching offline in each engine. External reference pages require a connection.
-- The main interface fit 18 tested viewport widths from 320 to 1440 CSS pixels. Automated accessibility checks flagged no violations on the nine guide views, four study views and eight two-player views checked in each engine. This is browser emulation. It does not establish accessibility for every reader or performance on physical phones.
+- In Chromium 159, WebKit 27.2 and Firefox 162, the standalone guide passed 66 practice and question checks plus 93 shared-device checks per engine. No external requests occurred during the offline exercises. In the locally served build, all 47 buttons led to the intended answer title and source link. A cached reload worked after switching offline in each engine. External reference pages require a connection.
+- On a local copy of the previous published version, each browser offered a reload, preserved the Lubbock example after the update, cleared its old site cache and opened the new study offline.
+- Each engine ran 18 layout checks at 40 widths from 320 to 1536 CSS pixels. Automated accessibility checks flagged no violations across 23 views in each engine. This is browser emulation. It does not establish accessibility for every reader or performance on physical phones.
 - The place-name evaluation passed 177,042 checks. This checks the bundled index and expected behavior, without establishing that every name or spelling in the world is covered.
 - Removing each sample phrasing in turn from the search index yielded 185 intended sources, two clarification prompts and zero wrong sources in 187 cases. The two prompts omitted the payment service. They concerned a missing credit and weekend availability. These are development checks. The guide’s language rules have already been informed by these examples.
 

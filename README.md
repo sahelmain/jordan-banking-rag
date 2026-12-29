@@ -1,44 +1,32 @@
 # Jordan Pay Guide
 
-**Practice edition · independent prototype.** You sold a camera for 85 JOD. A request arrives. Who gets paid if you accept? Watch both balances move, rewind and switch from seller to buyer.
+**You sold a camera for 85 JOD. The buyer sends a CliQ request. Who gets paid if you tap Accept?**
 
-## Start here
+[Try the camera sale](https://sahelmain.github.io/jordan-banking-rag/#practice-sale) · [Split the fare](https://sahelmain.github.io/jordan-banking-rag/#split-the-fare) · [One-minute study](https://sahelmain.github.io/jordan-banking-rag/#study) · [Ask the guide](https://sahelmain.github.io/jordan-banking-rag/#questions)
 
-Use the extracted project directory for this edition. After installing Node.js 20 or newer, run the following commands.
+[![The camera sale with an 85 JOD request, two balances and links to the other exercises](assets/preview.png)](https://sahelmain.github.io/jordan-banking-rag/)
 
-```sh
-npm ci --ignore-scripts
-npm run build:preview
-```
+Jordan Pay Guide is an independent English-language project by Sahel Azzam. Try a payment decision, see both balances change and rewind the example. The people, amounts and accounts in the exercises are fictional. The guide cannot access a bank account or move money.
 
-Open `dist/Jordan-Pay-Guide.html` in your browser. The file works offline, including the English **Ask** mode. Source links open external websites. All balances and participants in Practice are fictional. The guide cannot move money, see an account or verify a transaction.
+## Try it with someone
 
-- **Camera sale** (`#practice-sale`) lets you change the amount, switch roles and compare accepting a request with receiving a separate payment.
-- **Mistaken transfer** (`#practice-return`) shows two paths that end at identical balances. Compare their transaction records.
-- **Banking abroad** (`#practice-travel`) separates the traveler's connection from the destination account. Dates reflect the 27 December 2026 announcement. Consult the provider for current terms.
-- **Ask** (`#questions`) keeps the 47 cited questions and on-device model. Several answers link directly to practice.
-- **[Split the fare](research/Pass-the-phone.html)** gives two players the same fictional taxi ride. Pass one phone between them and reveal both predictions together. This standalone exercise stays out of the web build.
-- **The wording study** is a separate [offline HTML file](research/Choice-Study.html). Give it to first-time volunteers before showing them either exercise. See [research and pilot instructions](research/Field-notes.md). The study is excluded from the web build.
+- **[Practice](https://sahelmain.github.io/jordan-banking-rag/#practice-sale)** — Switch from seller to buyer. Then compare two ways to [return a mistaken transfer](https://sahelmain.github.io/jordan-banking-rag/#practice-return) that leave identical balances but different records. In [Banking abroad](https://sahelmain.github.io/jordan-banking-rag/#practice-travel), change the connection, date or destination account. The example illustrates a [dated announcement](https://www.petra.gov.jo/about/index.php/en/news/central-bank-announces-expanded-overseas-access-to-banking-financial-apps-starting-jan-10). Only the provider can confirm current access.
+- **[Split the fare](https://sahelmain.github.io/jordan-banking-rag/#split-the-fare)** — Two friends share an 18 JOD taxi ride in Amman. Pass one phone between them. Each predicts their own balance, then they reveal both guesses together. Switch who sent the request and play again.
+- **[One-minute study](https://sahelmain.github.io/jordan-banking-rag/#study)** — Does a more specific button label change what buyers and sellers do? Open this link directly for first-time volunteers **before** showing them the examples. The organizer can save four rows of aggregate counts as a CSV. Each tab has its own totals and reloading clears them. There is no central collection. [Read the pilot instructions](research/Field-notes.md).
+- **[Ask the guide](https://sahelmain.github.io/jordan-banking-rag/#questions)** — Type a question or [browse 47 examples](https://sahelmain.github.io/jordan-banking-rag/#all-questions). Each supported answer links to its sources. Related answers take you back to the relevant practice scene.
 
-See the [verification notes](research/Verification.md) for checks and limitations.
-
-The [payment rules](docs/replay.mjs) recompute balances from each scene’s starting values. A [set of tests](tests/replay.test.mjs) checks conservation of funds, replay, return references, travel conditions and historical averages. The language model is used only in Ask. Neither a question nor a model prediction can authorize a payment or change a practice balance.
+The [replay rules](docs/replay.mjs) calculate each balance from the starting values and the selected action. The [two-player and study logic](docs/activities.mjs) handles the predictions and shuffled assignments. The language model helps with questions only. [See what was tested](research/Verification.md).
 
 ## English question guide
 
-The public links below open the published question guide. Use the local build above to try the practice edition.
+[Inspect the source notes](docs/knowledge.json) · [Run the evaluation](eval/run.mjs)
 
-[Open the live assistant](https://sahelmain.github.io/jordan-banking-rag/) · [Inspect the source notes](docs/knowledge.json) · [Run the evaluation](eval/run.mjs)
-
-Jordan Pay Guide answers questions in English about payments in Jordan. Choose a question, describe a problem in your own words or [browse all 47 questions](https://sahelmain.github.io/jordan-banking-rag/#all-questions). Each answer links to its source.
 
 **Ask as soon as the page opens.** The page includes the question picker, the source notes and the answers to all 47 preset questions, plus the travel and CliQ follow-ups. A [compact T5 model](model/README.md) starts automatically in the browser. There is no setup, account or API key. Questions stay in the tab.
 
-[![Jordan Pay Guide with a Petra stamp, a paper plane and six common questions](assets/preview.png)](https://sahelmain.github.io/jordan-banking-rag/)
-
 The Airmail design features an original Petra stamp, an Amman postmark and a folded paper plane. Filter common questions by topic or select **Browse all 47** to search the full list. Selecting a question opens the answer and sources beneath the search field.
 
-## Try it
+### Example questions
 
 - [My CliQ transfer hasn’t arrived. What should I do?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-missing)
 - [What if I sent CliQ to the wrong person?](https://sahelmain.github.io/jordan-banking-rag/#ask-cliq-wrong-recipient)
@@ -80,9 +68,11 @@ The [update notice](docs/return-visits.mjs) warns when offline or unable to chec
 
 ## Run a local server
 
-From this project folder, use Node.js 20 or newer, npm and Python 3 for the local static file server.
+Use Node.js 20 or newer, npm and Python 3. If you already have the project folder, start with the install command.
 
 ```sh
+git clone https://github.com/sahelmain/jordan-banking-rag.git
+cd jordan-banking-rag
 npm ci --ignore-scripts
 npm start
 ```
@@ -105,7 +95,7 @@ Use only fictional examples in the CLI. Shells may retain typed commands.
 
 ### Build a single-file copy
 
-After installing dependencies, run `npm run build:preview` and open `dist/Jordan-Pay-Guide.html` in a browser. The file includes the notes, place names, fonts, artwork and model. It can answer questions offline. Opening external sources requires an internet connection. To refresh this copy, rebuild it with the latest source files.
+After installing dependencies, run `npm run build:preview` and open `dist/Jordan-Pay-Guide.html` in a browser. The file includes all four sections, notes, place names, fonts, artwork and model. All four sections work offline. Opening external sources requires an internet connection. To refresh this copy, rebuild it with the latest source files.
 
 ## Evaluation and limits
 

@@ -8,11 +8,11 @@ Now switch roles. You want to buy the same camera. The very same tap makes sense
 
 [JoPACC explains the direction of a request](https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-services). Acceptance pays the requester. The camera, people, labels and balances are fictional. No bank screen was reproduced.
 
-## What’s worth building
+## Why let people replay a decision?
 
 [Arab Bank’s Reflect already has a conversational assistant](https://www.arabbank.com.jo/smartmenu/smart-menu/media-room). [POSB offers simulated banking](https://www.posb.com.sg/personal/digital-banking/digibank-app-demo). In Jordan, [CodeWeavers demonstrated a CliQ dispute tool](https://www.linkedin.com/posts/salah-obeidat-12448a234_innovation-hackathon-universitychallenge-activity-7222265296949039104-rT4h) at a JoPACC hackathon.
 
-The opening I’d explore is the moment before someone confirms a payment. Give them a goal, show both balances, let them rewind, then change just one fact. Ask them to predict what will change.
+The exercises focus on the moment before someone confirms a payment. Give them a goal, show both balances, let them rewind, then change just one fact. Ask them to predict what will change.
 
 | Experiment | What stays the same | What the user discovers |
 | --- | --- | --- |
@@ -28,16 +28,16 @@ The dot display turns [JoPACC’s November report, pp. 45–46](https://www.jopa
 
 [Research commissioned by the UK Payment Systems Regulator, p. 27](https://www.psr.org.uk/media/efpdiwpk/using-behavioural-economics-to-understand-and-prevent-app-fraud.pdf#page=27) highlights the cost of deterring genuine payments. That’s why the study includes buyers. The effect in Jordan is unknown.
 
-1. Open [the offline study](Choice-Study.html) in a browser on one device. Invite willing first-time participants individually **before** showing them the video, the camera demo or the taxi exercise. Keep the answers and other participants out of view.
+1. Open [the study directly](https://sahelmain.github.io/jordan-banking-rag/#study) in a browser on one device. Invite willing first-time participants individually **before** showing them the camera demo or taxi exercise. Keep the answers and other participants out of view.
 2. Each person gets one role and one label, shuffled in groups of four assignments. Say only “Read the situation and choose what you would do.” They can leave before choosing. Let them read the explanation, then select **Finish and clear this screen**.
 3. In **Organizer view**, compare seller payment rates between labels. Check buyer completion separately. Include unsure responses in both denominators. A withdrawal adds no count, so groups may differ in size.
-4. Save aggregate counts before reloading or closing the tab. Keep them private. Anyone holding the device can inspect totals. Avoid sharing small groups.
+4. Select **Save counts as CSV** before reloading or closing the tab. The file contains four aggregate rows. Separate tabs and devices have independent totals. Keep them private. Anyone holding the device can inspect totals. Avoid sharing small groups.
 
 **No participant results yet.** This pilot measures choices in one fictional situation. It cannot establish a reduction in fraud. If the wording looks promising, try a new context, such as splitting a restaurant bill, with fresh volunteers before drawing a wider conclusion.
 
-## A second prototype for two people
+## Two players, one phone
 
-[Split the fare](Pass-the-phone.html) is a one-phone exercise. It draws on using roles in financial education, as seen in [HSBC’s AdventureVerse](https://www.ogilvy.com/sg/work/adventureverse). Each player sees a different side of a 9 JOD payment after an 18 JOD taxi ride in Amman. Both predict their own balance. Each guess stays hidden until they reveal the pair.
+[Split the fare](https://sahelmain.github.io/jordan-banking-rag/#split-the-fare) is a one-phone exercise. It draws on using roles in financial education, as seen in [HSBC’s AdventureVerse](https://www.ogilvy.com/sg/work/adventureverse). Each player sees a different side of a 9 JOD payment after an 18 JOD taxi ride in Amman. Both predict their own balance. Each guess stays hidden until they reveal the pair.
 
 Try two deliberately inconsistent guesses. Leen starts at 40 JOD and expects 49. Zaid starts at 25 JOD and expects 34. Their guesses put 83 JOD into two accounts that started with 65. The reveal shows whose prediction caused the mismatch. Two guesses can also add up to 65 while putting the money in the wrong account.
 

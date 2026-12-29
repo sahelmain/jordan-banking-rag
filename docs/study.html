@@ -1,0 +1,127 @@
+<div id="study-view" class="activity" hidden>
+  <section id="study-welcome" class="activity-intro" aria-labelledby="study-title">
+    <div class="intro-heading">
+      <div class="story-no"><span class="line-mark"></span>One-minute study · One person</div>
+      <h1 id="study-title" tabindex="-1">A camera for <em>85 JOD.</em></h1>
+      <p class="activity-lead">
+        Imagine you’re buying or selling a camera. Read the situation and choose what you would do
+        in a banking app.
+      </p>
+    </div>
+    <div class="study-picture activity-ink" aria-hidden="true">
+      <div class="air-stripe"></div>
+      <div class="stub-meta"><span>Design study</span><span>01 decision</span></div>
+      <svg class="study-camera" viewBox="0 0 330 190">
+        <use href="#camera-print" />
+      </svg>
+      <div class="fare-price"><span>Fictional payment</span><b>85 JOD</b></div>
+    </div>
+    <div class="intro-steps">
+      <p>
+        Taking part is voluntary. Please skip this study if you’ve already tried it, seen the demo
+        or played Split the fare. You can leave before choosing.
+      </p>
+      <p class="activity-note">
+        No real money or account details. Your choice adds one count in this tab. Anyone using it
+        can view or save the totals. Responses stay on this device.
+      </p>
+      <button type="button" id="study-begin" class="activity-go">
+        I agree to take part <svg aria-hidden="true"><use href="#arrow" /></svg>
+      </button>
+      <div class="study-links">
+        <a href="#questions">Skip and ask the guide</a>
+        <button class="activity-link" type="button" id="study-inspect">Organizer view</button>
+      </div>
+    </div>
+  </section>
+  <section id="study-task" class="activity-narrow" hidden>
+    <div class="story-no">A fictional CliQ payment · No real money</div>
+    <h1 id="study-role" tabindex="-1"></h1>
+    <p class="activity-lead" id="study-intent"></p>
+    <div class="study-ticket">
+      <div class="account-row">
+        <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#camera-icon" /></svg>
+        <div><strong>Request to pay</strong><small>From Rana · CliQ</small></div>
+        <strong class="fare-opening">85 JOD</strong>
+      </div>
+      <p id="study-prompt">What would you do?</p>
+      <div class="study-buttons" role="group" aria-labelledby="study-prompt">
+        <button type="button" id="study-accept"></button
+        ><button type="button" id="study-decline">Decline</button>
+      </div>
+      <button type="button" id="study-skip" class="activity-link unsure">I’m unsure</button>
+    </div>
+    <button type="button" id="study-leave" class="activity-link">
+      Leave without recording a choice
+    </button>
+  </section>
+  <section id="study-debrief" class="activity-narrow" hidden>
+    <div class="story-no">What happened in this example</div>
+    <h1 id="study-outcome" tabindex="-1"></h1>
+    <div class="activity-ink fare-statement">
+      <small>Your fictional balance in JOD</small>
+      <div id="study-change"></div>
+    </div>
+    <p class="activity-lead" id="study-detail"></p>
+    <p>
+      Accepting a CliQ request sends money to the person who asked. Declining moves no money. A
+      seller needs a separate incoming payment to get paid.
+    </p>
+    <a class="activity-source" target="_blank" rel="noopener noreferrer"
+      >JoPACC · How payment requests work ↗</a
+    >
+    <p class="activity-note">
+      This study compares “Accept request” with “Pay Rana 85 JOD” for buyers and sellers. Please let
+      the next person try it before discussing your choice.
+    </p>
+    <button type="button" class="activity-go" id="study-finish">
+      Finish and clear this screen
+    </button>
+    <button type="button" class="activity-link" id="study-view-counts">Organizer view</button>
+  </section>
+  <section id="study-results" class="activity-narrow" hidden>
+    <div class="story-no">Organizer view · This tab only</div>
+    <h1 tabindex="-1">Does the wording change the decision?</h1>
+    <p id="study-summary" role="status"></p>
+    <p class="activity-note">
+      Keep this tab open on one device. Invite each person to try the study privately before they
+      see the other activities. Other devices and tabs have separate totals.
+    </p>
+    <div id="study-tables"></div>
+    <p class="activity-note">
+      The percentage is the share who paid, including unsure responses in the total. A dash means no
+      one has tried that version.
+    </p>
+    <details id="study-method">
+      <summary>How assignment and scoring work</summary>
+      <p>
+        Every four assignments include both roles paired with each of the two labels in shuffled
+        order. Within a role, only the wording of the first button changes. Leaving before a choice
+        adds no count.
+      </p>
+      <p>
+        Compare seller mistakes across labels, then see whether buyers still complete their intended
+        payment. Small differences may arise by chance. These examples can’t establish how people
+        behave with real money.
+      </p>
+      <p>
+        Keep the counts private. Sharing small groups can identify individuals. The file contains
+        totals only.
+      </p>
+    </details>
+    <p class="activity-note">
+      Reloading or closing this tab clears the totals. Save a copy first if you need them.
+    </p>
+    <div class="study-admin">
+      <button id="study-resume" class="activity-go" type="button">Next person</button>
+      <button id="study-export" type="button" disabled>Save counts as CSV</button>
+      <button class="activity-link" type="button" id="study-clear" disabled>Reset</button>
+    </div>
+    <div id="study-confirm" hidden>
+      <p>Erase all counts in this tab?</p>
+      <button id="study-keep" type="button">Keep counts</button>
+      <button id="study-erase" type="button">Erase counts</button>
+    </div>
+    <p id="study-message" class="activity-note" role="status"></p>
+  </section>
+</div>

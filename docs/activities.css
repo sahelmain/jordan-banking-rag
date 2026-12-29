@@ -1,0 +1,1020 @@
+/* Shared navigation and links to the other activities. */
+.switcher a {
+  line-height: 1.2;
+}
+#to-guide span {
+  white-space: pre;
+}
+.switcher a[aria-current]:hover {
+  color: white;
+}
+.choosing .switcher,
+.choosing #menu,
+.choosing nav {
+  display: none;
+}
+.study-session {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+#activity-edition #edition {
+  max-width: 850px;
+  margin: 12px auto;
+}
+#answer .practice-entry {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+}
+.side-trips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.side-trips a {
+  display: flex;
+  gap: 19px;
+  align-items: center;
+  text-decoration: none;
+  padding: 7px 28px 7px 0;
+}
+.side-trips a + a {
+  border-left: 1px solid var(--rule);
+  padding: 7px 0 7px 28px;
+}
+.side-trips .mini-taxi {
+  fill: initial;
+  stroke: none;
+  width: 74px;
+  height: auto;
+}
+.side-trips .mini-study {
+  width: 55px;
+  height: auto;
+  margin-inline: 9px;
+  stroke: var(--ink);
+  stroke-width: 2.1px;
+}
+.side-trips b {
+  display: block;
+  letter-spacing: -0.035em;
+  font-size: 19px;
+  font-weight: 680;
+  line-height: 1.22;
+}
+.side-trips small {
+  font-size: 14px;
+  color: var(--quiet);
+  margin-top: 4px;
+  display: block;
+  line-height: 1.4;
+}
+.side-trips a svg:last-child {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.18s;
+}
+.side-trips a:hover svg:last-child {
+  transform: translateX(3px);
+}
+/* Shared-device activities use the same artwork, type and paper as Practice. */
+.activity {
+  margin: clamp(35px, 7vh, 82px) auto 66px;
+  width: min(1110px, calc(100% - var(--gutter) * 2));
+  line-height: 1.55;
+  font-size: 17px;
+  color: var(--body);
+}
+.activity h1,
+.activity h2 {
+  color: var(--ink);
+  letter-spacing: -0.046em;
+}
+.activity h1 {
+  font-size: clamp(44px, 5vw, 68px);
+  margin: 20px 0 15px;
+  line-height: 1.025;
+}
+.activity h1 em {
+  color: #ac3d23;
+}
+.activity h1:focus {
+  outline: none;
+}
+.activity h2 {
+  font-size: clamp(25px, 3vw, 32px);
+  line-height: 1.12;
+}
+.activity p {
+  margin: 12px 0;
+}
+.activity a,
+.activity-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  line-height: 1.42;
+  font-weight: 610;
+  color: var(--ink);
+  font-size: 15px;
+}
+.activity a:hover,
+.activity-link:hover {
+  color: #a33922;
+}
+.activity small,
+.activity-note {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #50665a;
+}
+.activity .activity-lead {
+  font-size: clamp(18px, 1.6vw, 21px);
+  margin-bottom: 0;
+  line-height: 1.47;
+  letter-spacing: -0.012em;
+}
+.activity .activity-note:last-child {
+  margin-bottom: 0;
+}
+.activity-link {
+  min-height: 43px;
+  padding: 8px 0;
+}
+.activity-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-areas: 'heading art' 'steps art';
+  column-gap: clamp(36px, 6vw, 92px);
+  row-gap: 18px;
+  align-items: center;
+}
+.intro-heading {
+  grid-area: heading;
+  align-self: end;
+}
+.intro-steps {
+  grid-area: steps;
+  align-self: start;
+}
+.intro-steps p:first-child {
+  margin-top: 0;
+}
+.intro-steps .activity-go {
+  max-width: 350px;
+}
+.activity-narrow {
+  width: min(100%, 590px);
+  margin: 0 auto;
+}
+.activity-narrow h1 {
+  font-size: clamp(39px, 5vw, 52px);
+}
+.activity-ink {
+  isolation: isolate;
+  position: relative;
+  border-radius: 21px;
+  color: #fffdf2;
+  background: radial-gradient(ellipse at 50% 45%, #24594c, #123d34 74%, #0f362f);
+  overflow: hidden;
+}
+.activity-ink small {
+  color: #cee1d7;
+}
+.activity-ink .story-no,
+.activity-ink h1 em {
+  color: #ffda90;
+}
+.fare-picture,
+.study-picture {
+  grid-area: art;
+  align-self: center;
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  justify-content: space-between;
+}
+.stub-meta,
+.fare-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stub-meta {
+  color: #e9ead6;
+  margin: 27px 32px 6px;
+  font-size: 13px;
+  letter-spacing: 0.13em;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+.fare-price {
+  margin: 0 32px;
+  padding: 18px 0 20px;
+  border-top: 1px dashed #91a99599;
+  font-size: 16px;
+  font-weight: 560;
+}
+.fare-price b {
+  color: #ffda93;
+  font-size: 22px;
+  letter-spacing: -0.033em;
+}
+.riders,
+.handoff-faces {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.riders {
+  margin: 21px auto 3px;
+  width: 82%;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  font-weight: 690;
+  text-align: center;
+}
+.activity .face {
+  width: clamp(70px, 7.75vw, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+  margin: 0 auto 6px;
+  stroke: none;
+  fill: #000;
+}
+.cab {
+  width: clamp(100px, 10vw, 132px);
+  height: auto;
+  margin-bottom: 16px;
+}
+.cab,
+.fare-sky,
+.study-camera {
+  display: block;
+  stroke: none;
+  fill: initial;
+}
+.fare-sky {
+  width: 100%;
+  height: 105px;
+  min-height: 0;
+}
+.study-camera {
+  width: 82%;
+  height: auto;
+  max-height: 315px;
+  margin: 25px auto 32px;
+}
+.activity-go,
+.study-buttons button,
+.study-admin button:not(.activity-link),
+#study-confirm button,
+#fare-options button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 650;
+  min-height: 51px;
+  border: 1px solid var(--ink);
+  padding: 12px 16px;
+  border-radius: 13px;
+  color: var(--ink);
+  background: var(--card);
+  letter-spacing: -0.015em;
+}
+.activity-go,
+.study-admin .activity-go:not(.activity-link) {
+  gap: 12px;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  color: white;
+  background: var(--ink);
+  margin: 22px 0 0;
+  min-height: 56px;
+  padding-inline: 20px;
+}
+.activity-go svg {
+  width: 23px;
+  height: 23px;
+}
+.activity button:disabled {
+  opacity: 0.66;
+  cursor: default;
+}
+.activity-go:not(:disabled):hover,
+.study-admin .activity-go:not(:disabled):hover {
+  background: #265b4c;
+  color: #fff;
+}
+#fare-options button:hover,
+.study-buttons button:hover,
+#study-export:not(:disabled):hover,
+#study-confirm button:hover {
+  background: #ecf1e6;
+}
+.activity-link.unsure {
+  display: block;
+  margin: 6px auto 0;
+}
+.study-links,
+.study-admin,
+#fare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 7px;
+}
+#fare-controls {
+  justify-content: space-between;
+}
+.activity-ink .activity-go {
+  background: #ffdc9e;
+  color: var(--ink);
+  border-color: #ffdc9e;
+}
+.activity-ink .activity-go:hover:not(:disabled) {
+  background: #ffedbf;
+  color: var(--ink);
+}
+.activity-ink :focus-visible {
+  outline-color: white;
+}
+.fare-wallet,
+.fare-statement,
+.study-ticket {
+  margin: 22px 0;
+  padding: 22px 24px;
+}
+.account-row {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.account-row .face,
+.account-row > svg {
+  width: 56px;
+  height: auto;
+  margin: 0;
+  flex: none;
+}
+.account-row strong,
+.account-row small {
+  display: block;
+}
+.account-row .fare-opening {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 670;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.fare-opening small {
+  display: inline;
+  font-size: 0.55em;
+  color: inherit;
+  letter-spacing: 0;
+}
+.fare-ping {
+  border-top: 1px dashed #95b7a8a6;
+  padding-top: 16px;
+  margin-top: 17px;
+}
+.fare-ping p,
+.fare-statement p {
+  margin: 5px 0 0;
+  line-height: 1.45;
+}
+.fare-statement > strong {
+  color: #ffdc96;
+  font-size: 19px;
+}
+#fare-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+#fare-options button {
+  min-height: 61px;
+  padding: 10px 4px;
+  font-size: 21px;
+  gap: 5px;
+  align-items: baseline;
+  align-content: center;
+  flex-wrap: wrap;
+}
+#fare-options button small {
+  font-size: 13px;
+  color: inherit;
+}
+#fare-handoff {
+  text-align: center;
+  padding: clamp(26px, 4vw, 46px);
+}
+#fare-handoff h1 {
+  color: inherit;
+}
+#fare-handoff .activity-go {
+  margin-top: 28px;
+  justify-content: center;
+}
+.handoff-faces {
+  justify-content: center;
+  gap: 16px;
+  color: #ffdc96;
+  font-size: 23px;
+}
+.handoff-faces .face {
+  margin: 0;
+  width: 96px;
+}
+#fare-handoff .air-stripe {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.fare-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 24px 0 0;
+}
+.fare-person,
+.study-ticket {
+  border: 1px solid #cdd5c6;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 #152e2009;
+}
+.fare-person {
+  padding: 16px 8px;
+  text-align: center;
+  min-width: 0;
+}
+.fare-person small,
+.fare-person strong {
+  display: block;
+}
+.fare-person strong {
+  margin: 0 0 7px;
+}
+.fare-person .face {
+  width: 62px;
+}
+.fare-actual,
+#study-change {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 42px);
+  letter-spacing: -0.05em;
+  font-weight: 510;
+  line-height: 1.17;
+  margin: 9px 0 0;
+}
+.fare-mark {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 710;
+  color: #a13720;
+}
+.fare-mark[data-correct='true'] {
+  color: #245c46;
+}
+#fare-sum {
+  border-top: 1px dashed #c3cabb;
+  padding: 14px 0 3px;
+}
+#fare-reveal .fare-statement {
+  margin: 16px 0;
+}
+#study-task .account-row {
+  border-bottom: 1px dashed #c5ccbf;
+  padding: 0 0 17px;
+  margin-bottom: 19px;
+}
+#study-task .account-row svg {
+  background: #fbefd9;
+  border-radius: 14px;
+  padding: 5px;
+}
+.study-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.study-buttons button {
+  min-height: 60px;
+  padding-inline: 6px;
+}
+#study-summary {
+  margin: 21px 0;
+  padding: 15px 17px;
+  background: #e5ede1;
+  font-weight: 640;
+  border-radius: 14px;
+}
+#study-results {
+  max-width: 700px;
+  width: 100%;
+}
+#study-tables table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 16px;
+  margin: 21px 0;
+}
+#study-tables caption {
+  font: 530 29px/1.18 var(--display);
+  letter-spacing: -0.045em;
+  text-align: left;
+  margin: 0 0 8px;
+}
+#study-tables th,
+#study-tables td {
+  border-bottom: 1px solid var(--rule);
+  padding: 11px 8px;
+  font-variant-numeric: tabular-nums;
+}
+#study-tables th {
+  font-weight: 570;
+}
+#study-tables thead th {
+  font-size: 14px;
+}
+#study-tables th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+#study-tables td:last-child {
+  font-weight: 740;
+}
+#study-method {
+  margin: 18px 0;
+  padding: 13px 0;
+  border-block: 1px solid var(--rule);
+  font-size: 15px;
+}
+#study-method summary {
+  font-weight: 650;
+  color: var(--ink);
+}
+.study-admin .activity-go:not(.activity-link) {
+  width: auto;
+  margin: 0;
+  min-height: 51px;
+  justify-content: center;
+}
+#study-confirm {
+  margin: 16px 0;
+  background: #fbead7;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+#study-confirm p {
+  margin: 0 0 8px;
+}
+#study-confirm button {
+  display: inline-flex;
+  min-height: 43px;
+  font-size: 15px;
+  padding-inline: 12px;
+}
+#study-erase {
+  color: var(--warm);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cab {
+    animation: pull-in 510ms ease-out both;
+  }
+  @keyframes pull-in {
+    from {
+      transform: translateX(-22px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 1260px) {
+  .bar.wide {
+    width: 94%;
+    gap: 10px;
+  }
+  body #nav {
+    gap: 17px;
+  }
+  .bar .switcher a {
+    padding: 6px 11px;
+  }
+  .bar .repo {
+    padding: 9px 14px;
+  }
+}
+@media (max-width: 1080px) and (min-width: 701px) {
+  .bar .brand {
+    font-size: 19px;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .bar .brand img {
+    width: 30px;
+  }
+  .bar .repo {
+    padding: 8px 10px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  body #nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .bar .switcher a {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .activity-intro {
+    column-gap: 27px;
+  }
+  .stub-meta {
+    margin-inline: 22px;
+  }
+  .fare-price {
+    margin: 0 22px;
+  }
+}
+@media (max-width: 921px) and (min-width: 701px) {
+  .bar #allQuestions {
+    display: none;
+  }
+  .bar .repo svg:last-child {
+    display: none;
+  }
+  .bar .repo {
+    padding: 9px 0;
+    border: 0;
+  }
+  .bar .switcher a {
+    padding-inline: 8px;
+  }
+  .fare-picture,
+  .study-picture {
+    min-height: 345px;
+  }
+  .riders {
+    width: 90%;
+    font-size: 16px;
+  }
+}
+@media (max-width: 806px) and (min-width: 701px) {
+  body #nav {
+    gap: 12px;
+  }
+  .bar .repo {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar .switcher {
+    padding: 3px;
+    gap: 1px;
+  }
+  .bar .switcher a {
+    font-size: 12.5px;
+    padding-inline: 7px;
+  }
+  .bar .brand {
+    font-size: 17.5px;
+  }
+  .stub-meta {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 700px) {
+  .bar.wide {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    min-height: 0;
+    width: calc(100% - 32px);
+    gap: 3px 10px;
+    padding: 6px 0 10px;
+  }
+  .bar .brand {
+    justify-self: start;
+  }
+  .bar .switcher {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 0.86fr 0.69fr;
+    width: 100%;
+    margin: 0;
+    gap: 0;
+  }
+  .choosing .bar .switcher {
+    display: none;
+  }
+  .choosing .bar.wide {
+    padding: 15px 0;
+  }
+  .bar .switcher a {
+    min-height: 35px;
+    font-size: 14px;
+    padding: 4px 3px;
+  }
+  #menu {
+    justify-self: end;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .bar nav {
+    top: 50px;
+    gap: 0;
+  }
+  body #nav {
+    gap: 0;
+  }
+  .study-session {
+    font-size: 12px;
+  }
+  #practice .play-label {
+    margin-top: 10px;
+  }
+  .activity {
+    width: min(100% - 34px, 515px);
+    margin: 27px auto 38px;
+    font-size: 16px;
+    line-height: 1.48;
+  }
+  .activity-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .intro-heading,
+  .intro-steps {
+    align-self: auto;
+  }
+  .activity h1 {
+    font-size: clamp(38px, 9.4vw, 48px);
+    margin: 13px 0 10px;
+  }
+  .activity .activity-lead {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .activity .story-no {
+    font-size: 11px;
+    letter-spacing: 0.104em;
+  }
+  .activity small,
+  .activity-note {
+    font-size: 14px;
+  }
+  .fare-picture,
+  .study-picture {
+    min-height: 0;
+    width: 100%;
+    border-radius: 18px;
+  }
+  .stub-meta {
+    font-size: 11px;
+    margin: 16px 19px 0;
+  }
+  .fare-price {
+    font-size: 14px;
+    padding: 10px 0;
+    margin: 0 19px;
+  }
+  .fare-price b {
+    font-size: 17px;
+  }
+  .riders {
+    font-size: 16px;
+    width: 84%;
+    margin: 13px auto 0;
+  }
+  .face,
+  .activity .face {
+    width: 56px;
+    margin-bottom: 3px;
+  }
+  .cab {
+    width: 84px;
+  }
+  .fare-sky {
+    height: 71px;
+  }
+  .study-camera {
+    max-height: 120px;
+    width: 70%;
+    margin: 8px auto;
+  }
+  .intro-steps .activity-go {
+    max-width: none;
+    margin-top: 15px;
+  }
+  .activity-go,
+  .study-admin .activity-go:not(.activity-link) {
+    min-height: 51px;
+    padding-inline: 16px;
+  }
+  .activity .activity-note,
+  .account-row small {
+    font-size: 14px;
+  }
+  .account-row {
+    gap: 10px;
+  }
+  .account-row .face,
+  .account-row > svg {
+    width: 49px;
+  }
+  .account-row .fare-opening {
+    font-size: 23px;
+  }
+  .activity-narrow h1 {
+    font-size: clamp(36px, 8.3vw, 44px);
+  }
+  .fare-wallet,
+  .fare-statement,
+  .study-ticket {
+    margin: 18px 0;
+    padding: 17px 16px;
+  }
+  .fare-wallet .face {
+    width: 48px;
+    margin: 0;
+  }
+  .fare-ping {
+    padding-top: 14px;
+    margin-top: 13px;
+  }
+  .fare-pair {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .fare-person {
+    padding: 12px 5px;
+  }
+  .fare-person .face {
+    width: 48px;
+  }
+  .fare-person small,
+  .fare-mark {
+    font-size: 12.5px;
+  }
+  #fare-options {
+    gap: 8px;
+  }
+  #fare-options button {
+    font-size: 19px;
+    min-height: 56px;
+  }
+  .study-buttons {
+    gap: 10px;
+  }
+  .study-buttons button {
+    font-size: 14px;
+    padding-inline: 4px;
+    min-height: 56px;
+  }
+  .study-links {
+    gap: 5px 16px;
+  }
+  .study-links a,
+  .study-links button {
+    font-size: 14px;
+  }
+  .study-admin {
+    gap: 10px;
+  }
+  .study-admin button:not(.activity-link),
+  .study-admin .activity-go:not(.activity-link) {
+    font-size: 14px;
+    padding: 10px 13px;
+  }
+  #study-tables th,
+  #study-tables td {
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+  #study-tables thead th {
+    font-size: 12px;
+  }
+  #study-tables caption {
+    font-size: 25px;
+  }
+  #study-tables table {
+    table-layout: fixed;
+  }
+  #study-tables th:first-child {
+    width: 29%;
+  }
+  #study-tables thead th:nth-child(2) {
+    width: 13%;
+  }
+  #study-tables thead th:nth-child(3) {
+    width: 23%;
+  }
+  #study-tables thead th:nth-child(4) {
+    width: 18%;
+  }
+  #study-tables thead th:last-child {
+    width: 17%;
+  }
+  .side-trips {
+    grid-template-columns: 1fr;
+    padding: 4px 0;
+  }
+  .side-trips a,
+  .side-trips a + a {
+    padding: 18px 0;
+    gap: 15px;
+    border-left: 0;
+  }
+  .side-trips a + a {
+    border-top: 1px dashed var(--rule);
+  }
+  .side-trips b {
+    font-size: 17px;
+  }
+  .side-trips small {
+    font-size: 13px;
+  }
+  .side-trips .mini-taxi {
+    width: 59px;
+  }
+  .side-trips .mini-study {
+    width: 44px;
+    margin-inline: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .bar .switcher a {
+    font-size: 12.5px;
+    min-height: 34px;
+  }
+  .bar .brand {
+    font-size: 16px;
+  }
+  .study-session {
+    font-size: 11px;
+  }
+  .activity {
+    width: calc(100% - 26px);
+  }
+  .account-row small {
+    font-size: 12.5px;
+  }
+  .account-row .face,
+  .account-row > svg {
+    width: 39px;
+  }
+  .account-row .fare-opening {
+    font-size: 21px;
+  }
+  .study-links a,
+  .study-links button {
+    font-size: 13px;
+  }
+  #study-tables thead th,
+  #study-tables td,
+  #study-tables th {
+    font-size: 11.5px;
+    padding-inline: 2px;
+  }
+  .study-buttons {
+    grid-template-columns: 1fr;
+  }
+  .study-buttons button {
+    min-height: 48px;
+  }
+  .study-ticket .account-row {
+    gap: 8px;
+  }
+  #study-confirm button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-trips a svg:last-child {
+    transition: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { setupFare, setupStudy } from './activity-ui.mjs';
 import { setupPractice, storyLinks } from './practice.mjs';
 import { prepareReturnVisits } from './return-visits.mjs';
 import { references, topics, trustedSource } from './sources.mjs';
@@ -118,33 +119,50 @@ function fitInput() {
   input.style.height = Math.min(input.scrollHeight, 144) + 'px';
 }
 // Only view names and fixed public examples appear in the page address.
-let practice;
+let practice, leaveFare, leaveStudy, currentMode;
+const sections = {
+  practice: ['#practice', 'Practice CliQ payments'],
+  fare: ['#fare', 'Split the fare'],
+  study: ['#study-view', 'One-minute study'],
+  guide: ['#guide', 'Ask about payments in Jordan'],
+};
 function showSection(mode) {
-  const playing = mode === 'practice';
   toggleMenu(false);
-  $('#practice').hidden = !playing;
-  $('#guide').hidden = playing;
-  $('#to-practice').setAttribute('aria-pressed', String(playing));
-  $('#to-guide').setAttribute('aria-pressed', String(!playing));
-  const slot = playing ? $('#practice-edition') : $('#ask');
+  if (currentMode !== mode) {
+    if (currentMode === 'fare') leaveFare();
+    if (currentMode === 'study') leaveStudy();
+    if (mode === 'fare' || mode === 'study') {
+      // Shared-device activities must never reveal the last person's typed
+      // question or catalog search when another person takes the phone.
+      activeTopic = '';
+      reset(false);
+      clearFilters();
+    }
+  }
+  currentMode = mode;
+  for (const [name, [selector]] of Object.entries(sections)) {
+    $(selector).hidden = name !== mode;
+    const link = $('#to-' + name);
+    if (name === mode) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = 'Jordan Pay Guide | ' + sections[mode][1];
+  const slot = $(
+    mode === 'practice' ? '#practice-edition' : mode === 'guide' ? '#ask' : '#activity-edition',
+  );
   if ($('#edition').parentElement !== slot) slot.append($('#edition'));
-  if (!playing) fitInput();
+  if (mode === 'guide') fitInput();
 }
 function setPage(hash) {
   if (location.hash !== hash) history.pushState(null, '', hash);
 }
-function enterPractice(id, fresh = true, updateAddress = true) {
-  if (updateAddress) setPage('#practice-' + id);
+function enterPractice(id) {
+  setPage('#practice-' + id);
   showSection('practice');
-  if (fresh || id !== practice.id) practice.load(id);
+  practice.load(id);
+  $('#to-practice').href = '#practice-' + id;
   window.scrollTo(0, 0);
   $('#story-heading').focus({ preventScroll: true });
-}
-function enterGuide() {
-  setPage('#questions');
-  showSection('guide');
-  window.scrollTo(0, 0);
-  input.focus({ preventScroll: true });
 }
 // Only named examples can be opened from a link. Never copy user input to a URL.
 const linkedExamples = new Map(exampleLinks);
@@ -275,26 +293,33 @@ function accessQuestions(place) {
   );
   box.append(primary, related);
 }
-function openLinkedExample() {
-  const id = storyLinks.get(location.hash);
-  if (id || !location.hash || location.hash === '#home' || location.hash === '#practice') {
-    if (chooser.open) chooser.close();
+function openLinkedExample(userNavigation = false) {
+  const hash = location.hash;
+  const id = storyLinks.get(hash);
+  // A history navigation can also arrive while a modal is open.
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  if (id || !hash || hash === '#home' || hash === '#practice') {
     const goal = id || 'sale';
     showSection('practice');
     if (goal !== practice.id) practice.load(goal);
-    return;
+    $('#to-practice').href = '#practice-' + goal;
+    if (userNavigation) $('#story-heading').focus({ preventScroll: true });
+  } else if (hash === '#split-the-fare' || hash === '#study') {
+    const mode = hash === '#study' ? 'study' : 'fare';
+    showSection(mode);
+    if (userNavigation) $('#' + mode + '-title').focus({ preventScroll: true });
+  } else {
+    showSection('guide');
+    if (['#all-questions', '#faq', '#suggestions'].includes(hash)) {
+      history.replaceState(null, '', '#questions');
+      browse();
+    } else {
+      const question = linkedExamples.get(hash);
+      if (question && ask) runExample(question, true);
+      else if (userNavigation && hash === '#questions') input.focus({ preventScroll: true });
+    }
   }
-  showSection('guide');
-  if (['#all-questions', '#faq', '#suggestions'].includes(location.hash)) {
-    history.replaceState(null, '', '#questions');
-    browse();
-    return;
-  }
-  const question = linkedExamples.get(location.hash);
-  if (question && ask) {
-    if (chooser.open) chooser.close();
-    runExample(question, true);
-  }
+  window.scrollTo(0, 0);
 }
 function reset(focus = true) {
   clearExample();
@@ -425,6 +450,12 @@ async function showAnswer(previousPlace) {
       button.append(icon('arrow'));
       button.onclick = () => enterPractice(route);
       box.append(button);
+      if (route === 'sale') {
+        const pair = text('a', 'Play Split the fare with a friend', 'link practice-entry');
+        pair.href = '#split-the-fare';
+        pair.append(icon('arrow'));
+        box.append(pair);
+      }
     }
     const trace = document.createElement('details');
     trace.append(text('summary', 'How was this answer found?'));
@@ -594,9 +625,41 @@ try {
     askNote: runExample,
     changeScene: (id) => enterPractice(id),
   });
-  $('#to-practice').onclick = () => enterPractice(practice.id, false);
-  $('#to-guide').onclick = enterGuide;
-  window.addEventListener('hashchange', openLinkedExample);
+  leaveFare = setupFare();
+  leaveStudy = setupStudy();
+  // When sharing a device, returning through the back/forward cache
+  // should not recover an individual choice or partial prediction.
+  window.addEventListener('pagehide', () => {
+    if (currentMode === 'fare') leaveFare();
+    if (currentMode === 'study') leaveStudy();
+  });
+  for (const a of document.querySelectorAll('.activity-source'))
+    a.href = docs.find((d) => d.id === 'cliq-request').url;
+  // Switch synchronously on an ordinary click. Browsers may queue hashchange
+  // until after an immediate Back, which can otherwise skip the privacy reset.
+  // Keep actual hrefs so copying links and opening a new tab still work.
+  document.addEventListener('click', (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !link.hash || link.target || link.hasAttribute('download')) return;
+    event.preventDefault();
+    if (location.hash === link.hash) {
+      if (currentMode === 'study') leaveStudy();
+      if (currentMode === 'fare') leaveFare();
+    }
+    if (link.id === 'after-fare') return enterPractice('sale');
+    setPage(link.hash);
+    openLinkedExample(true);
+  });
+  window.addEventListener('hashchange', () => openLinkedExample(true));
   openLinkedExample();
 } catch {
   $('#status').hidden = false;

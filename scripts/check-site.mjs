@@ -14,6 +14,14 @@ const search = await text('search.mjs');
 const version = html.match(/name="guide-version" content="([a-f0-9]{12})"/)?.[1];
 assert(version);
 await checkSnapshot(version);
+// Confirm the deployed file contains every activity, including the shared
+// artwork and UI that the templates supply at build time.
+for (const target of ['practice-sale', 'split-the-fare', 'study', 'questions'])
+  assert(html.includes('href="#' + target + '"'), 'Missing guide link ' + target);
+for (const id of ['first-decision', 'fare-start', 'study-begin', 'study-export', 'question', 'taxi-car'])
+  assert.equal(html.split('id="' + id + '"').length - 1, 1, 'Expected one ' + id);
+assert(!/<!-- (?:practice|fare|study|drawings) -->|<iframe/i.test(html));
+assert(html.includes('.activity-intro') && html.includes('.scene-bar'));
 assert(html.includes('<script type="module" async src="start.mjs?v=' + version + '"'));
 assert(html.includes(await text('app.mjs')));
 assert(html.includes('search.mjs?v=' + version));

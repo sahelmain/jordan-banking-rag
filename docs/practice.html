@@ -16,13 +16,7 @@
     <div class="receipt" id="decision">
       <div class="example" id="example">
         <div class="postage" aria-hidden="true">
-          <svg viewBox="0 0 48 48" id="camera">
-            <path d="M5 15h9l4-6h12l4 6h9v24H5z" fill="#f8c785" />
-            <path d="M5 20h38v15H5z" fill="#df6940" />
-            <circle cx="24" cy="27" r="9" fill="#ffecd1" />
-            <circle cx="24" cy="27" r="5" fill="#174238" />
-            <path d="M36 18h3" />
-          </svg>
+          <svg viewBox="0 0 48 48" id="camera"><use href="#camera-icon" /></svg>
           <svg viewBox="0 0 48 48" id="letter-icon" hidden>
             <rect x="4" y="10" width="40" height="28" rx="3" fill="#ffd8a6" />
             <path d="m5 11 19 15 19-15M5 37l14-14m24 14L29 23" />
@@ -163,6 +157,18 @@
     <button type="button" id="related-note" class="link">
       <span></span><svg aria-hidden="true"><use href="#up-right" /></svg>
     </button>
+  </div>
+  <div class="side-trips">
+    <a href="#split-the-fare">
+      <svg class="mini-taxi" viewBox="0 0 140 72" aria-hidden="true"><use href="#taxi-car"/></svg>
+      <span><b>Split the fare</b><small>Two players predict who gets the 9 JOD.</small></span>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+    <a href="#study">
+      <svg class="mini-study" viewBox="0 0 48 48" aria-hidden="true"><use href="#camera-icon"/></svg>
+      <span><b>One-minute study</b><small>Run a payment experiment with first-time volunteers.</small></span>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
   </div>
   <section id="at-scale" aria-labelledby="scale-title">
     <div class="scale-words">

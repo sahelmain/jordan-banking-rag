@@ -23,18 +23,23 @@
   padding: 4px;
   border-radius: 44px;
 }
-.switcher button {
+.switcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: pre;
+  text-decoration: none;
   min-height: 35px;
   border-radius: 30px;
-  padding: 5px 18px;
+  padding: 5px 15px;
   font-weight: 650;
   font-size: 14px;
 }
-.switcher button[aria-pressed='true'] {
+.switcher a[aria-current='page'] {
   background: var(--ink);
   color: white;
 }
-.switcher button:not([aria-pressed='true']):hover {
+.switcher a:not([aria-current='page']):hover {
   background: #f9fbf2;
 }
 body #nav {
@@ -799,10 +804,10 @@ svg[hidden] {
   }
 }
 @media (max-width: 1050px) {
-  .switcher button span {
+  .switcher a span {
     display: none;
   }
-  .switcher button {
+  .switcher a {
     padding: 6px 13px;
   }
   .bar {
@@ -923,7 +928,7 @@ svg[hidden] {
     gap: 0;
     padding: 3px;
   }
-  .switcher button {
+  .switcher a {
     font-size: 13px;
     min-height: 32px;
     padding: 4px 11px;
@@ -1211,7 +1216,7 @@ svg[hidden] {
   .bar .brand {
     font-size: 17px;
   }
-  .switcher button {
+  .switcher a {
     font-size: 12.5px;
     padding: 4px 9px;
   }
@@ -1236,7 +1241,7 @@ svg[hidden] {
   .bar {
     width: calc(100% - 24px);
   }
-  .bar .switcher button {
+  .bar .switcher a {
     padding: 4px 6px;
     font-size: 12px;
   }

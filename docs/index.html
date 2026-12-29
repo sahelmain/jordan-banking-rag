@@ -8,7 +8,7 @@
     <title>Jordan Pay Guide | Practice CliQ payments</title>
     <meta
       name="description"
-      content="Practice a CliQ payment with fictional balances or ask about mobile wallets, bills and banking abroad. An independent English-language guide with source links by Sahel Azzam."
+      content="Try a CliQ payment, split a taxi fare with a friend, take a one-minute study or ask about payments and banking abroad. An independent English-language guide with source links by Sahel Azzam."
     />
     <link rel="canonical" href="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta property="og:type" content="website" />
@@ -16,10 +16,10 @@
     <meta property="og:url" content="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta
       property="og:description"
-      content="Try a payment request, a mistaken transfer or a payment from abroad. See both balances, rewind and compare."
+      content="Practice with two fictional balances, split a fare with a friend, try a one-minute payment study or ask the guide."
     />
     <meta property="og:image" content="https://sahelmain.github.io/jordan-banking-rag/share.png" />
-    <meta property="og:image:alt" content="Jordan Pay Guide with a Petra postage stamp and a folded paper plane" />
+    <meta property="og:image:alt" content="Jordan Pay Guide shows an 85 JOD CliQ request and two fictional account balances in a camera sale" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -95,9 +95,12 @@
           Jordan Pay Guide
         </a>
         <div class="switcher" role="group" aria-label="Guide sections">
-          <button type="button" id="to-practice" aria-pressed="true">Practice</button>
-          <button type="button" id="to-guide" aria-pressed="false">Ask<span> the guide</span></button>
+          <a href="#practice-sale" id="to-practice" aria-current="page">Practice</a>
+          <a href="#split-the-fare" id="to-fare">Split the fare</a>
+          <a href="#study" id="to-study">Study</a>
+          <a href="#questions" id="to-guide">Ask<span> the guide</span></a>
         </div>
+        <span class="study-session" hidden>Study · No real money</span>
         <button id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           <svg aria-hidden="true"><use href="#cross" /></svg>
@@ -123,6 +126,9 @@
 
     <main>
       <!-- practice -->
+      <div id="activity-edition" class="wide"></div>
+      <!-- fare -->
+      <!-- study -->
       <div id="guide">
       <div class="masthead">
         <div class="letter">
@@ -236,7 +242,12 @@
         payments, IBANs or using a Jordanian banking app abroad.
       </p>
       <p>
-        Only the practice examples can be rewound. No real money moves. Each sourced answer links to the guidance it draws on. The guide can’t see your balance, check a transfer or act on your
+        In <strong>Split the fare</strong>, two people use one phone to predict the outcome of a taxi payment. The voluntary <strong>Study</strong> compares choices in a fictional sale. Run it with first-time volunteers on one device before showing the other examples.
+      </p>
+      <p>
+        No real money moves. You can only rewind a simulation. Guesses and questions stay in this tab. The study keeps only counts until reset or reload. Anyone using the tab can save those counts.
+      </p>
+      <p> Each sourced answer links to the guidance it draws on. The guide can’t see your balance, check a transfer or act on your
         account. Leave out personal details, account numbers and security codes.
       </p>
       <p class="fine">The guide has no affiliation with JoPACC, the Central Bank of Jordan or any bank.</p>
