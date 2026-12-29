@@ -28,18 +28,24 @@ The dot display turns [JoPACC’s November report, pp. 45–46](https://www.jopa
 
 [Research commissioned by the UK Payment Systems Regulator, p. 27](https://www.psr.org.uk/media/efpdiwpk/using-behavioural-economics-to-understand-and-prevent-app-fraud.pdf#page=27) highlights the cost of deterring genuine payments. That’s why the study includes buyers. The effect in Jordan is unknown.
 
-1. Open [the offline study](Choice-Study.html) in a browser on one device. Invite willing first-time participants individually **before** showing them the demo. Keep the answers and other participants out of view.
+1. Open [the offline study](Choice-Study.html) in a browser on one device. Invite willing first-time participants individually **before** showing them the video, the camera demo or the taxi exercise. Keep the answers and other participants out of view.
 2. Each person gets one role and one label, shuffled in groups of four assignments. Say only “Read the situation and choose what you would do.” They can leave before choosing. Let them read the explanation, then select **Finish and clear this screen**.
 3. In **Organizer view**, compare seller payment rates between labels. Check buyer completion separately. Include unsure responses in both denominators. A withdrawal adds no count, so groups may differ in size.
 4. Save aggregate counts before reloading or closing the tab. Keep them private. Anyone holding the device can inspect totals. Avoid sharing small groups.
 
 **No participant results yet.** This pilot measures choices in one fictional situation. It cannot establish a reduction in fraud. If the wording looks promising, try a new context, such as splitting a restaurant bill, with fresh volunteers before drawing a wider conclusion.
-## Three further experiments
 
-These are proposals. Only the camera, transfer and Dubai stories and the one-minute label study are implemented.
+## A second prototype for two people
 
-1. **The two-person handoff.** [HSBC has used role-playing for financial education](https://www.ogilvy.com/sg/work/adventureverse). Try a two-player version on one phone. One person sees a buyer’s goal. The other sees a seller’s goal. Each predicts how their own balance will change before either side sees the other prediction. Reveal the two predictions beside the real arithmetic. Count how often both got the direction right. No sign-in or device pairing is needed.
-2. **A boarding pass for banking abroad.** Let travelers pick a planned travel date and destination account. Generate a tiny offline card with separate answers for opening the app and reaching the recipient. Give every policy an “as of” date. If provider-specific conditions are unknown, print the question to ask the bank. Test whether someone can spot the constraint when the account country changes.
-3. **The identical-balance puzzle.** Hand someone two fictional statement histories with the same ending balance. Challenge them to find which outgoing entry returned the original payment. Reveal the reference connecting the entries. Score the explanation, then repeat with one partial return, a capability described by [JoPACC](https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-services).
+[Split the fare](Pass-the-phone.html) is a one-phone exercise. It draws on using roles in financial education, as seen in [HSBC’s AdventureVerse](https://www.ogilvy.com/sg/work/adventureverse). Each player sees a different side of a 9 JOD payment after an 18 JOD taxi ride in Amman. Both predict their own balance. Each guess stays hidden until they reveal the pair.
 
-I’d try the two-person handoff next. A live demonstration with two volunteers can expose a misunderstanding that a correct answer from the guide would never reveal.
+Try two deliberately inconsistent guesses. Leen starts at 40 JOD and expects 49. Zaid starts at 25 JOD and expects 34. Their guesses put 83 JOD into two accounts that started with 65. The reveal shows whose prediction caused the mismatch. Two guesses can also add up to 65 while putting the money in the wrong account.
+
+Reverse who asks and try again. This is a teaching exercise. The replay resets the two fictional balances and does not undo a real transfer. The page has no tracking or score history.
+
+**Which to show first?** For a live demonstration, hand two people the phone and let them argue it out after the reveal. For design research, use fresh volunteers in the wording study first. Mixing the two would give some participants a head start.
+
+## Two paths for later
+
+- **A boarding pass for banking abroad.** Help travelers save an offline card with separate answers for opening the app and reaching the recipient. Date every policy and show the specific question to ask when a bank’s current status is unknown. Test whether the traveler notices the change when you move only the recipient’s account.
+- **The identical-balance puzzle.** Hand someone two fictional statements with the same ending balance. Challenge them to find which entry returned the original payment. Reveal the reference connecting the entries. Repeat with one partial return, a capability described by [JoPACC](https://www.jopacc.com/what-we-do/systems-platforms/instant-payment-system-cliq/cliq-services).

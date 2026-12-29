@@ -17,7 +17,10 @@ Open `dist/Jordan-Pay-Guide.html` in your browser. The file works offline, inclu
 - **Mistaken transfer** (`#practice-return`) shows two paths that end at identical balances. Compare their transaction records.
 - **Banking abroad** (`#practice-travel`) separates the traveler's connection from the destination account. Dates reflect the 27 December 2026 announcement. Consult the provider for current terms.
 - **Ask** (`#questions`) keeps the 47 cited questions and on-device model. Several answers link directly to practice.
-- **The wording study** is a separate [offline HTML file](research/Choice-Study.html). Give it to first-time volunteers before showing them the camera. See [research and pilot instructions](research/Field-notes.md). The study is excluded from the web build.
+- **[Split the fare](research/Pass-the-phone.html)** gives two players the same fictional taxi ride. Pass one phone between them and reveal both predictions together. This standalone exercise stays out of the web build.
+- **The wording study** is a separate [offline HTML file](research/Choice-Study.html). Give it to first-time volunteers before showing them either exercise. See [research and pilot instructions](research/Field-notes.md). The study is excluded from the web build.
+
+See the [verification notes](research/Verification.md) for checks and limitations.
 
 The [payment rules](docs/replay.mjs) recompute balances from each scene’s starting values. A [set of tests](tests/replay.test.mjs) checks conservation of funds, replay, return references, travel conditions and historical averages. The language model is used only in Ask. Neither a question nor a model prediction can authorize a payment or change a practice balance.
 
