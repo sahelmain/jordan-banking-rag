@@ -16,9 +16,23 @@ assert(version);
 await checkSnapshot(version);
 // Confirm the deployed file contains every activity, including the shared
 // artwork and UI that the templates supply at build time.
-for (const target of ['practice-sale', 'order-check', 'split-the-fare', 'study', 'questions'])
+for (const target of [
+  'practice-sale',
+  'order-check',
+  'payout-check',
+  'split-the-fare',
+  'study',
+  'questions',
+])
   assert(html.includes('href="#' + target + '"'), 'Missing guide link ' + target);
-for (const id of ['first-decision', 'fare-start', 'study-begin', 'study-export', 'question', 'taxi-car'])
+for (const id of [
+  'first-decision',
+  'fare-start',
+  'study-begin',
+  'study-export',
+  'question',
+  'taxi-car',
+])
   assert.equal(html.split('id="' + id + '"').length - 1, 1, 'Expected one ' + id);
 for (const id of ['orders-view', 'orders-template', 'editor', 'inspector', 'pack', 'history'])
   assert.equal(html.split('id="' + id + '"').length - 1, 1, 'Expected one ' + id);
@@ -27,6 +41,18 @@ assert(html.includes('.activity-intro') && html.includes('.scene-bar'));
 assert(html.includes('<script type="module" async src="start.mjs?v=' + version + '"'));
 assert(html.includes(await text('app.mjs')));
 assert(html.includes('search.mjs?v=' + version));
+assert(html.includes('payout.mjs?v=' + version));
+const payout = await text('payout.mjs');
+for (const page of ['check', 'tracker', 'reader', 'issues', 'couriers', 'forecast'])
+  assert(payout.includes('#payout-' + page), 'Missing Payout Check view ' + page);
+assert(
+  !/tesseract-core-|pdf\.worker\.mjs|\.traineddata\.gz/.test(html),
+  'Keep document models off the initial guide',
+);
+assert(
+  !/localStorage|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest/.test(payout),
+  'Keep seller records in this tab only',
+);
 assert(search.includes('cities.mjs?v=' + version));
 assert(start.includes('worker.mjs?v=' + version));
 assert(

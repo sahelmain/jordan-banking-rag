@@ -14,7 +14,7 @@ export async function writePreview({ examples, kernel }) {
     target: ['es2020', 'safari16.4'],
     minify: true,
     define: { GUIDE_EXAMPLES: JSON.stringify(examples) },
-    loader: { '.bin': 'binary' },
+    loader: { '.bin': 'binary', '.html': 'text', '.css': 'text', '.svg': 'text' },
     plugins: [
       {
         name: 'inline-guide',

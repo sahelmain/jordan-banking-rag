@@ -6,6 +6,26 @@ const version = GUIDE_REVISION;
 const current = prefix + version;
 const files = new Map(GUIDE_MANIFEST.map(([file, hash]) => [new URL(file, base).href, hash]));
 
+const reader = new Map(READER_MANIFEST.map(([file, hash]) => [new URL(file, base).href, hash]));
+async function readerAsset(url, request) {
+  // Only static, fingerprinted decoder/model bytes can enter this cache.
+  // No submitted file, path chosen by the user, or parsed text is a cache key.
+  try {
+    const hit = await caches.match(url, { cacheName: current, ignoreVary: true });
+    if (hit) return hit;
+  } catch {}
+  const response = await fetch(request, {
+    integrity: 'sha256-' + reader.get(url),
+    redirect: 'error',
+  });
+  if (response.ok && response.type === 'basic') {
+    try {
+      const cache = await caches.open(current);
+      await cache.put(url, response.clone());
+    } catch {}
+  }
+  return response;
+}
 async function asset([url, hash]) {
   // A versioned page URL avoids pairing an old page with a newer index.
   const source = url === base ? base + '?v=' + version : url;
@@ -70,6 +90,10 @@ self.addEventListener('fetch', (event) => {
   // this release go through normal browser handling.
   let url = request.url.split('#', 1)[0];
   if (url === base + 'index.html') url = base;
+  if (reader.has(url)) {
+    event.respondWith(readerAsset(url, request));
+    return;
+  }
   if (!files.has(url) || (url === base && request.mode !== 'navigate')) return;
   event.respondWith(cached(url, request));
 });

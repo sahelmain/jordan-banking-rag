@@ -2,11 +2,35 @@
 
 **You sold a camera for 85 JOD. The buyer sends a CliQ request. Who gets paid if you tap Accept?**
 
-[Try the camera sale](https://sahelmain.github.io/jordan-banking-rag/#practice-sale) · [Order Check](https://sahelmain.github.io/jordan-banking-rag/#order-check) · [Split the fare](https://sahelmain.github.io/jordan-banking-rag/#split-the-fare) · [One-minute study](https://sahelmain.github.io/jordan-banking-rag/#study) · [Ask the guide](https://sahelmain.github.io/jordan-banking-rag/#questions)
+[Try the camera sale](https://sahelmain.github.io/jordan-banking-rag/#practice-sale) · [Order Check](https://sahelmain.github.io/jordan-banking-rag/#order-check) · [Payout Check](https://sahelmain.github.io/jordan-banking-rag/#payout-check) · [Split the fare](https://sahelmain.github.io/jordan-banking-rag/#split-the-fare) · [One-minute study](https://sahelmain.github.io/jordan-banking-rag/#study) · [Ask the guide](https://sahelmain.github.io/jordan-banking-rag/#questions)
 
 [![The camera sale with an 85 JOD request, two balances and links to Order Check and the other activities](assets/preview.png)](https://sahelmain.github.io/jordan-banking-rag/)
 
 Jordan Pay Guide is an independent English-language project by Sahel Azzam. Try a payment decision, see both balances change and rewind the example. The people, amounts and accounts in the exercises are fictional. The guide cannot access a bank account or move money.
+
+## Payout Check for cash on delivery
+
+**A courier collected 120 JD. The shop received 91 JD. Where did the other 29 JD go?**
+
+[Try Payout Check](https://sahelmain.github.io/jordan-banking-rag/#payout-check). In this fictional delivery run, 9 JD covers fees and 12 JD falls due tomorrow. That leaves 8 JD to explain. Three different sets of parcels fit the 91 JD credit. Open the courier’s reply, carry the missing parcel into the next day and see what changes when the payment posts, stays pending or comes up short.
+
+[![Six parcels, one courier credit and three possible combinations](assets/payout-check.png)](https://sahelmain.github.io/jordan-banking-rag/#payout-check)
+
+Choose **Explore the ledger** to see the same six parcels alongside a fictional shop’s other deliveries. Select **All parcels** and search for `AM-`. For a small import you can check by hand, try the [two-parcel example](tests/payout-records/README.md).
+
+| Tool | What to try |
+| --- | --- |
+| [AI reader](https://sahelmain.github.io/jordan-banking-rag/#payout-reader) | Open a masked Arabic or English statement. Check the original page, edit a suggestion and confirm the rows to add. |
+| [Tracker](https://sahelmain.github.io/jordan-banking-rag/#payout-tracker) | Follow a parcel across days, see the agreed and revised dates, or check a courier’s posted credits. |
+| [Issues](https://sahelmain.github.io/jordan-banking-rag/#payout-issues) | Inspect the linked rows for fee differences, missing statements, duplicated references, reversals and overdue payments. Draft a question in English or Arabic. Sending it is up to you. |
+| [Couriers](https://sahelmain.github.io/jordan-banking-rag/#payout-couriers) | Set the area, parcel value and how soon you need the cash. Compare what similar attempts would have returned by then. |
+| [Forecast](https://sahelmain.github.io/jordan-banking-rag/#payout-forecast) | See tomorrow through day seven, select a bar to inspect the parcels and try a delay without editing the ledger. |
+
+**Using your own records.** Choose **Start my ledger**, enter a masked record or use the blank CSV templates in the reader. Use one stable courier alias, one code per parcel, one statement line per parcel and one current credit per payout reference. Use JD with up to three decimal places and dates in YYYY-MM-DD format. Keep customer names, phone numbers, bank details and security codes out of the guide.
+
+**Save before you leave.** Reloading, leaving the site, starting Split the fare or entering Study clears the in-memory ledger. **Save ledger** creates an unencrypted JSON file with the four lists. It leaves out original documents, raw text and drafts. Keep it private. Choose **Open ledger** when you return. Dates and reports recalculate using the day in Amman.
+
+[How matching, document reading and estimates work](research/Payout-Check.md) · [Test records](tests/payout-records) · [Implementation](docs/payout)
 
 ## Order Check for sellers
 
@@ -74,7 +98,7 @@ The first visit fetches about 615 KB of model data from this site. The browser c
 
 ### Return visits
 
-After startup, the [service worker](scripts/return-worker.js) can save eleven public files for quick reopening, including the guide, the search code and the city index. The model has a separate cache. On a supported browser, once both stores are ready, you can open this page again and ask questions offline. Following a source link still requires an internet connection. Clearing site data, private browsing and browser storage limits can remove saved files.
+After startup, the [service worker](scripts/return-worker.js) can save twelve public files for quick reopening, including the guide, the search code, Payout Check and the city index. PDF and photo tools load separately on demand. Each reader component needs a first successful download before offline reuse, and the browser can evict cached files. The model has a separate cache. On a supported browser, once both stores are ready, you can open this page again and ask questions offline. Following a source link still requires an internet connection. Clearing site data, private browsing and browser storage limits can remove saved files.
 
 The [update notice](docs/return-visits.mjs) warns when offline or unable to check for changes. A newer release offers a reload so an update never interrupts the question you are reading. The browser verifies the replacement files before making them active. The cache is scoped to this guide. The guide never saves a visitor’s queries or conversation history.
 
@@ -88,7 +112,7 @@ The [update notice](docs/return-visits.mjs) warns when offline or unable to chec
 
 ## Run a local server
 
-Use Node.js 20 or newer, npm and Python 3. If you already have the project folder, start with the install command.
+Use Node.js 22.13 or newer, npm and Python 3. If you already have the project folder, start with the install command.
 
 ```sh
 git clone https://github.com/sahelmain/jordan-banking-rag.git
@@ -115,7 +139,7 @@ Use only fictional examples in the CLI. Shells may retain typed commands.
 
 ### Build a single-file copy
 
-After installing dependencies, run `npm run build:preview` and open `dist/Jordan-Pay-Guide.html` in a browser. The file includes all five sections, notes, place names, fonts, artwork and model. All five sections work offline. Opening external sources requires an internet connection. To refresh this copy, rebuild it with the latest source files.
+After installing dependencies, run `npm run build:preview` and open `dist/Jordan-Pay-Guide.html` in a browser. The file includes all six sections, notes, place names, fonts, artwork and the question model. Payout Check supports manual entry, pasted text, CSV, TSV, saved ledgers and the five reports and tools offline. For PDFs and photos, use the live guide or run the full site locally. Opening external sources requires an internet connection. To refresh this copy, rebuild it with the latest source files.
 
 ## Evaluation and limits
 

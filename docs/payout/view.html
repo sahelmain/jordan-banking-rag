@@ -1,0 +1,127 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="0"
+  height="0"
+  style="position: absolute"
+  aria-hidden="true"
+>
+  <defs>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M5 3h10l4 4v14H5Z M14 3v5h5M9 12h6m-6 4h4" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M15 5V3H3v12h2" />
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" />
+    </symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 18V5h8l2 2h8v3M2 19h17l3-9H5Z" /></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24">
+      <path d="M5 17a8 8 0 0 1-2-5.5 9 9 0 1 1 6.2 8.6l-6 1.3Z M8 10h8m-8 4h5" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24">
+      <rect x="5" y="2" width="14" height="20" rx="2" />
+      <path d="M9 6h6m-6 5h.4m5.2 0h.4m-6 4h.4m5.2 0h.4m-6 4h.4m5.2 0h.4" />
+    </symbol>
+    <symbol id="i-box" viewBox="0 0 58 54">
+      <g stroke="#193d33" stroke-linejoin="round" stroke-width="1.8">
+        <path d="m4 16 23-11 26 9-22 12Z" fill="#fce0ae" />
+        <path d="M4 16v23l27 11V26Z" fill="#e9b080" />
+        <path d="m31 26 22-12v23L31 50Z" fill="#cb835a" />
+        <path d="m14 11 26 10v9l5-3v-9L19 9Z" fill="#f9ecce" stroke-width="1.25" />
+        <path d="m9 27 13 5v8L9 35Z" fill="#fffbeb" stroke-width="1.3" />
+        <path d="m12 31 7 3" stroke-width="1.2" />
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap payout-head">
+  <div class="payout-top">
+    <strong>Payout Check</strong>
+    <nav id="tools-nav" aria-label="Payout tools">
+      <a href="#payout-check" data-page="check">Walkthrough</a>
+      <a href="#payout-tracker" data-page="tracker">Tracker</a>
+      <a href="#payout-reader" data-page="reader">AI reader</a>
+      <a href="#payout-issues" data-page="issues">Issues<span id="issue-count"></span></a>
+      <a href="#payout-couriers" data-page="couriers">Couriers</a>
+      <a href="#payout-forecast" data-page="forecast">Forecast</a>
+    </nav>
+  </div>
+</div>
+<div id="tour" class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <div class="eyebrow" id="kicker">Payout Check</div>
+      <h1 id="title" tabindex="-1">Where’s the other <em>29 JD?</em></h1>
+      <p id="subtitle"></p>
+    </div>
+    <div class="illustration">{{van}}</div>
+  </section>
+
+  <div id="panels"></div>
+  <div class="base">
+    <div class="trail" id="trail"></div>
+    <button id="history" class="textButton"></button>
+  </div>
+
+  <div class="tourExtra">
+    <div class="extraLead">
+      <b>Try it in the tracker</b>
+      <p>Follow these six parcels alongside a fictional shop’s other deliveries.</p>
+    </div>
+    <button class="primary" id="useStory">
+      Explore the ledger <svg class="ico" aria-hidden="true"><use href="#i-next" /></svg>
+    </button>
+  </div>
+  <div class="tourOptions">
+    <span>Fictional walkthrough</span>
+    <div class="tools">
+      <button id="custom" class="quiet" aria-label="Try a batch of fictional amounts">
+        <svg class="ico" aria-hidden="true"><use href="#i-calc" /></svg
+        ><span>Try a batch</span></button
+      ><button id="resume" class="quiet" aria-label="Open case from a saved example">
+        <svg class="ico" aria-hidden="true"><use href="#i-folder" /></svg
+        ><span>Open case</span></button
+      ><button id="reset" class="quiet" aria-label="Reset demo">
+        <svg class="ico" aria-hidden="true"><use href="#i-reset" /></svg>Reset
+      </button>
+    </div>
+  </div>
+</div>
+<div id="workspace" class="wrap" hidden>
+  <div class="workspace-head">
+    <div>
+      <span class="eyebrow" id="source"></span>
+      <h1 tabindex="-1" id="workspace-title"></h1>
+    </div>
+    <div class="workspace-actions" id="book-actions"></div>
+  </div>
+  <div id="book-message"></div>
+  <div id="screen"></div>
+</div>
+<div class="wrap boundaries">
+  <span
+    ><svg class="ico" aria-hidden="true"><use href="#i-lock" /></svg>On this device · No bank
+    connection</span
+  ><button id="about-payout" class="textButton">How Payout Check works</button>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="modalInside">
+    <div class="modalTop">
+      <h2 id="dialogTitle" tabindex="-1"></h2>
+      <button id="close" aria-label="Close" class="round">
+        <svg class="ico" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+    </div>
+    <div id="body"></div>
+  </div>
+</dialog>
+<div id="notice" role="status"></div>

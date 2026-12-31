@@ -1,3 +1,4 @@
+import { createReaderAssets } from './reader-assets.mjs';
 import { page, styles } from './page.mjs';
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -11,6 +12,7 @@ await cp('docs', 'dist', { recursive: true });
 await writeFile('dist/index.html', await page());
 await writeFile('dist/style.css', await styles());
 // The scoped seller UI and matching rules are already in the page bundle.
+await rm('dist/payout', { recursive: true, force: true });
 await rm('dist/order-check', { recursive: true, force: true });
 for (const asset of [
   'practice.html',
@@ -22,6 +24,7 @@ for (const asset of [
 ])
   await rm('dist/' + asset);
 await mkdir('dist/vendor', { recursive: true });
+const reader = await createReaderAssets();
 for (const family of ['dm-sans', 'newsreader']) {
   const root = 'node_modules/@fontsource-variable/' + family;
   await copyFile(
@@ -55,17 +58,25 @@ await writeFile('dist/cities.mjs', cities);
 // never block the form, local retrieval, questions, or citations. Inline the
 // notes in the app and the tiny SIMD kernel in the worker to avoid waterfalls.
 await build({
-  entryPoints: ['docs/app.mjs', 'docs/search.mjs', 'docs/start.mjs', 'bankrag/worker.mjs'],
+  entryPoints: [
+    'docs/app.mjs',
+    'docs/payout.mjs',
+    'docs/search.mjs',
+    'docs/start.mjs',
+    'bankrag/worker.mjs',
+  ],
   bundle: true,
-  external: ['./start.mjs', './worker.mjs', './cities.mjs', './search.mjs'],
+  external: ['./payout.mjs', './start.mjs', './worker.mjs', './cities.mjs', './search.mjs'],
   outdir: 'dist',
   entryNames: '[name]',
   outExtension: { '.js': '.mjs' },
   target: ['es2020', 'safari16.4'],
+  loader: { '.html': 'text', '.css': 'text', '.svg': 'text' },
   charset: 'utf8',
   format: 'esm',
   minify: true,
   define: {
+    READER_FOLDER: JSON.stringify(reader.dir),
     GUIDE_EXAMPLES: JSON.stringify(examples),
     MODEL_HASH: JSON.stringify(digest),
     MODEL_SIZE: String(bytes.length),
@@ -88,6 +99,7 @@ await build({
 // SHA-256 in the URL so CSS and content edits do not evict the cached model.
 const files = [
   'app.mjs',
+  'payout.mjs',
   'search.mjs',
   'start.mjs',
   'worker.mjs',
@@ -151,6 +163,7 @@ await build({
   minify: true,
   define: {
     GUIDE_REVISION: JSON.stringify(version),
+    READER_MANIFEST: JSON.stringify(reader.manifest),
     GUIDE_MANIFEST: JSON.stringify(manifest),
   },
 });

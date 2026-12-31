@@ -1208,3 +1208,14 @@ pre {
     padding-inline: 7px;
   }
 }
+
+.payout-jump {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.payout-jump a {
+  font-weight: 700;
+  color: var(--ink);
+  text-underline-offset: 3px;
+}

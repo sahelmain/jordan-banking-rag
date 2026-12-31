@@ -27,7 +27,7 @@ jobs:
       - run: npm run eval:holdback -- --check
       - run: npm run eval:ai
       - run: npm run build
-      - run: node --check dist/app.mjs && node --check dist/start.mjs && node --check dist/worker.mjs
+      - run: node --check dist/app.mjs && node --check dist/payout.mjs && node --check dist/start.mjs && node --check dist/worker.mjs
       - run: npm run test:site
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

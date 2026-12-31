@@ -1,7 +1,7 @@
 // Run the built service worker through installation, activation and use.
 // The simulated network reads release files only. It checks the actual
 // integrity metadata, and can serve a stale copy of one of the assets.
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
@@ -33,10 +33,14 @@ export async function checkSnapshot(version) {
       return stored.get(url);
     },
   };
-  async function fetch(url, options) {
+  const downloads = [];
+  async function fetch(input, options) {
+    const url = typeof input === 'string' ? input : input.url;
     const target = new URL(url);
     assert(url.startsWith(scope));
-    assert.equal(target.search, '?v=' + version);
+    const isReader = target.pathname.includes('/reader-');
+    assert.equal(target.search, isReader ? '' : '?v=' + version);
+    if (isReader) downloads.push(url);
     const name = target.pathname.slice('/project/'.length) || 'index.html';
     const bytes = await readFile('dist/' + name);
     const digest = createHash('sha256').update(bytes).digest('base64');
@@ -45,7 +49,15 @@ export async function checkSnapshot(version) {
       attempts.push(options.cache);
       if (damaged || options.cache !== 'reload') throw Error('Stale asset');
     }
-    return { type: 'basic', status: 200, name };
+    return {
+      type: 'basic',
+      status: 200,
+      ok: true,
+      name,
+      clone() {
+        return { name };
+      },
+    };
   }
   const self = {
     registration: { scope },
@@ -86,6 +98,7 @@ export async function checkSnapshot(version) {
       'index.html',
       'start.mjs',
       'search.mjs',
+      'payout.mjs',
       'cities.mjs',
       'worker.mjs',
       'icon.svg',
@@ -109,6 +122,8 @@ export async function checkSnapshot(version) {
     return (await reply)?.name;
   }
   assert.equal(await served('./#ask-iban-format'), 'index.html');
+  assert.equal(await served('./#payout-check'), 'index.html');
+  assert.equal(await served('payout.mjs?v=' + version, 'same-origin'), 'payout.mjs');
   assert.equal(await served('./#order-check'), 'index.html');
   assert.equal(await served('index.html'), 'index.html');
   assert.equal(await served('worker.mjs?v=' + version, 'same-origin'), 'worker.mjs');
@@ -122,4 +137,33 @@ export async function checkSnapshot(version) {
     assert.equal(await served(path), undefined);
   assert.equal(await served('./', 'navigate', 'POST'), undefined);
   assert.equal(await served('./', 'cors'), undefined);
+  assert.deepEqual(downloads, [], 'Reader code should not be downloaded during installation');
+  const readerDirs = (await readdir('dist')).filter((d) => /^reader-[a-f0-9]{12}$/.test(d));
+  assert.equal(readerDirs.length, 1);
+  const [reader] = readerDirs;
+  assert((await readFile('dist/payout.mjs', 'utf8')).includes(reader));
+  const assets = [
+    'pdf.mjs',
+    'pdf.worker.mjs',
+    'worker.min.js',
+    'tesseract.mjs',
+    'tesseract-core-lstm.wasm.js',
+    'eng.traineddata.gz',
+    'ara.traineddata.gz',
+  ];
+  assert.deepEqual((await readdir('dist/' + reader)).sort(), assets.sort());
+  for (const file of assets) {
+    const name = reader + '/' + file;
+    assert.equal(await served(name, 'same-origin', 'POST'), undefined);
+    assert.equal(await served(name + '?private=1', 'same-origin'), undefined);
+    assert.equal(await served(name, 'same-origin'), name);
+    assert.equal(await served(name, 'same-origin'), name);
+  }
+  assert.equal(await served(reader + '/user.pdf', 'same-origin'), undefined);
+  assert.equal(
+    downloads.length,
+    assets.length,
+    'Every static decoder/model is requested once then reused',
+  );
+  assert.equal(stored.size, 12 + assets.length);
 }

@@ -620,25 +620,8 @@
     }
   }
 }
-/* Keep all five destinations visible without a scrolling tab strip. */
-@media (min-width: 1261px) {
-  body #nav { gap: 22px; }
-  .bar .switcher a { padding-inline: 11px; }
-}
-@media (max-width: 1150px) and (min-width: 701px) {
-  #to-guide span { display: none; }
-  .bar #allQuestions { display: none; }
-}
+/* Keep all six destinations visible without a scrolling tab strip. */
 @media (max-width: 965px) and (min-width: 701px) {
-  .side-trips a, .side-trips a + a {
-    padding-inline: 13px;
-    gap: 9px;
-  }
-  .side-trips a:first-child { padding-left: 0; }
-  .side-trips a:last-child { padding-right: 0; }
-  .side-trips a svg:last-child { display: none; }
-  .side-trips b { font-size: 17px; }
-  .side-trips small { font-size: 13px; }
   .side-trips .mini-order { width: 45px; }
   .side-trips .mini-study { width: 40px; margin: 0; }
   .side-trips .mini-taxi { width: 51px; }
@@ -1051,5 +1034,151 @@
 @media (prefers-reduced-motion: reduce) {
   .side-trips a svg:last-child {
     transition: none;
+  }
+}
+
+/* Both seller tools stay reachable in the primary navigation. */
+#to-orders span,
+#to-payout span {
+  white-space: pre;
+}
+#to-orders .short-s,
+#to-payout .short-s {
+  display: none;
+}
+html:has(#payout-view[data-modal]) {
+  overflow: hidden;
+}
+#payout-view > .measure {
+  padding: 55px 0;
+  text-align: center;
+}
+.side-trips .mini-payout {
+  width: 55px;
+  height: auto;
+  stroke: none;
+}
+@media (min-width: 701px) {
+  .side-trips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .side-trips a,
+  .side-trips a + a {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+  .side-trips a:first-child {
+    padding-left: 0;
+  }
+  .side-trips a:last-child {
+    padding-right: 0;
+  }
+  .side-trips a svg:last-child {
+    display: none;
+  }
+  .side-trips a b {
+    font-size: 17px;
+  }
+  .side-trips a small {
+    font-size: 13px;
+  }
+  .bar.wide {
+    gap: 12px;
+    max-width: 1250px;
+    width: min(95%, 1250px);
+  }
+  .bar .switcher a {
+    padding-inline: 9px;
+  }
+  body #nav {
+    gap: 17px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .side-trips {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 12px;
+  }
+  .side-trips a:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .bar .switcher a {
+    padding-inline: 7px;
+  }
+  body #nav {
+    gap: 11px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1175px) {
+  .bar #allQuestions {
+    display: none;
+  }
+  #to-guide span {
+    display: none;
+  }
+}
+@media (max-width: 1030px) {
+  #to-orders span,
+  #to-payout span {
+    display: none;
+  }
+  #to-orders .short-s,
+  #to-payout .short-s {
+    display: inline;
+  }
+}
+@media (max-width: 890px) and (min-width: 701px) {
+  .bar.wide {
+    width: 98%;
+    gap: 5px;
+  }
+  .bar .switcher a {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  body #nav {
+    gap: 8px;
+  }
+  .bar .brand {
+    font-size: 17px;
+    gap: 5px;
+  }
+  .bar .brand img {
+    width: 26px;
+  }
+  .bar .repo {
+    font-size: 0;
+    padding: 6px;
+    gap: 0;
+  }
+}
+@media (max-width: 700px) {
+  .bar .switcher {
+    grid-template-columns: 1.22fr 1fr 1.15fr 1fr 0.9fr 0.7fr;
+  }
+  .bar .switcher a {
+    font-size: clamp(12px, 3.2vw, 14px);
+    padding-inline: 2px;
+  }
+  .side-trips .mini-payout {
+    width: 49px;
+    margin-inline: 5px;
+  }
+}
+@media (min-width: 406px) {
+  #to-fare .fare-noun {
+    display: inline;
+  }
+}
+@media (max-width: 405px) {
+  #to-fare span {
+    display: none;
+  }
+  .bar .switcher {
+    grid-template-columns: 1.22fr 1fr 1.15fr 0.72fr 0.86fr 0.59fr;
+  }
+  .bar.wide {
+    width: calc(100% - 18px);
   }
 }

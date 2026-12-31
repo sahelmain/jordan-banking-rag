@@ -8,7 +8,7 @@
     <title>Jordan Pay Guide | Practice CliQ payments</title>
     <meta
       name="description"
-      content="Practice CliQ, compare prepaid orders and incoming deposits with Order Check, split a fare or ask about payments and banking abroad in Jordan."
+      content="Practice CliQ, check prepaid orders, track courier payouts and forecast receipts, split a fare or ask about payments and banking abroad in Jordan."
     />
     <link rel="canonical" href="https://sahelmain.github.io/jordan-banking-rag/" />
     <meta property="og:type" content="website" />
@@ -96,8 +96,9 @@
         </a>
         <div class="switcher" role="group" aria-label="Guide sections">
           <a href="#practice-sale" id="to-practice" aria-current="page">Practice</a>
-          <a href="#order-check" id="to-orders">Order Check</a>
-          <a href="#split-the-fare" id="to-fare">Split<span> the</span> fare</a>
+          <a href="#order-check" id="to-orders"><span>Order Check</span><span class="short-s">Orders</span></a>
+          <a href="#payout-check" id="to-payout"><span>Payout Check</span><span class="short-s">Payouts</span></a>
+          <a href="#split-the-fare" id="to-fare">Split<span> the</span><span class="fare-noun"> fare</span></a>
           <a href="#study" id="to-study">Study</a>
           <a href="#questions" id="to-guide">Ask<span> the guide</span></a>
         </div>
@@ -129,6 +130,7 @@
       <!-- practice -->
       <div id="activity-edition" class="wide"></div>
       <section id="orders-view" aria-label="Order Check" hidden></section>
+      <section id="payout-view" aria-label="Payout Check" hidden><p class="measure" role="status">Opening Payout Check…</p></section>
       <!-- fare -->
       <!-- study -->
       <div id="guide">
@@ -236,6 +238,8 @@
       <h3>Order Check</h3>
       <p>The shop and its deposits are fictional. Matching rules compare the records you supply.
         Only your provider can confirm an actual transfer.</p>
+      <h3>Payout Check</h3>
+      <p>The walkthrough and example couriers are fictional. The tracker checks records supplied by the seller. OCR and suggested field names can be wrong. Check each line against the source and confirm any credit with your bank. Estimates reflect the records supplied.</p>
       <h3>Practice and transfer data</h3><div id="practice-citations"></div>
     </dialog>
     <dialog id="guide-details" aria-labelledby="guide-title">
@@ -253,6 +257,9 @@
         <strong>Order Check</strong> lets sellers compare prepaid orders with incoming deposits and make a
         packing list. Use fictional or masked records only. Your records stay in this tab and are cleared
         when you reload, leave the site or open either shared activity.
+      </p>
+      <p>
+        <strong>Payout Check</strong> tracks cash collected on delivery. Try the sample, or start a separate ledger with masked records. Read Arabic and English statements, check charges, compare couriers and estimate incoming payouts over seven days. Documents are processed on this device. Save a private file before reloading, leaving or sharing this device.
       </p>
       <p>
         In <strong>Split the fare</strong>, two people use one phone to predict the outcome of a taxi payment. The voluntary <strong>Study</strong> compares choices in a fictional sale. Run it with first-time volunteers on one device before showing the other examples.

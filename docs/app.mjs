@@ -120,10 +120,52 @@ function fitInput() {
   input.style.height = Math.min(input.scrollHeight, 144) + 'px';
 }
 // Only view names and fixed public examples appear in the page address.
-let practice, orderCheck, leaveFare, leaveStudy, currentMode;
+let practice, orderCheck, leaveFare, leaveStudy, currentMode, payouts;
+const payoutPages = ['check', 'tracker', 'reader', 'issues', 'couriers', 'forecast'];
+const payoutShortcuts = new Map([
+  ['payout check', 'check'],
+  ['open payout check', 'check'],
+  ['where is my payout', 'check'],
+  ['check my payouts', 'tracker'],
+  ['track my payments', 'tracker'],
+  ['track my payouts', 'tracker'],
+  ['read a statement', 'reader'],
+  ['scan my statement', 'reader'],
+  ['document reader', 'reader'],
+  ['check courier fees', 'issues'],
+  ['missing payouts', 'issues'],
+  ['compare couriers', 'couriers'],
+  ['which courier pays fastest', 'couriers'],
+  ['cash flow forecast', 'forecast'],
+  ['predict my cash flow', 'forecast'],
+  ['how much will i receive next week', 'forecast'],
+]);
+let payoutRequest = 0;
+async function enterPayout(page, focus) {
+  const id = ++payoutRequest;
+  const host = $('#payout-view');
+  try {
+    const { setup } = await import('./payout.mjs');
+    if (currentMode !== 'payout' || id !== payoutRequest) return;
+    payouts ??= setup(host, (hash) => {
+      setPage(hash);
+      openLinkedExample(true);
+    });
+    payouts.visit(page, focus);
+  } catch {
+    if (currentMode !== 'payout' || id !== payoutRequest) return;
+    payouts?.clear();
+    payouts = null;
+    const node = host.shadowRoot || host;
+    node.replaceChildren(
+      text('p', 'Could not open Payout Check. Reconnect and reload the guide.', 'measure'),
+    );
+  }
+}
 const sections = {
   practice: ['#practice', 'Practice CliQ payments'],
   orders: ['#orders-view', 'Order Check'],
+  payout: ['#payout-view', 'Payout Check'],
   fare: ['#fare', 'Split the fare'],
   study: ['#study-view', 'One-minute study'],
   guide: ['#guide', 'Ask about payments in Jordan'],
@@ -133,12 +175,15 @@ function showSection(mode) {
   if (currentMode !== mode) {
     if (currentMode === 'fare') leaveFare();
     if (currentMode === 'study') leaveStudy();
+    if (currentMode === 'payout') payouts?.leave();
     if (mode === 'orders') {
       orderCheck ??= setupOrderCheck($('#orders-view'), $('#orders-template'));
     }
     if (mode === 'fare' || mode === 'study') {
       // Clear records even if the owner visited Ask or Practice in between.
       orderCheck?.clear();
+      payouts?.clear();
+      payouts = null;
       // Shared-device activities must never reveal the last person's typed
       // question or catalog search when another person takes the phone.
       activeTopic = '';
@@ -305,6 +350,7 @@ function openLinkedExample(userNavigation = false) {
   const id = storyLinks.get(hash);
   // A history navigation can also arrive while a modal is open.
   orderCheck?.closeDialogs();
+  payouts?.closeDialogs();
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
   if (id || !hash || hash === '#home' || hash === '#practice') {
     const goal = id || 'sale';
@@ -312,6 +358,9 @@ function openLinkedExample(userNavigation = false) {
     if (goal !== practice.id) practice.load(goal);
     $('#to-practice').href = '#practice-' + goal;
     if (userNavigation) $('#story-heading').focus({ preventScroll: true });
+  } else if (hash.startsWith('#payout-') && payoutPages.includes(hash.slice(8))) {
+    showSection('payout');
+    enterPayout(hash.slice(8), userNavigation);
   } else if (hash === '#order-check') {
     showSection('orders');
     if (userNavigation) orderCheck.focus();
@@ -350,9 +399,15 @@ async function showAnswer(previousPlace) {
     input.focus();
     return;
   }
-  if (isOrderCheckShortcut(question)) {
+  const destination = payoutShortcuts.get(
+    question
+      .toLowerCase()
+      .replace(/[?.!]$/, '')
+      .replace(/\s+/g, ' '),
+  );
+  if (destination || isOrderCheckShortcut(question)) {
     reset(false);
-    setPage('#order-check');
+    setPage(destination ? '#payout-' + destination : '#order-check');
     openLinkedExample(true);
     return;
   }
@@ -652,7 +707,13 @@ try {
   leaveStudy = setupStudy();
   // When sharing a device, returning through the back/forward cache
   // should not recover an individual choice or partial prediction.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && currentMode === 'payout') openLinkedExample();
+  });
   window.addEventListener('pagehide', () => {
+    ++payoutRequest;
+    payouts?.clear();
+    payouts = null;
     orderCheck?.clear();
     if (currentMode === 'fare') leaveFare();
     if (currentMode === 'study') leaveStudy();
